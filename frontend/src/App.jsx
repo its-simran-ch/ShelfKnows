@@ -4032,131 +4032,37 @@ function App() {
               {/* TAB 2: WRITING CORNER */}
               {profileActiveTab === 'writing' && (
                 <div>
-                  <div className="profile-section-topbar">
+                  <div className="profile-section-topbar" style={{ marginBottom: '1.8rem' }}>
                     <div>
                       <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: 'var(--forest-deep)', margin: 0 }}>
                         Your Writing Corner
                       </h3>
                       <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
-                        Showcase your Substack newsletters, book essays, and published reflections.
+                        All the book essays, newsletters, and reading reflections you've shared in The Reading Room.
                       </p>
                     </div>
-
-                    <button
-                      className="btn-search-atelier"
-                      style={{ padding: '0.55rem 1.3rem', fontSize: '0.84rem' }}
-                      onClick={() => setShowAddArticleForm(!showAddArticleForm)}
-                    >
-                      {showAddArticleForm ? '✕ Close Form' : '+ Link an Article'}
-                    </button>
                   </div>
-
-                  {/* Add Article Form */}
-                  {showAddArticleForm && (
-                    <form onSubmit={handleAddArticle} className="profile-form-box">
-                      <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--forest-deep)', margin: '0 0 1rem 0' }}>
-                        Link a New Article or Essay
-                      </h4>
-                      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
-                        <div>
-                          <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
-                            Article Title
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            placeholder="e.g. The Quiet Magic of Reading Classics"
-                            value={newArticleTitle}
-                            onChange={(e) => setNewArticleTitle(e.target.value)}
-                            style={{
-                              width: '100%',
-                              padding: '0.65rem 0.9rem',
-                              borderRadius: '10px',
-                              border: '1.5px solid var(--border-warm)',
-                              background: 'var(--bg-surface-soft)',
-                              fontFamily: 'inherit',
-                              fontSize: '0.9rem'
-                            }}
-                          />
-                        </div>
-
-                        <div>
-                          <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
-                            Platform
-                          </label>
-                          <select
-                            value={newArticlePlatform}
-                            onChange={(e) => setNewArticlePlatform(e.target.value)}
-                            style={{
-                              width: '100%',
-                              padding: '0.65rem 0.9rem',
-                              borderRadius: '10px',
-                              border: '1.5px solid var(--border-warm)',
-                              background: 'var(--bg-surface-soft)',
-                              fontFamily: 'inherit',
-                              fontSize: '0.9rem'
-                            }}
-                          >
-                            <option value="Substack">Substack</option>
-                            <option value="Medium">Medium</option>
-                            <option value="LinkedIn">LinkedIn</option>
-                          </select>
-                        </div>
-                      </div>
-
-                      <div style={{ marginBottom: '1.2rem' }}>
-                        <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
-                          Article URL
-                        </label>
-                        <input
-                          type="url"
-                          required
-                          placeholder="https://substack.com/@username/your-essay"
-                          value={newArticleUrl}
-                          onChange={(e) => setNewArticleUrl(e.target.value)}
-                          style={{
-                            width: '100%',
-                            padding: '0.65rem 0.9rem',
-                            borderRadius: '10px',
-                            border: '1.5px solid var(--border-warm)',
-                            background: 'var(--bg-surface-soft)',
-                            fontFamily: 'inherit',
-                            fontSize: '0.9rem'
-                          }}
-                        />
-                      </div>
-
-                      <div style={{ display: 'flex', gap: '0.8rem' }}>
-                        <button type="submit" className="btn-search-atelier" style={{ padding: '0.55rem 1.4rem', fontSize: '0.85rem' }}>
-                          Save to Profile
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setShowAddArticleForm(false)}
-                          style={{ background: 'transparent', border: '1px solid var(--border-warm)', padding: '0.55rem 1.2rem', borderRadius: '9999px', cursor: 'pointer', fontSize: '0.85rem' }}
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    </form>
-                  )}
 
                   {/* Articles Grid */}
                   {userArticles.length === 0 ? (
                     <div style={{ textAlign: 'center', padding: '4.5rem 1.5rem', background: 'var(--bg-surface)', borderRadius: '20px', border: '1px dashed var(--border-warm)' }}>
                       <div style={{ fontSize: '2.5rem', marginBottom: '0.8rem' }}>✍️</div>
                       <p style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', color: 'var(--forest-deep)', marginBottom: '0.4rem' }}>
-                        No articles or essays linked yet.
+                        No articles or essays shared yet.
                       </p>
                       <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1.4rem' }}>
-                        Share your published thoughts, reviews, or Substack essays with readers.
+                        Share your published thoughts, reviews, or Substack essays with fellow readers in The Reading Room.
                       </p>
                       <button
                         className="btn-search-atelier"
-                        style={{ padding: '0.6rem 1.6rem', fontSize: '0.86rem' }}
-                        onClick={() => setShowAddArticleForm(true)}
+                        style={{ padding: '0.65rem 1.8rem', fontSize: '0.88rem' }}
+                        onClick={() => {
+                          navigateTo('articles')
+                          setShowShareEssayForm(true)
+                          window.scrollTo({ top: 0, behavior: 'smooth' })
+                        }}
                       >
-                        + Link Your First Article
+                        Share an Article in The Reading Room →
                       </button>
                     </div>
                   ) : (
