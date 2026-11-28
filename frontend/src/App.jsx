@@ -622,30 +622,6 @@ function App() {
     }
   }, [userQuotes])
 
-  const [showAddQuoteForm, setShowAddQuoteForm] = useState(false)
-  const [newQuoteText, setNewQuoteText] = useState('')
-  const [newQuoteAuthor, setNewQuoteAuthor] = useState('')
-  const [newQuoteBook, setNewQuoteBook] = useState('')
-
-  const handleAddQuote = (e) => {
-    e.preventDefault()
-    if (!newQuoteText.trim()) return
-    const cleanQuote = newQuoteText.trim().replace(/^["“'‘]+/, '').replace(/["”'’]+$/, '').trim()
-    if (!cleanQuote) return
-    const newQ = {
-      id: `quote-${Date.now()}`,
-      quote: cleanQuote,
-      author: newQuoteAuthor.trim() || 'Unknown Author',
-      book: newQuoteBook.trim() || '',
-      date: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-    }
-    setUserQuotes((prev) => [newQ, ...prev])
-    setNewQuoteText('')
-    setNewQuoteAuthor('')
-    setNewQuoteBook('')
-    setShowAddQuoteForm(false)
-  }
-
   const handleDeleteQuote = (id) => {
     setUserQuotes((prev) => prev.filter((q) => q.id !== id))
   }
@@ -4150,130 +4126,37 @@ function App() {
               {/* TAB 3: FAVORITE BOOK QUOTES */}
               {profileActiveTab === 'quotes' && (
                 <div>
-                  <div className="profile-section-topbar">
+                  <div className="profile-section-topbar" style={{ marginBottom: '1.8rem' }}>
                     <div>
                       <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: 'var(--forest-deep)', margin: 0 }}>
                         Your Favorite Book Lines & Quotes
                       </h3>
                       <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
-                        Your quiet journal of memorable lines, quotes, and words that stayed with you.
+                        All the memorable lines and favorite quotes you've shared in The Community.
                       </p>
                     </div>
-
-                    <button
-                      className="btn-search-atelier"
-                      style={{ padding: '0.55rem 1.3rem', fontSize: '0.84rem' }}
-                      onClick={() => setShowAddQuoteForm(!showAddQuoteForm)}
-                    >
-                      {showAddQuoteForm ? '✕ Close Form' : '+ Save a Quote'}
-                    </button>
                   </div>
-
-                  {/* Add Quote Form */}
-                  {showAddQuoteForm && (
-                    <form onSubmit={handleAddQuote} className="profile-form-box">
-                      <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--forest-deep)', margin: '0 0 1rem 0' }}>
-                        Add a Memorable Passage
-                      </h4>
-
-                      <div style={{ marginBottom: '1rem' }}>
-                        <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
-                          Quote or Passage Text
-                        </label>
-                        <textarea
-                          required
-                          rows={3}
-                          placeholder="Paste the lines that touched your soul..."
-                          value={newQuoteText}
-                          onChange={(e) => setNewQuoteText(e.target.value)}
-                          style={{
-                            width: '100%',
-                            padding: '0.75rem 0.9rem',
-                            borderRadius: '10px',
-                            border: '1.5px solid var(--border-warm)',
-                            background: 'var(--bg-surface-soft)',
-                            fontFamily: 'inherit',
-                            fontSize: '0.9rem',
-                            lineHeight: 1.6
-                          }}
-                        />
-                      </div>
-
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.2rem' }}>
-                        <div>
-                          <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
-                            Author
-                          </label>
-                          <input
-                            type="text"
-                            placeholder="e.g. Donna Tartt"
-                            value={newQuoteAuthor}
-                            onChange={(e) => setNewQuoteAuthor(e.target.value)}
-                            style={{
-                              width: '100%',
-                              padding: '0.65rem 0.9rem',
-                              borderRadius: '10px',
-                              border: '1.5px solid var(--border-warm)',
-                              background: 'var(--bg-surface-soft)',
-                              fontFamily: 'inherit',
-                              fontSize: '0.9rem'
-                            }}
-                          />
-                        </div>
-
-                        <div>
-                          <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
-                            Book Title (Optional)
-                          </label>
-                          <input
-                            type="text"
-                            placeholder="e.g. The Secret History"
-                            value={newQuoteBook}
-                            onChange={(e) => setNewQuoteBook(e.target.value)}
-                            style={{
-                              width: '100%',
-                              padding: '0.65rem 0.9rem',
-                              borderRadius: '10px',
-                              border: '1.5px solid var(--border-warm)',
-                              background: 'var(--bg-surface-soft)',
-                              fontFamily: 'inherit',
-                              fontSize: '0.9rem'
-                            }}
-                          />
-                        </div>
-                      </div>
-
-                      <div style={{ display: 'flex', gap: '0.8rem' }}>
-                        <button type="submit" className="btn-search-atelier" style={{ padding: '0.55rem 1.4rem', fontSize: '0.85rem' }}>
-                          Save Quote
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setShowAddQuoteForm(false)}
-                          style={{ background: 'transparent', border: '1px solid var(--border-warm)', padding: '0.55rem 1.2rem', borderRadius: '9999px', cursor: 'pointer', fontSize: '0.85rem' }}
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    </form>
-                  )}
 
                   {/* Quotes Grid */}
                   {userQuotes.length === 0 ? (
                     <div style={{ textAlign: 'center', padding: '4.5rem 1.5rem', background: 'var(--bg-surface)', borderRadius: '20px', border: '1px dashed var(--border-warm)' }}>
                       <div style={{ fontSize: '2.5rem', marginBottom: '0.8rem' }}>🕯️</div>
                       <p style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', color: 'var(--forest-deep)', marginBottom: '0.4rem' }}>
-                        Your quote collection is quiet.
+                        No quotes or memorable lines yet.
                       </p>
                       <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1.4rem' }}>
-                        Save lines, passages, and thoughts from books that stayed with you.
+                        Recommend a book in The Community and share the lines that stayed with you.
                       </p>
                       <button
                         className="btn-search-atelier"
-                        style={{ padding: '0.6rem 1.6rem', fontSize: '0.86rem' }}
-                        onClick={() => setShowAddQuoteForm(true)}
+                        style={{ padding: '0.65rem 1.8rem', fontSize: '0.88rem' }}
+                        onClick={() => {
+                          navigateTo('community')
+                          setShowCommunityForm(true)
+                          window.scrollTo({ top: 0, behavior: 'smooth' })
+                        }}
                       >
-                        + Save Your First Quote
+                        Share a Favorite Quote in The Community →
                       </button>
                     </div>
                   ) : (
