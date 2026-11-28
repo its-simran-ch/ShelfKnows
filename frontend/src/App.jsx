@@ -4132,7 +4132,7 @@ function App() {
                         Your Favorite Book Lines & Quotes
                       </h3>
                       <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
-                        All the memorable lines and favorite quotes you've shared in The Community.
+                        All your favourite lines and quotes you've shared in The Community.
                       </p>
                     </div>
                   </div>
