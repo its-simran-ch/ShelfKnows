@@ -630,9 +630,11 @@ function App() {
   const handleAddQuote = (e) => {
     e.preventDefault()
     if (!newQuoteText.trim()) return
+    const cleanQuote = newQuoteText.trim().replace(/^["“'‘]+/, '').replace(/["”'’]+$/, '').trim()
+    if (!cleanQuote) return
     const newQ = {
       id: `quote-${Date.now()}`,
-      quote: newQuoteText.trim(),
+      quote: cleanQuote,
       author: newQuoteAuthor.trim() || 'Unknown Author',
       book: newQuoteBook.trim() || '',
       date: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
@@ -826,6 +828,21 @@ function App() {
       } catch { }
       return updated
     })
+
+    // Auto-sync favorite quote to Profile ("Your Favorite Book Lines & Quotes") if provided
+    if (commQuote.trim()) {
+      const cleanQuote = commQuote.trim().replace(/^["“'‘]+/, '').replace(/["”'’]+$/, '').trim()
+      if (cleanQuote) {
+        const newQuoteItem = {
+          id: `quote-${Date.now()}`,
+          quote: cleanQuote,
+          author: authorVal !== 'Unknown Author' ? authorVal : '',
+          book: titleVal,
+          date: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+        }
+        setUserQuotes((prev) => [newQuoteItem, ...prev.filter((q) => q.quote.toLowerCase() !== cleanQuote.toLowerCase())])
+      }
+    }
 
     setCommBookTitle('')
     setCommBookAuthor('')
