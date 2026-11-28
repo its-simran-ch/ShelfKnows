@@ -3855,7 +3855,7 @@ function App() {
                   className={`profile-tab-btn ${profileActiveTab === 'writing' ? 'active' : ''}`}
                   onClick={() => setProfileActiveTab('writing')}
                 >
-                  <span>Your Essays & Writing Corner</span>
+                  <span>Your Writing Corner</span>
                   <span className="profile-tab-counter">{userArticles.length}</span>
                 </button>
 
@@ -3863,7 +3863,7 @@ function App() {
                   className={`profile-tab-btn ${profileActiveTab === 'quotes' ? 'active' : ''}`}
                   onClick={() => setProfileActiveTab('quotes')}
                 >
-                  <span>Your Favorite Book Quotes & Passages</span>
+                  <span>Your Favorite Book Lines & Quotes</span>
                   <span className="profile-tab-counter">{userQuotes.length}</span>
                 </button>
               </div>
@@ -4035,7 +4035,7 @@ function App() {
                   <div className="profile-section-topbar">
                     <div>
                       <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: 'var(--forest-deep)', margin: 0 }}>
-                        Your Essays & Writing Corner
+                        Your Writing Corner
                       </h3>
                       <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
                         Showcase your Substack newsletters, book essays, and published reflections.
@@ -4230,10 +4230,10 @@ function App() {
                   <div className="profile-section-topbar">
                     <div>
                       <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: 'var(--forest-deep)', margin: 0 }}>
-                        Your Favorite Book Quotes & Passages
+                        Your Favorite Book Lines & Quotes
                       </h3>
                       <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
-                        Your quiet journal of memorable lines, passages, and words that stayed with you.
+                        Your quiet journal of memorable lines, quotes, and words that stayed with you.
                       </p>
                     </div>
 
