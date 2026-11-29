@@ -216,6 +216,47 @@ body {
   .nav-menu-links::-webkit-scrollbar {
     display: none;
   }
+
+  .nav-profile-back-wrap {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    padding-top: 0.2rem;
+  }
+}
+
+.nav-profile-back-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-nav-back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid var(--border-warm);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 9999px;
+  padding: 0.48rem 1.35rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--forest-deep);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+}
+
+.btn-nav-back-home:hover {
+  background: #FFFFFF;
+  color: var(--forest-deep);
+  border-color: var(--forest-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .nav-link-item {

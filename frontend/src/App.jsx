@@ -1911,39 +1911,51 @@ function App() {
           <img src="/logo.png" alt="ShelfKnows Logo" className="brand-logo-img" />
         </div>
 
-        {/* Center Menu Links */}
-        <ul className="nav-menu-links">
-          <li className="nav-link-item">
-            <button className={`nav-btn ${currentPage === 'home' ? 'active' : ''}`} onClick={() => navigateTo('home')}>
-              Home
+        {/* Center Menu Links (Hidden on Profile, replaced with clean Back to Home button) */}
+        {currentPage === 'profile' ? (
+          <div className="nav-profile-back-wrap">
+            <button
+              className="btn-nav-back-home"
+              onClick={() => navigateTo('home')}
+            >
+              <span>←</span>
+              <span>Back to Home</span>
             </button>
-          </li>
+          </div>
+        ) : (
+          <ul className="nav-menu-links">
+            <li className="nav-link-item">
+              <button className={`nav-btn ${currentPage === 'home' ? 'active' : ''}`} onClick={() => navigateTo('home')}>
+                Home
+              </button>
+            </li>
 
 
-          <li className="nav-link-item">
-            <button className={`nav-btn ${currentPage === 'authors' ? 'active' : ''}`} onClick={() => navigateTo('authors')}>
-              Authors
-            </button>
-          </li>
+            <li className="nav-link-item">
+              <button className={`nav-btn ${currentPage === 'authors' ? 'active' : ''}`} onClick={() => navigateTo('authors')}>
+                Authors
+              </button>
+            </li>
 
-          <li className="nav-link-item">
-            <button className={`nav-btn ${currentPage === 'articles' ? 'active' : ''}`} onClick={() => navigateTo('articles')}>
-              Reading Room
-            </button>
-          </li>
+            <li className="nav-link-item">
+              <button className={`nav-btn ${currentPage === 'articles' ? 'active' : ''}`} onClick={() => navigateTo('articles')}>
+                Reading Room
+              </button>
+            </li>
 
-          <li className="nav-link-item">
-            <button className={`nav-btn ${currentPage === 'community' ? 'active' : ''}`} onClick={() => navigateTo('community')}>
-              Community
-            </button>
-          </li>
+            <li className="nav-link-item">
+              <button className={`nav-btn ${currentPage === 'community' ? 'active' : ''}`} onClick={() => navigateTo('community')}>
+                Community
+              </button>
+            </li>
 
-          <li className="nav-link-item">
-            <button className={`nav-btn ${currentPage === 'about' ? 'active' : ''}`} onClick={() => navigateTo('about')}>
-              About ShelfKnows
-            </button>
-          </li>
-        </ul>
+            <li className="nav-link-item">
+              <button className={`nav-btn ${currentPage === 'about' ? 'active' : ''}`} onClick={() => navigateTo('about')}>
+                About ShelfKnows
+              </button>
+            </li>
+          </ul>
+        )}
 
         {/* Right Actions */}
         <div className="nav-actions-group">
@@ -3802,6 +3814,25 @@ function App() {
             </div>
           ) : (
             <>
+              {/* Profile Context Header */}
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginBottom: '1rem',
+                padding: '0 0.25rem'
+              }}>
+                <span style={{
+                  fontSize: '0.78rem',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  fontWeight: 700,
+                  color: 'var(--text-muted)'
+                }}>
+                  Reader Sanctuary · Your Profile
+                </span>
+              </div>
+
               {/* Profile Identity Card */}
               <div className="profile-hero-card">
                 <div className="profile-identity-group">
