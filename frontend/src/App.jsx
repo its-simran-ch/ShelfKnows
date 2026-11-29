@@ -405,7 +405,6 @@ function App() {
   const [editName, setEditName] = useState('')
   const [editPhoto, setEditPhoto] = useState(null)
   const [editHeadline, setEditHeadline] = useState('')
-  const [editBio, setEditBio] = useState('')
   const [editLoading, setEditLoading] = useState(false)
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
   const profileDropdownRef = useRef(null)
@@ -1479,7 +1478,7 @@ function App() {
             .update({
               full_name: cleanName,
               headline: cleanHeadline,
-              bio: editBio,
+              bio: cleanHeadline,
               avatar_url: editPhoto
             })
             .eq('id', user.id)
@@ -1492,7 +1491,7 @@ function App() {
         ...(prev || {}),
         full_name: cleanName,
         headline: cleanHeadline,
-        bio: editBio,
+        bio: cleanHeadline,
         avatar_url: editPhoto
       }))
 
@@ -4007,8 +4006,7 @@ function App() {
                         onClick={() => {
                           setEditName(profile?.full_name || user?.user_metadata?.full_name || '')
                           setEditPhoto(userPhoto || null)
-                          setEditHeadline(profile?.headline || user?.user_metadata?.headline || '')
-                          setEditBio(profile?.bio || '')
+                          setEditHeadline(profile?.headline || user?.user_metadata?.headline || profile?.bio || '')
                           setShowEditProfileModal(true)
                         }}
                         className="profile-edit-btn"
@@ -5682,11 +5680,11 @@ function App() {
 
                   <div>
                     <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                      Reader Headline <span style={{ color: 'var(--text-muted)', fontWeight: 400, textTransform: 'none' }}>(Optional)</span>
+                      Reader Bio <span style={{ color: 'var(--text-muted)', fontWeight: 400, textTransform: 'none' }}>(Optional)</span>
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. Student, Software Engineer, Avid Reader"
+                      placeholder="e.g. Your Fellow Reader, or Avid reader exploring quiet mysteries"
                       value={authHeadline}
                       onChange={(e) => setAuthHeadline(e.target.value)}
                       style={{
@@ -6029,16 +6027,16 @@ function App() {
                 />
               </div>
 
-              {/* Reader Headline */}
+              {/* Reader Bio */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Reader Headline <span style={{ color: 'var(--text-muted)', fontWeight: 400, textTransform: 'none' }}>(Optional)</span>
+                  Reader Bio <span style={{ color: 'var(--text-muted)', fontWeight: 400, textTransform: 'none' }}>(Optional)</span>
                 </label>
                 <input
                   type="text"
                   value={editHeadline}
                   onChange={(e) => setEditHeadline(e.target.value)}
-                  placeholder="e.g. Student, Software Engineer, Avid Reader, Creator of ShelfKnows"
+                  placeholder="e.g. Your Fellow Reader, or Avid reader exploring quiet mysteries"
                   style={{
                     width: '100%',
                     padding: '0.75rem 1rem',
@@ -6047,31 +6045,6 @@ function App() {
                     background: 'var(--bg-surface)',
                     fontSize: '0.92rem',
                     fontFamily: 'inherit',
-                    boxSizing: 'border-box'
-                  }}
-                />
-              </div>
-
-              {/* Bio / Reflection */}
-              <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Reader Bio (Optional)
-                </label>
-                <textarea
-                  rows={3}
-                  value={editBio}
-                  onChange={(e) => setEditBio(e.target.value)}
-                  placeholder="Share a short note about your reading tastes or favorite books..."
-                  style={{
-                    width: '100%',
-                    padding: '0.75rem 1rem',
-                    borderRadius: '10px',
-                    border: '1.2px solid var(--border-warm)',
-                    background: 'var(--bg-surface)',
-                    fontSize: '0.9rem',
-                    fontFamily: 'inherit',
-                    lineHeight: 1.5,
-                    resize: 'vertical',
                     boxSizing: 'border-box'
                   }}
                 />
@@ -6182,8 +6155,7 @@ function App() {
                   setShowProfileModal(false)
                   setEditName(profile?.full_name || user?.user_metadata?.full_name || '')
                   setEditPhoto(userPhoto || null)
-                  setEditHeadline(profile?.headline || user?.user_metadata?.headline || '')
-                  setEditBio(profile?.bio || '')
+                  setEditHeadline(profile?.headline || user?.user_metadata?.headline || profile?.bio || '')
                   setShowEditProfileModal(true)
                 }}
                 style={{
