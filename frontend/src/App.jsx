@@ -596,27 +596,49 @@ function App() {
     setReadingRoomArticles((prev) => prev.filter((a) => a.id !== id))
   }
 
-  // User Quotes (Shelf Passages)
+  // User Quotes (Community Highlights & Favorite Book Lines)
   const [userQuotes, setUserQuotes] = useState(() => {
+    const defaultQuote = {
+      id: 'quote-let-them-theory',
+      quote: "Let them judge. Let them react. Let them doubt you. Let them be wrong about you. Your peace does not depend on their decision.",
+      author: "Mel Robbins",
+      book: "The Let Them Theory",
+      date: "Nov 2026"
+    }
+
     try {
-      const local = localStorage.getItem('shelfknows_user_quotes')
-      return local ? JSON.parse(local) : [
-        {
-          id: 'quote-sample-1',
-          quote: "A reader lives a thousand lives before he dies. The man who never reads lives only one.",
-          author: "George R.R. Martin",
-          book: "A Dance with Dragons",
-          date: "Nov 2026"
+      // 1. Check updated v2 storage
+      const localV2 = localStorage.getItem('shelfknows_user_quotes_v2')
+      if (localV2) {
+        const parsed = JSON.parse(localV2)
+        if (Array.isArray(parsed)) {
+          return parsed.filter(q => q.id !== 'quote-sample-1' && !q.quote.includes("A reader lives a thousand lives"))
         }
-      ]
+      }
+
+      // 2. Migrate from v1 storage (cleaning out old dummy sample quote)
+      const localV1 = localStorage.getItem('shelfknows_user_quotes')
+      if (localV1) {
+        const parsed = JSON.parse(localV1)
+        if (Array.isArray(parsed)) {
+          const cleaned = parsed.filter(q => q.id !== 'quote-sample-1' && !q.quote.includes("A reader lives a thousand lives"))
+          if (cleaned.length > 0) {
+            const hasDefault = cleaned.some(q => q.quote.toLowerCase() === defaultQuote.quote.toLowerCase())
+            return hasDefault ? cleaned : [defaultQuote, ...cleaned]
+          }
+        }
+      }
+
+      return [defaultQuote]
     } catch {
-      return []
+      return [defaultQuote]
     }
   })
 
   useEffect(() => {
     try {
-      localStorage.setItem('shelfknows_user_quotes', JSON.stringify(userQuotes))
+      localStorage.setItem('shelfknows_user_quotes_v2', JSON.stringify(userQuotes))
+      localStorage.removeItem('shelfknows_user_quotes')
     } catch (e) {
       console.error(e)
     }
