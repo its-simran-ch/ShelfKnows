@@ -3955,7 +3955,7 @@ function App() {
                           : `No books marked as "${shelfFilter === 'saved' ? 'Want to Read' : shelfFilter === 'reading' ? 'Currently Reading' : 'Finished'}".`}
                       </p>
                       <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1.4rem' }}>
-                        Discover stories across 50,000+ real books and tap the bookmark star to save them here.
+                        Discover books that resonate with you, and bookmark the ones you want to pick up next.
                       </p>
                       <button
                         className="btn-search-atelier"
