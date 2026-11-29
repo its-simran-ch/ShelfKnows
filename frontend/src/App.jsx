@@ -179,6 +179,138 @@ const CommunityBookCover = ({ cover, title, author, genre }) => {
   )
 }
 
+// Zero-cost client-side image compression: crops to a clean square and converts to lightweight JPEG data URL
+function compressImageFile(file, maxDim = 256, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type.startsWith('image/')) {
+      return reject(new Error('Please select a valid image file.'))
+    }
+    const reader = new FileReader()
+    reader.onerror = () => reject(new Error('Failed to read image file.'))
+    reader.onload = (e) => {
+      const img = new Image()
+      img.onerror = () => reject(new Error('Failed to load image.'))
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas')
+          const width = img.naturalWidth || img.width
+          const height = img.naturalHeight || img.height
+
+          // Square center crop
+          const minSide = Math.min(width, height)
+          const sx = (width - minSide) / 2
+          const sy = (height - minSide) / 2
+
+          const targetSize = Math.min(maxDim, minSide)
+          canvas.width = targetSize
+          canvas.height = targetSize
+
+          const ctx = canvas.getContext('2d')
+          ctx.imageSmoothingEnabled = true
+          ctx.imageSmoothingQuality = 'high'
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, targetSize, targetSize)
+
+          const dataUrl = canvas.toDataURL('image/jpeg', quality)
+          resolve(dataUrl)
+        } catch (err) {
+          reject(err)
+        }
+      }
+      img.src = e.target.result
+    }
+    reader.readAsDataURL(file)
+  })
+}
+
+// Sophisticated literary color palette for Initial Letter Avatar fallback
+const AVATAR_PALETTE = [
+  'linear-gradient(135deg, #1E2E24 0%, #2D4A3A 100%)', // Signature Deep Forest
+  'linear-gradient(135deg, #2A3B4C 0%, #3C526A 100%)', // Deep Literary Navy
+  'linear-gradient(135deg, #4A2E2B 0%, #6E443F 100%)', // Terracotta Roast
+  'linear-gradient(135deg, #2E3E34 0%, #465D4F 100%)', // Pine & Moss
+  'linear-gradient(135deg, #3D2B3D 0%, #5E425E 100%)', // Muted Plum
+  'linear-gradient(135deg, #3B382A 0%, #5C5741 100%)'  // Warm Vintage Olive
+]
+
+function getAvatarBackground(name) {
+  if (!name) return AVATAR_PALETTE[0]
+  let hash = 0
+  for (let i = 0; i < name.length; i++) {
+    hash = name.charCodeAt(i) + ((hash << 5) - hash)
+  }
+  const index = Math.abs(hash) % AVATAR_PALETTE.length
+  return AVATAR_PALETTE[index]
+}
+
+// Reusable user avatar: displays uploaded image or an elegant Initial Letter circle fallback
+function UserAvatar({ src, name = 'Reader', size = 40, className = '', style = {}, onClick, title }) {
+  const [imgError, setImgError] = useState(false)
+  const initial = (name || 'Reader').trim().charAt(0).toUpperCase() || 'R'
+
+  useEffect(() => {
+    setImgError(false)
+  }, [src])
+
+  const isOldCartoon = typeof src === 'string' && src.includes('/Avatar/')
+
+  if (src && !imgError && !isOldCartoon) {
+    return (
+      <img
+        src={src}
+        alt={name || 'Avatar'}
+        className={className}
+        onError={() => setImgError(true)}
+        onClick={onClick}
+        title={title || name}
+        style={{
+          width: size,
+          height: size,
+          minWidth: size,
+          minHeight: size,
+          borderRadius: '50%',
+          objectFit: 'cover',
+          display: 'block',
+          flexShrink: 0,
+          ...style
+        }}
+      />
+    )
+  }
+
+  const fontSize = Math.max(12, Math.round(size * 0.42))
+
+  return (
+    <div
+      className={className}
+      onClick={onClick}
+      title={title || name}
+      style={{
+        width: size,
+        height: size,
+        minWidth: size,
+        minHeight: size,
+        borderRadius: '50%',
+        background: getAvatarBackground(name),
+        color: '#FFFFFF',
+        fontFamily: 'var(--font-heading)',
+        fontWeight: 700,
+        fontSize: `${fontSize}px`,
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textTransform: 'uppercase',
+        userSelect: 'none',
+        flexShrink: 0,
+        boxShadow: 'var(--shadow-sm)',
+        lineHeight: 1,
+        ...style
+      }}
+    >
+      {initial}
+    </div>
+  )
+}
+
 const FEMALE_AVATAR_SRC = '/Avatar/female_profile.png?v=3'
 const MALE_AVATAR_SRC = '/Avatar/male_profile.png?v=3'
 
@@ -193,7 +325,7 @@ const INITIAL_COMMUNITY_POSTS = [
     favorite_quote: 'Let them judge. Let them react. Let them doubt you. Let them be wrong about you. Your peace does not depend on their decision.',
     author_name: 'Simran Chaudhary',
     author_role: 'Your Fellow Reader',
-    avatar: FEMALE_AVATAR_SRC,
+    avatar: null,
     date: '',
     likes: 0,
     user_liked: false,
@@ -271,21 +403,20 @@ function App() {
   const [showProfileModal, setShowProfileModal] = useState(false)
   const [showEditProfileModal, setShowEditProfileModal] = useState(false)
   const [editName, setEditName] = useState('')
-  const [editGender, setEditGender] = useState('female')
+  const [editPhoto, setEditPhoto] = useState(null)
   const [editHeadline, setEditHeadline] = useState('')
   const [editBio, setEditBio] = useState('')
   const [editLoading, setEditLoading] = useState(false)
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
   const profileDropdownRef = useRef(null)
-  const [userAvatar, setUserAvatar] = useState(() => {
+  const [userPhoto, setUserPhoto] = useState(() => {
     try {
-      return localStorage.getItem('shelfknows_avatar_gender') || 'female'
+      return localStorage.getItem('shelfknows_user_photo') || null
     } catch {
-      return 'female'
+      return null
     }
   })
-  const [authGender, setAuthGender] = useState('female')
-  const currentAvatarSrc = userAvatar === 'male' ? MALE_AVATAR_SRC : FEMALE_AVATAR_SRC
+  const currentAvatarSrc = userPhoto || null
 
   // 1b. Reader Profile & Sanctum State
   const [profileActiveTab, setProfileActiveTab] = useState('shelf') // 'shelf' | 'writing' | 'quotes'
@@ -507,8 +638,7 @@ function App() {
       coverImage: essayCoverImage.trim() || '/articles/article1.jpeg',
       teaser: essayTeaser.trim() || `A thoughtful essay shared by ${authorDisplayName} on ${essayPlatform || 'Substack'}.`,
       author: authorDisplayName,
-      avatar: currentAvatarSrc,
-      gender: userAvatar,
+      avatar: userPhoto || null,
       date: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
       author_id: user?.id || null
     }
@@ -578,8 +708,7 @@ function App() {
       coverImage: '/articles/article1.jpeg',
       teaser: 'An essay shared by ' + authorDisplayName,
       author: authorDisplayName,
-      avatar: currentAvatarSrc,
-      gender: userAvatar,
+      avatar: userPhoto || null,
       date: newArt.date,
       author_id: user?.id || null
     }
@@ -655,31 +784,16 @@ function App() {
       if (local) {
         const parsed = JSON.parse(local)
         if (Array.isArray(parsed)) {
-          const resolveAvatar = (av, name, gender) => {
-            if (av && typeof av === 'string') {
-              if (av.includes('female')) return FEMALE_AVATAR_SRC
-              if (av.includes('male')) return MALE_AVATAR_SRC
-              if (av.startsWith('http') || av.startsWith('/')) return av
+          const resolveAvatar = (av) => {
+            if (av && typeof av === 'string' && (av.startsWith('data:image') || (av.startsWith('http') && !av.includes('/Avatar/')))) {
+              return av
             }
-            if (gender === 'male') return MALE_AVATAR_SRC
-            if (gender === 'female') return FEMALE_AVATAR_SRC
-            const aName = (name || '').toLowerCase()
-            const maleList = [
-              'kabir', 'rohan', 'aditya', 'devansh', 'arjun', 'karan', 'rahul', 'vikram',
-              'naveen', 'deepak', 'varun', 'amit', 'raj', 'aman', 'ayush', 'yash', 'siddharth',
-              'mohit', 'matt', 'james', 'marcus', 'satoshi', 'toshikazu'
-            ]
-            for (const m of maleList) {
-              if (aName.includes(m)) return MALE_AVATAR_SRC
-            }
-            return FEMALE_AVATAR_SRC
+            return null
           }
 
           return parsed.map((p, idx) => {
             const initialMatch = INITIAL_COMMUNITY_POSTS.find((ip) => ip.id === p.id)
             if (initialMatch) {
-              const authorName = p.author_name || initialMatch.author_name || 'Reader'
-              const authorGender = p.gender || initialMatch.gender || null
               return {
                 ...initialMatch,
                 ...p,
@@ -691,21 +805,18 @@ function App() {
                 genre: initialMatch.genre,
                 author_role: 'Your Fellow Reader',
                 date: '',
-                avatar: resolveAvatar(initialMatch.avatar || p.avatar, authorName, authorGender),
-                gender: authorGender || 'female',
+                avatar: resolveAvatar(initialMatch.avatar || p.avatar),
                 liked_by: Array.isArray(p.liked_by) ? p.liked_by : (initialMatch.liked_by || []),
                 comments: Array.isArray(p.comments) ? p.comments : (initialMatch.comments || [])
               }
             }
 
-            const authorName = p.author_name || 'Reader'
-            const authorGender = p.gender || null
             const isCorruptedCover = p.book_cover === 'https://covers.openlibrary.org/b/id/15152033-M.jpg' && !p.book_title?.toLowerCase().includes('let them')
 
             return {
               ...p,
               book_cover: isCorruptedCover ? null : p.book_cover,
-              avatar: resolveAvatar(p.avatar, authorName, authorGender),
+              avatar: resolveAvatar(p.avatar),
               liked_by: Array.isArray(p.liked_by) ? p.liked_by : [],
               comments: Array.isArray(p.comments) ? p.comments : []
             }
@@ -760,7 +871,7 @@ function App() {
     if (!commBookTitle.trim() || !commWhyLoved.trim()) return
 
     const authorDisplayName = commAuthorName.trim() || (user ? (profile?.full_name || user?.user_metadata?.full_name || 'Reader') : 'Fellow Reader')
-    const activeAvatar = userAvatar === 'male' ? MALE_AVATAR_SRC : FEMALE_AVATAR_SRC
+    const activeAvatar = userPhoto || null
     const titleVal = commBookTitle.trim()
     const authorVal = commBookAuthor.trim() || 'Unknown Author'
 
@@ -810,7 +921,6 @@ function App() {
       author_name: authorDisplayName,
       author_role: authorHeadline,
       avatar: activeAvatar,
-      gender: userAvatar,
       date: 'Just now',
       likes: 0,
       user_liked: false,
@@ -880,7 +990,7 @@ function App() {
 
   const handleToggleLike = (postId) => {
     const activeName = (profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : 'Simran Chaudhary')).trim()
-    const activeAvatar = userAvatar === 'male' ? MALE_AVATAR_SRC : FEMALE_AVATAR_SRC
+    const activeAvatar = userPhoto || null
 
     setCommunityPosts((prev) =>
       prev.map((p) => {
@@ -917,34 +1027,23 @@ function App() {
     }))
   }
 
-  const getAuthorAvatar = (name, explicitAvatar, explicitGender) => {
+  const getAuthorAvatar = (name, explicitAvatar) => {
     const aName = (name || '').trim().toLowerCase()
     const activeName = (profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : 'Simran Chaudhary')).trim().toLowerCase()
     if (aName === activeName || aName === 'you' || aName === 'reader' || (aName.includes('simran') && activeName.includes('simran'))) {
-      return userAvatar === 'male' ? MALE_AVATAR_SRC : FEMALE_AVATAR_SRC
+      return userPhoto || null
     }
 
     if (explicitAvatar && typeof explicitAvatar === 'string') {
-      if (explicitAvatar.includes('female')) return FEMALE_AVATAR_SRC
-      if (explicitAvatar.includes('male')) return MALE_AVATAR_SRC
-      if (explicitAvatar.startsWith('http') || explicitAvatar.startsWith('/')) return explicitAvatar
+      if (explicitAvatar.startsWith('data:image') || (explicitAvatar.startsWith('http') && !explicitAvatar.includes('/Avatar/'))) {
+        return explicitAvatar
+      }
     }
-    if (explicitGender === 'male') return MALE_AVATAR_SRC
-    if (explicitGender === 'female') return FEMALE_AVATAR_SRC
-
-    const maleList = [
-      'kabir', 'rohan', 'aditya', 'devansh', 'arjun', 'karan', 'rahul', 'vikram',
-      'naveen', 'deepak', 'varun', 'amit', 'raj', 'aman', 'ayush', 'yash', 'siddharth',
-      'mohit', 'matt', 'james', 'marcus', 'satoshi', 'toshikazu'
-    ]
-    for (const m of maleList) {
-      if (aName.includes(m)) return MALE_AVATAR_SRC
-    }
-    return FEMALE_AVATAR_SRC
+    return null
   }
 
   const getCommentAvatar = (comment) => {
-    return getAuthorAvatar(comment?.author_name || comment?.author, comment?.avatar, comment?.gender)
+    return getAuthorAvatar(comment?.author_name || comment?.author, comment?.avatar)
   }
 
   const getAuthorHeadline = (authorName, articleRole) => {
@@ -967,14 +1066,13 @@ function App() {
 
     const commenterName = user ? (profile?.full_name || 'Simran Chaudhary') : 'Simran Chaudhary'
     const parentReply = replyingTo[postId]
-    const activeCommenterAvatar = userAvatar === 'male' ? MALE_AVATAR_SRC : FEMALE_AVATAR_SRC
+    const activeCommenterAvatar = userPhoto || null
 
     const newComment = {
       id: `c-${Date.now()}`,
       author_id: user?.id || null,
       author_name: commenterName,
       avatar: activeCommenterAvatar,
-      gender: userAvatar,
       text,
       date: 'Just now',
       reply_to_id: parentReply?.id || null,
@@ -1336,22 +1434,6 @@ function App() {
     }
   }
 
-  const handleAvatarChange = async (gender) => {
-    setUserAvatar(gender)
-    try {
-      localStorage.setItem('shelfknows_avatar_gender', gender)
-    } catch { }
-    if (user) {
-      try {
-        await supabase.auth.updateUser({
-          data: { avatar_gender: gender }
-        })
-      } catch (err) {
-        console.warn('Could not update avatar in cloud:', err)
-      }
-    }
-  }
-
   const handleSaveProfile = async (e) => {
     if (e) e.preventDefault()
     setEditLoading(true)
@@ -1366,7 +1448,7 @@ function App() {
             data: {
               full_name: cleanName,
               headline: cleanHeadline,
-              avatar_gender: editGender
+              avatar_url: editPhoto
             }
           })
           if (authData?.user) {
@@ -1377,11 +1459,17 @@ function App() {
         }
       }
 
-      // 2. Update Avatar state and localStorage
-      setUserAvatar(editGender)
+      // 2. Update Photo state and localStorage
+      setUserPhoto(editPhoto)
       try {
-        localStorage.setItem('shelfknows_avatar_gender', editGender)
-      } catch { }
+        if (editPhoto) {
+          localStorage.setItem('shelfknows_user_photo', editPhoto)
+        } else {
+          localStorage.removeItem('shelfknows_user_photo')
+        }
+      } catch (storageErr) {
+        console.warn('Could not update photo in localStorage:', storageErr)
+      }
 
       // 3. Update profiles table if available
       if (user?.id) {
@@ -1391,7 +1479,8 @@ function App() {
             .update({
               full_name: cleanName,
               headline: cleanHeadline,
-              bio: editBio
+              bio: editBio,
+              avatar_url: editPhoto
             })
             .eq('id', user.id)
         } catch (dbErr) {
@@ -1403,7 +1492,8 @@ function App() {
         ...(prev || {}),
         full_name: cleanName,
         headline: cleanHeadline,
-        bio: editBio
+        bio: editBio,
+        avatar_url: editPhoto
       }))
 
       setShowEditProfileModal(false)
@@ -1493,10 +1583,15 @@ function App() {
         if (session.user.email) {
           addKnownEmail(session.user.email)
         }
-        const metaGender = session.user.user_metadata?.avatar_gender
-        if (metaGender) {
-          setUserAvatar(metaGender)
-          try { localStorage.setItem('shelfknows_avatar_gender', metaGender) } catch { }
+        const metaAvatar = session.user.user_metadata?.avatar_url
+        if (metaAvatar) {
+          setUserPhoto(metaAvatar)
+          try { localStorage.setItem('shelfknows_user_photo', metaAvatar) } catch { }
+        } else {
+          try {
+            const localPhoto = localStorage.getItem('shelfknows_user_photo')
+            if (localPhoto) setUserPhoto(localPhoto)
+          } catch { }
         }
         fetchProfile(session.user.id)
         fetchUserSavedBooks(session.user.id)
@@ -1519,10 +1614,10 @@ function App() {
         if (session.user.email) {
           addKnownEmail(session.user.email)
         }
-        const metaGender = session.user.user_metadata?.avatar_gender
-        if (metaGender) {
-          setUserAvatar(metaGender)
-          try { localStorage.setItem('shelfknows_avatar_gender', metaGender) } catch { }
+        const metaAvatar = session.user.user_metadata?.avatar_url
+        if (metaAvatar) {
+          setUserPhoto(metaAvatar)
+          try { localStorage.setItem('shelfknows_user_photo', metaAvatar) } catch { }
         }
         fetchProfile(session.user.id)
         fetchUserSavedBooks(session.user.id)
@@ -1552,9 +1647,11 @@ function App() {
     await supabase.auth.signOut()
     setUser(null)
     setProfile(null)
+    setUserPhoto(null)
     setSavedBooks([])
     try {
       localStorage.removeItem('shelfknows_saved_books')
+      localStorage.removeItem('shelfknows_user_photo')
     } catch { }
     setProfileDropdownOpen(false)
   }
@@ -1598,15 +1695,12 @@ function App() {
         options: {
           data: {
             full_name: authFullName || 'Reader',
-            headline: authHeadline.trim() || 'Reader',
-            avatar_gender: authGender
+            headline: authHeadline.trim() || 'Reader'
           }
         }
       })
       if (error) throw error
       addKnownEmail(authEmail)
-      setUserAvatar(authGender)
-      try { localStorage.setItem('shelfknows_avatar_gender', authGender) } catch { }
       if (data?.session) {
         setShowAuthModal(false)
         setAuthEmail('')
@@ -2006,15 +2100,11 @@ function App() {
                   e.currentTarget.style.transform = 'scale(1)'
                 }}
               >
-                <img
-                  src={currentAvatarSrc}
-                  alt="Reader Avatar"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    display: 'block'
-                  }}
+                <UserAvatar
+                  src={userPhoto}
+                  name={profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : 'Simran Chaudhary')}
+                  size={36}
+                  style={{ width: '100%', height: '100%' }}
                 />
               </button>
 
@@ -3170,10 +3260,10 @@ function App() {
                             </p>
                             <div className="article-card-footer" style={{ marginTop: 'auto', paddingTop: '0.6rem' }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                <img
-                                  src={currentAvatarSrc}
-                                  alt="Author"
-                                  style={{ width: '24px', height: '24px', borderRadius: '50%' }}
+                                <UserAvatar
+                                  src={userPhoto}
+                                  name={essayAuthor || profile?.full_name || 'Simran Chaudhary'}
+                                  size={24}
                                 />
                                 <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>By {essayAuthor || profile?.full_name || 'Simran Chaudhary'}</span>
                               </div>
@@ -3351,18 +3441,10 @@ function App() {
 
                           <div className="article-card-footer">
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                              <img
-                                src={getAuthorAvatar(article.author, article.avatar, article.gender)}
-                                alt={article.author}
-                                style={{
-                                  width: '28px',
-                                  height: '28px',
-                                  borderRadius: '50%',
-                                  objectFit: 'cover',
-                                  border: '1.5px solid var(--border-warm)',
-                                  background: 'var(--bg-surface-soft)',
-                                  flexShrink: 0
-                                }}
+                              <UserAvatar
+                                src={getAuthorAvatar(article.author, article.avatar)}
+                                name={article.author}
+                                size={28}
                               />
                               <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-dark)' }}>By {article.author}</span>
                             </div>
@@ -3417,18 +3499,13 @@ function App() {
                 <h1 className="article-reader-title">{selectedArticle.title}</h1>
 
                 <div className="article-reader-author-strip">
-                  <img
-                    src={getAuthorAvatar(selectedArticle.author, selectedArticle.avatar, selectedArticle.gender)}
-                    alt={selectedArticle.author}
+                  <UserAvatar
+                    src={getAuthorAvatar(selectedArticle.author, selectedArticle.avatar)}
+                    name={selectedArticle.author}
+                    size={46}
                     style={{
-                      width: '46px',
-                      height: '46px',
-                      borderRadius: '50%',
-                      objectFit: 'cover',
                       border: '2px solid var(--border-warm)',
-                      boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
-                      background: 'var(--bg-surface-soft)',
-                      flexShrink: 0
+                      boxShadow: '0 2px 8px rgba(0,0,0,0.06)'
                     }}
                   />
                   <div>
@@ -3906,11 +3983,54 @@ function App() {
               {/* Profile Identity Card */}
               <div className="profile-hero-card">
                 <div className="profile-identity-group">
-                  <img
-                    src={currentAvatarSrc}
-                    alt="Reader Profile"
-                    className="profile-avatar-large"
-                  />
+                  <div style={{ position: 'relative', display: 'inline-block', flexShrink: 0 }}>
+                    <UserAvatar
+                      src={userPhoto}
+                      name={profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : 'Simran Chaudhary')}
+                      size={84}
+                      className="profile-avatar-large"
+                      onClick={() => {
+                        setEditName(profile?.full_name || user?.user_metadata?.full_name || '')
+                        setEditPhoto(userPhoto || null)
+                        setEditHeadline(profile?.headline || user?.user_metadata?.headline || '')
+                        setEditBio(profile?.bio || '')
+                        setShowEditProfileModal(true)
+                      }}
+                      style={{ cursor: 'pointer' }}
+                      title="Click to edit profile & photo"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditName(profile?.full_name || user?.user_metadata?.full_name || '')
+                        setEditPhoto(userPhoto || null)
+                        setEditHeadline(profile?.headline || user?.user_metadata?.headline || '')
+                        setEditBio(profile?.bio || '')
+                        setShowEditProfileModal(true)
+                      }}
+                      title="Change Profile Picture"
+                      style={{
+                        position: 'absolute',
+                        bottom: '2px',
+                        right: '2px',
+                        background: 'var(--forest-deep)',
+                        color: '#FFFFFF',
+                        border: '2px solid #FFFFFF',
+                        borderRadius: '50%',
+                        width: '28px',
+                        height: '28px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        fontSize: '0.82rem',
+                        boxShadow: 'var(--shadow-sm)',
+                        padding: 0
+                      }}
+                    >
+                      📷
+                    </button>
+                  </div>
                   <div className="profile-info-block">
                     <h1 className="profile-name-title">
                       {profile?.full_name || user?.user_metadata?.full_name || 'Reader'}
@@ -3928,7 +4048,7 @@ function App() {
                         type="button"
                         onClick={() => {
                           setEditName(profile?.full_name || user?.user_metadata?.full_name || '')
-                          setEditGender(userAvatar || 'female')
+                          setEditPhoto(userPhoto || null)
                           setEditHeadline(profile?.headline || user?.user_metadata?.headline || '')
                           setEditBio(profile?.bio || '')
                           setShowEditProfileModal(true)
@@ -4635,9 +4755,10 @@ function App() {
                     {/* Author Header */}
                     <div className="community-author-row">
                       <div className="community-author-info">
-                        <img
-                          src={getAuthorAvatar(post.author_name, post.avatar, post.gender)}
-                          alt={post.author_name || 'Reader'}
+                        <UserAvatar
+                          src={getAuthorAvatar(post.author_name, post.avatar)}
+                          name={post.author_name || 'Reader'}
+                          size={44}
                           className="community-avatar-img"
                         />
 
@@ -4836,9 +4957,10 @@ function App() {
                                 <div key={comment.id}>
                                   {/* Top-Level Comment */}
                                   <div className="community-comment-row">
-                                    <img
+                                    <UserAvatar
                                       src={getCommentAvatar(comment)}
-                                      alt={comment.author_name || 'Reader'}
+                                      name={comment.author_name || comment.author || 'Reader'}
+                                      size={32}
                                       className="community-comment-avatar-img"
                                     />
                                     <div className="community-comment-content">
@@ -4881,9 +5003,10 @@ function App() {
                                   {/* Nested Replies (4-Tab Spaces / Indented like Instagram) */}
                                   {repliesByParent[comment.id] && repliesByParent[comment.id].map((reply) => (
                                     <div key={reply.id} className="community-comment-row reply-nested">
-                                      <img
+                                      <UserAvatar
                                         src={getCommentAvatar(reply)}
-                                        alt={reply.author_name || 'Reader'}
+                                        name={reply.author_name || reply.author || 'Reader'}
+                                        size={25}
                                         className="community-comment-avatar-img reply-avatar-img"
                                       />
                                       <div className="community-comment-content">
@@ -4973,17 +5096,12 @@ function App() {
                           onSubmit={(e) => handleAddComment(post.id, e)}
                           className="community-input-bar"
                         >
-                          <img
-                            src={currentAvatarSrc}
-                            alt="Your profile"
+                          <UserAvatar
+                            src={userPhoto}
+                            name={profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : 'Simran Chaudhary')}
+                            size={28}
                             style={{
-                              width: '28px',
-                              height: '28px',
-                              borderRadius: '50%',
-                              objectFit: 'cover',
-                              flexShrink: 0,
-                              marginRight: '0.65rem',
-                              border: '1.5px solid var(--border-warm)'
+                              marginRight: '0.65rem'
                             }}
                           />
                           <input
@@ -5605,50 +5723,6 @@ function App() {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                      Gender
-                    </label>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                      <button
-                        type="button"
-                        onClick={() => setAuthGender('female')}
-                        style={{
-                          padding: '0.72rem 1rem',
-                          borderRadius: '10px',
-                          border: authGender === 'female' ? '2px solid var(--forest-deep)' : '1.2px solid var(--border-warm)',
-                          background: authGender === 'female' ? 'var(--forest-deep)' : 'var(--bg-surface)',
-                          color: authGender === 'female' ? '#FFFFFF' : 'var(--text-dark)',
-                          fontSize: '0.92rem',
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          transition: 'all 0.18s ease',
-                          textAlign: 'center'
-                        }}
-                      >
-                        Female
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setAuthGender('male')}
-                        style={{
-                          padding: '0.72rem 1rem',
-                          borderRadius: '10px',
-                          border: authGender === 'male' ? '2px solid var(--forest-deep)' : '1.2px solid var(--border-warm)',
-                          background: authGender === 'male' ? 'var(--forest-deep)' : 'var(--bg-surface)',
-                          color: authGender === 'male' ? '#FFFFFF' : 'var(--text-dark)',
-                          fontSize: '0.92rem',
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          transition: 'all 0.18s ease',
-                          textAlign: 'center'
-                        }}
-                      >
-                        Male
-                      </button>
-                    </div>
-                  </div>
-
-                  <div>
                     <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                       Reader Headline <span style={{ color: 'var(--text-muted)', fontWeight: 400, textTransform: 'none' }}>(Optional)</span>
                     </label>
@@ -5872,7 +5946,7 @@ function App() {
                   Edit Profile
                 </h3>
                 <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
-                  Update your reader name, gender avatar, and bio anytime.
+                  Update your reader name, profile picture, and bio anytime.
                 </p>
               </div>
               <button
@@ -5884,6 +5958,95 @@ function App() {
             </div>
 
             <form onSubmit={handleSaveProfile} style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
+              {/* Profile Picture Upload */}
+              <div>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.45rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Profile Picture
+                </label>
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '1.2rem',
+                  background: 'var(--bg-surface-soft)',
+                  padding: '1rem 1.2rem',
+                  borderRadius: '14px',
+                  border: '1px solid var(--border-warm)'
+                }}>
+                  <UserAvatar
+                    src={editPhoto}
+                    name={editName || profile?.full_name || user?.user_metadata?.full_name || 'Reader'}
+                    size={72}
+                    style={{ border: '2px solid #FFFFFF', boxShadow: 'var(--shadow-sm)' }}
+                  />
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', flex: 1 }}>
+                    <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
+                      <input
+                        type="file"
+                        id="reader-photo-upload"
+                        accept="image/*"
+                        style={{ display: 'none' }}
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0]
+                          if (!file) return
+                          if (file.size > 10 * 1024 * 1024) {
+                            alert('Please select an image smaller than 10MB.')
+                            return
+                          }
+                          try {
+                            const compressed = await compressImageFile(file, 256, 0.82)
+                            setEditPhoto(compressed)
+                          } catch (err) {
+                            alert('Could not process this image: ' + err.message)
+                          }
+                        }}
+                      />
+                      <label
+                        htmlFor="reader-photo-upload"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.4rem',
+                          padding: '0.52rem 0.95rem',
+                          background: 'var(--forest-deep)',
+                          color: '#FFFFFF',
+                          borderRadius: '9999px',
+                          fontSize: '0.82rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          boxShadow: 'var(--shadow-sm)',
+                          transition: 'opacity 0.2s',
+                          userSelect: 'none'
+                        }}
+                      >
+                        📷 {editPhoto ? 'Change Photo' : 'Upload Photo'}
+                      </label>
+                      {editPhoto && (
+                        <button
+                          type="button"
+                          onClick={() => setEditPhoto(null)}
+                          style={{
+                            padding: '0.52rem 0.9rem',
+                            background: '#FEE2E2',
+                            color: '#991B1B',
+                            border: '1px solid #FCA5A5',
+                            borderRadius: '9999px',
+                            fontSize: '0.82rem',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                            transition: 'background 0.2s'
+                          }}
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </div>
+                    <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                      Upload from phone camera, gallery, or laptop.
+                    </span>
+                  </div>
+                </div>
+              </div>
+
               {/* Full Name */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
@@ -5906,52 +6069,6 @@ function App() {
                     boxSizing: 'border-box'
                   }}
                 />
-              </div>
-
-              {/* Gender */}
-              <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.45rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Gender
-                </label>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                  <button
-                    type="button"
-                    onClick={() => setEditGender('female')}
-                    style={{
-                      padding: '0.72rem 1rem',
-                      borderRadius: '10px',
-                      border: editGender === 'female' ? '2px solid var(--forest-deep)' : '1.2px solid var(--border-warm)',
-                      background: editGender === 'female' ? 'var(--forest-deep)' : 'var(--bg-surface)',
-                      color: editGender === 'female' ? '#FFFFFF' : 'var(--text-dark)',
-                      fontSize: '0.92rem',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      transition: 'all 0.18s ease',
-                      textAlign: 'center'
-                    }}
-                  >
-                    Female
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setEditGender('male')}
-                    style={{
-                      padding: '0.72rem 1rem',
-                      borderRadius: '10px',
-                      border: editGender === 'male' ? '2px solid var(--forest-deep)' : '1.2px solid var(--border-warm)',
-                      background: editGender === 'male' ? 'var(--forest-deep)' : 'var(--bg-surface)',
-                      color: editGender === 'male' ? '#FFFFFF' : 'var(--text-dark)',
-                      fontSize: '0.92rem',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      transition: 'all 0.18s ease',
-                      textAlign: 'center'
-                    }}
-                  >
-                    Male
-                  </button>
-                </div>
               </div>
 
               {/* Reader Headline */}
@@ -6074,18 +6191,10 @@ function App() {
               border: '1px solid var(--border-warm)',
               marginBottom: '1.5rem'
             }}>
-              <img
-                src={currentAvatarSrc}
-                alt="Profile Avatar"
-                style={{
-                  width: '68px',
-                  height: '68px',
-                  borderRadius: '50%',
-                  objectFit: 'cover',
-                  border: 'none',
-                  boxShadow: 'var(--shadow-sm)',
-                  flexShrink: 0
-                }}
+              <UserAvatar
+                src={userPhoto}
+                name={profile?.full_name || user?.user_metadata?.full_name || 'Reader'}
+                size={68}
               />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', fontWeight: 800, color: 'var(--forest-deep)' }}>
@@ -6100,58 +6209,38 @@ function App() {
               </div>
             </div>
 
-            {/* Avatar Switcher */}
-            <div style={{ marginBottom: '1.4rem' }}>
-              <div style={{ fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', marginBottom: '0.45rem' }}>
-                Profile Avatar
+            {/* Profile Photo Quick Action */}
+            <div style={{ marginBottom: '1.4rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--bg-surface)', padding: '0.75rem 1rem', borderRadius: '12px', border: '1px solid var(--border-warm)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                <span style={{ fontSize: '1.2rem' }}>📷</span>
+                <div>
+                  <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--forest-deep)' }}>Profile Picture</div>
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{userPhoto ? 'Custom photo uploaded' : 'Initial letter avatar active'}</div>
+                </div>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                <button
-                  type="button"
-                  onClick={() => handleAvatarChange('female')}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.65rem',
-                    padding: '0.55rem 0.85rem',
-                    borderRadius: '12px',
-                    border: userAvatar === 'female' ? '2px solid var(--forest-deep)' : '1px solid var(--border-warm)',
-                    background: userAvatar === 'female' ? '#FFFFFF' : 'transparent',
-                    cursor: 'pointer',
-                    transition: 'all 0.15s ease',
-                    boxShadow: userAvatar === 'female' ? 'var(--shadow-sm)' : 'none'
-                  }}
-                >
-                  <img src={FEMALE_AVATAR_SRC} alt="Female" style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }} />
-                  <div style={{ textAlign: 'left' }}>
-                    <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--forest-deep)' }}>Female</div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{userAvatar === 'female' ? 'Active' : 'Switch'}</div>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleAvatarChange('male')}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.65rem',
-                    padding: '0.55rem 0.85rem',
-                    borderRadius: '12px',
-                    border: userAvatar === 'male' ? '2px solid var(--forest-deep)' : '1px solid var(--border-warm)',
-                    background: userAvatar === 'male' ? '#FFFFFF' : 'transparent',
-                    cursor: 'pointer',
-                    transition: 'all 0.15s ease',
-                    boxShadow: userAvatar === 'male' ? 'var(--shadow-sm)' : 'none'
-                  }}
-                >
-                  <img src={MALE_AVATAR_SRC} alt="Male" style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }} />
-                  <div style={{ textAlign: 'left' }}>
-                    <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--forest-deep)' }}>Male</div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{userAvatar === 'male' ? 'Active' : 'Switch'}</div>
-                  </div>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowProfileModal(false)
+                  setEditName(profile?.full_name || user?.user_metadata?.full_name || '')
+                  setEditPhoto(userPhoto || null)
+                  setEditHeadline(profile?.headline || user?.user_metadata?.headline || '')
+                  setEditBio(profile?.bio || '')
+                  setShowEditProfileModal(true)
+                }}
+                style={{
+                  padding: '0.45rem 0.85rem',
+                  borderRadius: '9999px',
+                  border: '1.2px solid var(--forest-deep)',
+                  background: 'transparent',
+                  color: 'var(--forest-deep)',
+                  fontSize: '0.8rem',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                Change Photo
+              </button>
             </div>
 
             {/* Reader Bio */}
@@ -6349,15 +6438,10 @@ function App() {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-                      <img
-                        src={getAuthorAvatar(liker.name, liker.avatar, liker.gender)}
-                        alt={liker.name || 'Reader'}
-                        style={{
-                          width: '38px',
-                          height: '38px',
-                          borderRadius: '50%',
-                          objectFit: 'cover'
-                        }}
+                      <UserAvatar
+                        src={getAuthorAvatar(liker.name, liker.avatar)}
+                        name={liker.name || 'Reader'}
+                        size={38}
                       />
                       <div>
                         <div style={{ fontWeight: 700, fontSize: '0.94rem', color: 'var(--forest-deep)' }}>
