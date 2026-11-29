@@ -1213,36 +1213,10 @@ function App() {
     "cozy mystery in a quiet coastal town"
   ]
 
-  const staticBestsellers = [
-    {
-      title: "Atomic Habits",
-      authors: "James Clear",
-      average_rating: 4.38,
-      image_url: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1655988385i/40121378.jpg",
-      description: "An immensely practical guide on how small, incremental daily changes compound into massive, life-altering transformations. Clear unpacks the psychology of cues, cravings, responses, and rewards to make good habits inevitable and bad habits impossible."
-    },
-    {
-      title: "The Hunger Games",
-      authors: "Suzanne Collins",
-      average_rating: 4.32,
-      image_url: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1586722975i/2767052.jpg",
-      description: "In a dystopian post-apocalyptic future, sixteen-year-old Katniss Everdeen volunteers to take her younger sister's place in the Capitol's brutal annual televised fight to the death known as the Hunger Games."
-    },
-    {
-      title: "Dune",
-      authors: "Frank Herbert",
-      average_rating: 4.26,
-      image_url: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1555447414i/44767458.jpg",
-      description: "Set on the harsh desert planet Arrakis, Dune tells the story of young Paul Atreides as his noble family inherits stewardship of the galaxy's sole source of the universe's most coveted substance: the spice melange."
-    },
-    {
-      title: "The Midnight Library",
-      authors: "Matt Haig",
-      average_rating: 4.18,
-      image_url: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1602190253i/52578297.jpg",
-      description: "Between life and death there is an infinite library where every book offers a chance to experience another life you might have lived, allowing Nora Seed to undo past regrets and explore parallel paths."
-    }
-  ]
+  // Top 10 Most Liked Recommendations from The Community
+  const mostLikedCommunityBooks = [...communityPosts]
+    .sort((a, b) => (b.likes || 0) - (a.likes || 0))
+    .slice(0, 10)
 
   // Curated Literary Thoughts for Book Lovers
   const literaryQuotes = [
@@ -1865,34 +1839,44 @@ function App() {
       return
     }
 
-    const exists = savedBooks.some((b) => b.title === book.title)
+    const targetTitle = (book?.title || book?.book_title || '').trim()
+    if (!targetTitle) return
+    const exists = savedBooks.some((b) => (b.title || '').trim().toLowerCase() === targetTitle.toLowerCase())
 
     if (exists) {
       // Instant optimistic UI update
-      setSavedBooks((prev) => prev.filter((b) => b.title !== book.title))
+      setSavedBooks((prev) => prev.filter((b) => (b.title || '').trim().toLowerCase() !== targetTitle.toLowerCase()))
       try {
         await supabase
           .from('user_saved_books')
           .delete()
           .eq('user_id', user.id)
-          .eq('title', book.title)
+          .eq('title', targetTitle)
       } catch (err) {
         console.error('Failed to remove book from Supabase:', err)
       }
     } else {
+      const bookToSave = {
+        title: targetTitle,
+        authors: book.authors || book.book_author || 'Unknown Author',
+        genres: book.genres || book.genre || '',
+        average_rating: book.average_rating ? Number(book.average_rating) : 4.5,
+        description: book.description || book.why_loved || '',
+        image_url: book.image_url || book.book_cover || ''
+      }
       // Instant optimistic UI update
-      setSavedBooks((prev) => [...prev, book])
+      setSavedBooks((prev) => [...prev, bookToSave])
       try {
         await supabase.from('user_saved_books').insert([
           {
             user_id: user.id,
-            book_id: String(book.book_id || book.id || book.title),
-            title: book.title,
-            authors: book.authors || 'Unknown Author',
-            genres: book.genres || '',
-            average_rating: book.average_rating ? Number(book.average_rating) : 4.0,
-            description: book.description || '',
-            image_url: book.image_url || ''
+            book_id: String(book.book_id || book.id || targetTitle),
+            title: targetTitle,
+            authors: bookToSave.authors,
+            genres: bookToSave.genres,
+            average_rating: bookToSave.average_rating,
+            description: bookToSave.description,
+            image_url: bookToSave.image_url
           }
         ])
       } catch (err) {
@@ -1902,7 +1886,9 @@ function App() {
   }
 
   const isBookSaved = (book) => {
-    return savedBooks.some((b) => b.title === book.title)
+    if (!book) return false
+    const t = (book.title || book.book_title || '').trim().toLowerCase()
+    return savedBooks.some((b) => (b.title || '').trim().toLowerCase() === t)
   }
 
   const scrollToSection = (id) => {
@@ -2476,106 +2462,183 @@ function App() {
 
           </section>
 
-          {/* 5. Permanent Trending Bestsellers Shelf */}
-          <section className="bestsellers-strip-container" id="bestsellers-shelf">
+          {/* 5. Most Liked Recommended Books from Community */}
+          <section className="bestsellers-strip-container" id="community-picks-shelf">
             <div className="section-wrapper">
               <div className="section-editorial-header">
-                <h2 className="section-title-serif">Timeless Bestsellers</h2>
+                <h2 className="section-title-serif">Most Liked Recommended Books from the ShelfKnows Community</h2>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.4rem' }}>
-                  Click any of these celebrated reads to discover similar books!
+                  The top stories voted and recommended by fellow readers. Tap 'Discover More Like This' on any book to find similar reads.
                 </p>
               </div>
 
-              <div className="books-editorial-grid">
-                {staticBestsellers.map((item, index) => {
-                  const saved = isBookSaved(item)
-                  return (
-                    <div
-                      key={index}
-                      className="book-card-atelier"
-                    >
-                      {/* Left: Book Cover Thumbnail */}
-                      <div className="card-top-cover-wrap">
-                        {item.image_url ? (
-                          <img
-                            src={item.image_url}
-                            alt={item.title}
-                            className="card-cover-image"
-                            onError={(e) => {
-                              e.target.style.display = 'none';
-                              e.target.nextSibling.style.display = 'flex';
-                            }}
-                          />
-                        ) : null}
-                        <div
-                          className="card-cover-fallback"
-                          style={{ display: item.image_url ? 'none' : 'flex' }}
-                        >
-                          {item.title}
-                        </div>
-
-                        {/* Bookmark Ribbon Drop Button */}
-                        <button
-                          className={`ribbon-bookmark-btn ${saved ? 'saved' : ''}`}
-                          title={saved ? 'Remove from My Shelf' : 'Save to My Shelf'}
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            toggleSaveBook(item, e)
-                          }}
-                        >
-                          {saved ? '★' : '★'}
-                        </button>
-                      </div>
-
-                      {/* Right: Body Content */}
-                      <div className="card-body-atelier">
-                        <h3 className="card-book-title">{item.title}</h3>
-                        <div className="card-book-author">By {item.authors}</div>
-
-                        <div className="card-rating-strip">
-                          <span className="rating-star-gold">★</span>
-                          <span>{item.average_rating ? Number(item.average_rating).toFixed(2) : '4.3'} / 5.0</span>
-                        </div>
-
-                        {/* Book Synopsis Box (Full Width Horizontal) */}
-                        {item.description && (
-                          <div className="curator-note-card" style={{ width: '100%', boxSizing: 'border-box', marginTop: 'auto', marginBottom: '1.25rem' }}>
-                            <div className="curator-box-header">Book Synopsis</div>
-                            <p className="curator-note-text" style={{ margin: 0 }}>
-                              {item.description}
-                            </p>
+              {mostLikedCommunityBooks.length === 0 ? (
+                <div style={{ textAlign: 'center', padding: '3.5rem 1.5rem', background: 'var(--bg-surface)', borderRadius: '20px', border: '1px dashed var(--border-warm)' }}>
+                  <p style={{ fontFamily: 'var(--font-heading)', fontSize: '1.25rem', color: 'var(--forest-deep)', marginBottom: '0.4rem' }}>
+                    No community recommendations yet.
+                  </p>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1.2rem' }}>
+                    Be the first reader to recommend a book you love in The Community.
+                  </p>
+                  <button
+                    className="btn-search-atelier"
+                    style={{ padding: '0.65rem 1.8rem', fontSize: '0.88rem' }}
+                    onClick={() => {
+                      navigateTo('community')
+                      setShowCommunityForm(true)
+                    }}
+                  >
+                    Recommend a Book in The Community →
+                  </button>
+                </div>
+              ) : (
+                <div className="books-editorial-grid">
+                  {mostLikedCommunityBooks.map((item, index) => {
+                    const saved = isBookSaved(item)
+                    return (
+                      <div
+                        key={item.id || index}
+                        className="book-card-atelier"
+                      >
+                        {/* Left: Book Cover Thumbnail */}
+                        <div className="card-top-cover-wrap">
+                          {item.book_cover ? (
+                            <img
+                              src={item.book_cover}
+                              alt={item.book_title}
+                              className="card-cover-image"
+                              onError={(e) => {
+                                e.target.style.display = 'none';
+                                if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex';
+                              }}
+                            />
+                          ) : null}
+                          <div
+                            className="card-cover-fallback"
+                            style={{ display: item.book_cover ? 'none' : 'flex' }}
+                          >
+                            {item.book_title}
                           </div>
-                        )}
 
-                        {/* Inline Card Action Buttons */}
-                        <div className="card-actions-row">
+                          {/* Bookmark Ribbon Drop Button */}
                           <button
-                            className={`btn-card-action btn-save-shelf ${saved ? 'saved' : ''}`}
+                            className={`ribbon-bookmark-btn ${saved ? 'saved' : ''}`}
+                            title={saved ? 'Remove from My Shelf' : 'Save to My Shelf'}
                             onClick={(e) => {
                               e.stopPropagation()
-                              toggleSaveBook(item, e)
+                              toggleSaveBook({
+                                title: item.book_title,
+                                authors: item.book_author || 'Unknown Author',
+                                image_url: item.book_cover || '',
+                                description: item.why_loved || '',
+                                genre: item.genre || ''
+                              }, e)
                             }}
                           >
-                            {saved ? '★ On Your Shelf' : '☆ Save to My Shelf'}
-                          </button>
-
-                          <button
-                            className="btn-card-action btn-discover-more"
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              const nextQ = `books like ${item.title}`
-                              setQuery(nextQ)
-                              handleSearch(nextQ)
-                            }}
-                          >
-                            Discover More Like This
+                            {saved ? '★' : '★'}
                           </button>
                         </div>
+
+                        {/* Right: Body Content */}
+                        <div className="card-body-atelier">
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.8rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
+                            <div>
+                              <h3 className="card-book-title">{item.book_title}</h3>
+                              <div className="card-book-author">By {item.book_author || 'Unknown Author'}</div>
+                            </div>
+
+                            {/* Community Likes Badge */}
+                            <span style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.35rem',
+                              background: 'rgba(225, 29, 72, 0.08)',
+                              color: '#E11D48',
+                              padding: '0.3rem 0.75rem',
+                              borderRadius: '9999px',
+                              fontSize: '0.78rem',
+                              fontWeight: 700,
+                              letterSpacing: '0.02em',
+                              whiteSpace: 'nowrap'
+                            }}>
+                              <span>❤️</span>
+                              <span>{item.likes || 0} {(item.likes === 1) ? 'Like' : 'Likes'}</span>
+                            </span>
+                          </div>
+
+                          {/* Reader Attribution & Genre */}
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.8rem', flexWrap: 'wrap' }}>
+                            {item.genre && (
+                              <span style={{
+                                fontSize: '0.74rem',
+                                fontWeight: 700,
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.06em',
+                                color: 'var(--forest-deep)',
+                                background: 'var(--bg-surface-soft)',
+                                padding: '0.2rem 0.55rem',
+                                borderRadius: '6px',
+                                border: '1px solid var(--border-warm)'
+                              }}>
+                                {item.genre}
+                              </span>
+                            )}
+                            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                              Recommended by <strong style={{ color: 'var(--forest-deep)' }}>{item.author_name || 'Fellow Reader'}</strong>
+                            </span>
+                          </div>
+
+                          {/* Reader's Reflection Box */}
+                          {item.why_loved && (
+                            <div className="curator-note-card" style={{ width: '100%', boxSizing: 'border-box', marginTop: 'auto', marginBottom: '1.25rem' }}>
+                              <div className="curator-box-header">Reader's Reflection</div>
+                              <p className="curator-note-text" style={{ margin: 0 }}>
+                                "{item.why_loved}"
+                              </p>
+                              {item.favorite_quote && (
+                                <p style={{ fontSize: '0.84rem', fontStyle: 'italic', color: 'var(--forest-deep)', marginTop: '0.6rem', borderTop: '1px dashed var(--border-warm)', paddingTop: '0.5rem', marginBottom: 0 }}>
+                                  “{item.favorite_quote.replace(/^[“"']+|[”"']+$/g, '')}”
+                                </p>
+                              )}
+                            </div>
+                          )}
+
+                          {/* Inline Card Action Buttons */}
+                          <div className="card-actions-row">
+                            <button
+                              className={`btn-card-action btn-save-shelf ${saved ? 'saved' : ''}`}
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                toggleSaveBook({
+                                  title: item.book_title,
+                                  authors: item.book_author || 'Unknown Author',
+                                  image_url: item.book_cover || '',
+                                  description: item.why_loved || '',
+                                  genre: item.genre || ''
+                                }, e)
+                              }}
+                            >
+                              {saved ? '★ On Your Shelf' : '☆ Save to My Shelf'}
+                            </button>
+
+                            <button
+                              className="btn-card-action btn-discover-more"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                const nextQ = `books like ${item.book_title}`
+                                setQuery(nextQ)
+                                handleSearch(nextQ)
+                              }}
+                            >
+                              Discover More Like This
+                            </button>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  )
-                })}
-              </div>
+                    )
+                  })}
+                </div>
+              )}
             </div>
           </section>
         </>
