@@ -376,11 +376,14 @@ function App() {
   const [authError, setAuthError] = useState(null)
   const [authSuccessMsg, setAuthSuccessMsg] = useState(null)
   const [showResetPasswordModal, setShowResetPasswordModal] = useState(false)
+  const [isRecoveryFlow, setIsRecoveryFlow] = useState(false)
+  const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [resetPasswordLoading, setResetPasswordLoading] = useState(false)
   const [resetPasswordError, setResetPasswordError] = useState(null)
   const [resetPasswordSuccess, setResetPasswordSuccess] = useState(false)
+  const [resetLinkSentMsg, setResetLinkSentMsg] = useState(null)
   const [knownEmails, setKnownEmails] = useState(() => {
     try {
       const stored = JSON.parse(localStorage.getItem('shelfknows_known_emails') || '[]')
@@ -1546,6 +1549,7 @@ function App() {
       supabase.auth.verifyOtp({ token_hash: tokenHash, type: type || 'recovery' }).then(({ data, error }) => {
         if (!error && data?.session) {
           setUser(data.session.user)
+          setIsRecoveryFlow(true)
           setShowResetPasswordModal(true)
           try {
             window.history.replaceState({}, document.title, window.location.pathname)
@@ -1564,6 +1568,7 @@ function App() {
       supabase.auth.exchangeCodeForSession(code).then(({ data, error }) => {
         if (!error && data?.session) {
           setUser(data.session.user)
+          setIsRecoveryFlow(true)
           setShowResetPasswordModal(true)
           try {
             window.history.replaceState({}, document.title, window.location.pathname)
@@ -1571,6 +1576,7 @@ function App() {
         } else if (error) {
           supabase.auth.getSession().then(({ data: sessData }) => {
             if (sessData?.session) {
+              setIsRecoveryFlow(true)
               setShowResetPasswordModal(true)
             } else {
               setAuthError(error.message || 'Reset link expired. Please request a new one.')
@@ -1586,6 +1592,7 @@ function App() {
     // 4. If hash has recovery or access_token
     const rawHash = window.location.hash || ''
     if (rawHash.includes('type=recovery') || rawHash.includes('access_token')) {
+      setIsRecoveryFlow(true)
       setShowResetPasswordModal(true)
     }
 
@@ -1612,6 +1619,7 @@ function App() {
         // Check AMR for recovery session
         const isRecoveryAmr = session.user.amr?.some((item) => item.method === 'recovery')
         if (isRecoveryAmr) {
+          setIsRecoveryFlow(true)
           setShowResetPasswordModal(true)
         }
       }
@@ -1620,6 +1628,7 @@ function App() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       const isRecoveryAmr = session?.user?.amr?.some((item) => item.method === 'recovery')
       if (event === 'PASSWORD_RECOVERY' || (event === 'SIGNED_IN' && isRecoveryAmr)) {
+        setIsRecoveryFlow(true)
         setShowResetPasswordModal(true)
       }
       if (session?.user) {
@@ -1758,18 +1767,67 @@ function App() {
     }
   }
 
-  const handleUpdatePassword = async (e) => {
-    if (e) e.preventDefault()
-    if (newPassword.length < 6) {
-      setResetPasswordError('Password must be at least 6 characters long.')
-      return
-    }
-    if (newPassword !== confirmPassword) {
-      setResetPasswordError('Passwords do not match. Please re-enter.')
+  const handleSendResetEmailFromModal = async () => {
+    const targetEmail = user?.email || authEmail
+    if (!targetEmail) {
+      setResetPasswordError('No registered email found for this account.')
       return
     }
     setResetPasswordLoading(true)
     setResetPasswordError(null)
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(targetEmail, {
+        redirectTo: window.location.origin
+      })
+      if (error) throw error
+      setResetLinkSentMsg(`Password reset link sent to ${targetEmail}! Please check your email inbox to reset directly.`)
+    } catch (err) {
+      setResetPasswordError(err.message || 'Could not send reset email. Please try again.')
+    } finally {
+      setResetPasswordLoading(false)
+    }
+  }
+
+  const handleUpdatePassword = async (e) => {
+    if (e) e.preventDefault()
+    setResetPasswordError(null)
+    setResetLinkSentMsg(null)
+
+    // For logged-in users changing password via Profile, verify current password first
+    if (!isRecoveryFlow && user?.email) {
+      if (!currentPassword) {
+        setResetPasswordError('Please enter your current password.')
+        return
+      }
+      setResetPasswordLoading(true)
+      try {
+        const { error: verifyErr } = await supabase.auth.signInWithPassword({
+          email: user.email,
+          password: currentPassword
+        })
+        if (verifyErr) {
+          setResetPasswordError('Incorrect current password. If you forgot it, click "Forgot password?" above.')
+          setResetPasswordLoading(false)
+          return
+        }
+      } catch (err) {
+        setResetPasswordError('Could not verify current password. Please try again.')
+        setResetPasswordLoading(false)
+        return
+      }
+    }
+
+    if (newPassword.length < 6) {
+      setResetPasswordError('New password must be at least 6 characters long.')
+      setResetPasswordLoading(false)
+      return
+    }
+    if (newPassword !== confirmPassword) {
+      setResetPasswordError('Passwords do not match. Please re-enter.')
+      setResetPasswordLoading(false)
+      return
+    }
+    setResetPasswordLoading(true)
     try {
       const { error } = await supabase.auth.updateUser({ password: newPassword })
       if (error) throw error
@@ -1780,8 +1838,10 @@ function App() {
       setTimeout(() => {
         setShowResetPasswordModal(false)
         setResetPasswordSuccess(false)
+        setCurrentPassword('')
         setNewPassword('')
         setConfirmPassword('')
+        setResetLinkSentMsg(null)
       }, 2500)
     } catch (err) {
       setResetPasswordError(err.message || 'Failed to update password. Please try again.')
@@ -4031,7 +4091,16 @@ function App() {
 
                       <button
                         type="button"
-                        onClick={() => setShowResetPasswordModal(true)}
+                        onClick={() => {
+                          setIsRecoveryFlow(false)
+                          setCurrentPassword('')
+                          setNewPassword('')
+                          setConfirmPassword('')
+                          setResetPasswordError(null)
+                          setResetPasswordSuccess(false)
+                          setResetLinkSentMsg(null)
+                          setShowResetPasswordModal(true)
+                        }}
                         className="profile-edit-btn"
                       >
                         Change Password
@@ -5787,10 +5856,12 @@ function App() {
             <div className="modal-header-atelier" style={{ marginBottom: '1.5rem' }}>
               <div>
                 <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.65rem', color: 'var(--forest-deep)', margin: 0 }}>
-                  Set a New Password
+                  {isRecoveryFlow ? 'Set a New Password' : 'Change Password'}
                 </h3>
                 <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
-                  Please enter a new secure password for your ShelfKnows account.
+                  {isRecoveryFlow
+                    ? 'Please enter a new secure password for your ShelfKnows account.'
+                    : 'Enter your current password to choose a new one.'}
                 </p>
               </div>
               {!resetPasswordSuccess && (
@@ -5803,6 +5874,21 @@ function App() {
               )}
             </div>
 
+            {resetLinkSentMsg && (
+              <div style={{
+                background: '#EFF6FF',
+                border: '1.2px solid #BFDBFE',
+                color: '#1E40AF',
+                padding: '0.85rem 1rem',
+                borderRadius: '10px',
+                fontSize: '0.86rem',
+                lineHeight: 1.5,
+                marginBottom: '1.2rem'
+              }}>
+                📬 {resetLinkSentMsg}
+              </div>
+            )}
+
             {resetPasswordError && (
               <div style={{
                 background: '#FEF2F2',
@@ -5811,6 +5897,7 @@ function App() {
                 padding: '0.75rem 1rem',
                 borderRadius: '10px',
                 fontSize: '0.86rem',
+                lineHeight: 1.45,
                 marginBottom: '1.2rem'
               }}>
                 ⚠️ {resetPasswordError}
@@ -5836,6 +5923,50 @@ function App() {
               </div>
             ) : (
               <form onSubmit={handleUpdatePassword} style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+                {!isRecoveryFlow && (
+                  <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        Current Password
+                      </label>
+                      <button
+                        type="button"
+                        onClick={handleSendResetEmailFromModal}
+                        disabled={resetPasswordLoading}
+                        style={{
+                          background: 'transparent',
+                          border: 'none',
+                          padding: 0,
+                          color: 'var(--forest-deep)',
+                          fontSize: '0.78rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          textDecoration: 'underline'
+                        }}
+                      >
+                        Forgot password?
+                      </button>
+                    </div>
+                    <input
+                      type="password"
+                      required
+                      placeholder="Enter your current password"
+                      value={currentPassword}
+                      onChange={(e) => setCurrentPassword(e.target.value)}
+                      style={{
+                        width: '100%',
+                        padding: '0.75rem 1rem',
+                        borderRadius: '10px',
+                        border: '1.2px solid var(--border-warm)',
+                        background: 'var(--bg-surface)',
+                        fontSize: '0.92rem',
+                        fontFamily: 'inherit',
+                        boxSizing: 'border-box'
+                      }}
+                    />
+                  </div>
+                )}
+
                 <div>
                   <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     New Password
