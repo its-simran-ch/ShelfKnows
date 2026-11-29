@@ -5902,7 +5902,7 @@ function App() {
                   Edit Profile
                 </h3>
                 <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
-                  Update your reader name, profile picture, and bio anytime.
+                  Define how you appear to fellow readers across ShelfKnows.
                 </p>
               </div>
               <button
