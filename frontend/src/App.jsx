@@ -403,6 +403,7 @@ function App() {
   const [showProfileModal, setShowProfileModal] = useState(false)
   const [showEditProfileModal, setShowEditProfileModal] = useState(false)
   const [editName, setEditName] = useState('')
+  const [editEmail, setEditEmail] = useState('')
   const [editPhoto, setEditPhoto] = useState(null)
   const [editHeadline, setEditHeadline] = useState('')
   const [editLoading, setEditLoading] = useState(false)
@@ -1439,22 +1440,33 @@ function App() {
     try {
       const cleanName = editName.trim() || 'Reader'
       const cleanHeadline = editHeadline.trim() || 'Reader'
+      const cleanEmail = editEmail.trim().toLowerCase()
 
-      // 1. Update Supabase Auth user_metadata
+      // 1. Update Supabase Auth user_metadata & Email
       if (user) {
         try {
-          const { data: authData } = await supabase.auth.updateUser({
+          const authPayload = {
             data: {
               full_name: cleanName,
               headline: cleanHeadline,
+              bio: cleanHeadline,
               avatar_url: editPhoto
             }
-          })
+          }
+          if (cleanEmail && cleanEmail !== (user.email || '').toLowerCase()) {
+            authPayload.email = cleanEmail
+          }
+          const { data: authData, error: authErr } = await supabase.auth.updateUser(authPayload)
+          if (authErr) throw authErr
           if (authData?.user) {
             setUser(authData.user)
+            if (cleanEmail) addKnownEmail(cleanEmail)
           }
         } catch (authErr) {
           console.warn('Could not update Supabase auth metadata:', authErr)
+          if (cleanEmail && cleanEmail !== (user.email || '').toLowerCase()) {
+            alert('Could not update email: ' + (authErr.message || 'Please check your email address.'))
+          }
         }
       }
 
@@ -1479,7 +1491,8 @@ function App() {
               full_name: cleanName,
               headline: cleanHeadline,
               bio: cleanHeadline,
-              avatar_url: editPhoto
+              avatar_url: editPhoto,
+              email: cleanEmail || user.email
             })
             .eq('id', user.id)
         } catch (dbErr) {
@@ -1492,7 +1505,8 @@ function App() {
         full_name: cleanName,
         headline: cleanHeadline,
         bio: cleanHeadline,
-        avatar_url: editPhoto
+        avatar_url: editPhoto,
+        email: cleanEmail || prev?.email || user?.email
       }))
 
       setShowEditProfileModal(false)
@@ -4005,6 +4019,7 @@ function App() {
                         type="button"
                         onClick={() => {
                           setEditName(profile?.full_name || user?.user_metadata?.full_name || '')
+                          setEditEmail(user?.email || profile?.email || 'simranch0799@gmail.com')
                           setEditPhoto(userPhoto || null)
                           setEditHeadline(profile?.headline || user?.user_metadata?.headline || profile?.bio || '')
                           setShowEditProfileModal(true)
@@ -6031,6 +6046,33 @@ function App() {
                 />
               </div>
 
+              {/* Email Address */}
+              <div>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={editEmail}
+                  onChange={(e) => setEditEmail(e.target.value)}
+                  placeholder="e.g. reader@shelfknows.com"
+                  style={{
+                    width: '100%',
+                    padding: '0.75rem 1rem',
+                    borderRadius: '10px',
+                    border: '1.2px solid var(--border-warm)',
+                    background: 'var(--bg-surface)',
+                    fontSize: '0.92rem',
+                    fontFamily: 'inherit',
+                    boxSizing: 'border-box'
+                  }}
+                />
+                <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
+                  Used for signing in and syncing your reading shelf across devices.
+                </span>
+              </div>
+
               {/* Reader Bio */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
@@ -6158,6 +6200,7 @@ function App() {
                 onClick={() => {
                   setShowProfileModal(false)
                   setEditName(profile?.full_name || user?.user_metadata?.full_name || '')
+                  setEditEmail(user?.email || profile?.email || 'simranch0799@gmail.com')
                   setEditPhoto(userPhoto || null)
                   setEditHeadline(profile?.headline || user?.user_metadata?.headline || profile?.bio || '')
                   setShowEditProfileModal(true)
