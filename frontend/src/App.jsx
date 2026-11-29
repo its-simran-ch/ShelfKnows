@@ -6068,9 +6068,6 @@ function App() {
                     boxSizing: 'border-box'
                   }}
                 />
-                <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
-                  Used for signing in and syncing your reading shelf across devices.
-                </span>
               </div>
 
               {/* Reader Bio */}
