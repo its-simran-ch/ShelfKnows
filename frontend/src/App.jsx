@@ -3601,8 +3601,8 @@ function App() {
               <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2.2rem', color: 'var(--forest-deep)', margin: '0 0 0.5rem 0' }}>
                 How Does It Work?
               </h2>
-              <p style={{ fontSize: '1.02rem', color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto' }}>
-                Talk to it like you'd talk to a friend who reads a lot.
+              <p style={{ fontSize: '1.02rem', color: 'var(--text-muted)', maxWidth: '680px', margin: '0 auto', lineHeight: 1.7 }}>
+                Instead of searching by exact titles or authors, just describe the mood, feeling, or kind of story you're craving in your own everyday words. ShelfKnows understands the meaning behind your thought and finds books that truly match that vibe.
               </p>
             </div>
 
