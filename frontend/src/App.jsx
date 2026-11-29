@@ -3959,10 +3959,10 @@ function App() {
                       </p>
                       <button
                         className="btn-search-atelier"
-                        style={{ padding: '0.6rem 1.6rem', fontSize: '0.86rem' }}
+                        style={{ padding: '0.65rem 1.8rem', fontSize: '0.88rem' }}
                         onClick={() => navigateTo('home')}
                       >
-                        Discover Books by Mood
+                        Find Your Next Read →
                       </button>
                     </div>
                   ) : (
