@@ -1101,6 +1101,11 @@ function App() {
 
   const navigateTo = (page) => {
     setCurrentPage(page)
+    setShowCommunityForm(false)
+    setShowShareEssayForm(false)
+    if (page === 'authors') {
+      setSelectedAuthor(null)
+    }
     if (page === 'articles') {
       setSelectedArticleId(null)
       try {
@@ -1120,6 +1125,8 @@ function App() {
     const handleHashChange = () => {
       const p = getPageFromHash()
       setCurrentPage(p)
+      setShowCommunityForm(false)
+      setShowShareEssayForm(false)
       const rawHash = window.location.hash.replace('#/', '').replace('#', '')
       if (rawHash.toLowerCase().startsWith('articles/') || rawHash.toLowerCase().startsWith('reading-room/')) {
         const id = rawHash.split('/')[1]
