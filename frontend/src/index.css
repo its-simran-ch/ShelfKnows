@@ -235,28 +235,25 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1.5px solid var(--border-warm);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--forest-deep);
+  color: #FFFFFF;
+  border: none;
   border-radius: 9999px;
-  padding: 0.48rem 1.35rem;
-  font-size: 0.86rem;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  color: var(--forest-deep);
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s ease;
-  font-family: inherit;
+  transition: all 0.22s ease;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(18, 18, 18, 0.15);
 }
 
 .btn-nav-back-home:hover {
-  background: #FFFFFF;
-  color: var(--forest-deep);
-  border-color: var(--forest-deep);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateX(-3px);
+  background: var(--forest-darker);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(18, 18, 18, 0.3);
 }
 
 .nav-link-item {
