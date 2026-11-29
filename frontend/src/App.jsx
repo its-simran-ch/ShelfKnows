@@ -3983,54 +3983,12 @@ function App() {
               {/* Profile Identity Card */}
               <div className="profile-hero-card">
                 <div className="profile-identity-group">
-                  <div style={{ position: 'relative', display: 'inline-block', flexShrink: 0 }}>
-                    <UserAvatar
-                      src={userPhoto}
-                      name={profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : 'Simran Chaudhary')}
-                      size={84}
-                      className="profile-avatar-large"
-                      onClick={() => {
-                        setEditName(profile?.full_name || user?.user_metadata?.full_name || '')
-                        setEditPhoto(userPhoto || null)
-                        setEditHeadline(profile?.headline || user?.user_metadata?.headline || '')
-                        setEditBio(profile?.bio || '')
-                        setShowEditProfileModal(true)
-                      }}
-                      style={{ cursor: 'pointer' }}
-                      title="Click to edit profile & photo"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditName(profile?.full_name || user?.user_metadata?.full_name || '')
-                        setEditPhoto(userPhoto || null)
-                        setEditHeadline(profile?.headline || user?.user_metadata?.headline || '')
-                        setEditBio(profile?.bio || '')
-                        setShowEditProfileModal(true)
-                      }}
-                      title="Change Profile Picture"
-                      style={{
-                        position: 'absolute',
-                        bottom: '2px',
-                        right: '2px',
-                        background: 'var(--forest-deep)',
-                        color: '#FFFFFF',
-                        border: '2px solid #FFFFFF',
-                        borderRadius: '50%',
-                        width: '28px',
-                        height: '28px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        cursor: 'pointer',
-                        fontSize: '0.82rem',
-                        boxShadow: 'var(--shadow-sm)',
-                        padding: 0
-                      }}
-                    >
-                      📷
-                    </button>
-                  </div>
+                  <UserAvatar
+                    src={userPhoto}
+                    name={profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : 'Simran Chaudhary')}
+                    size={84}
+                    className="profile-avatar-large"
+                  />
                   <div className="profile-info-block">
                     <h1 className="profile-name-title">
                       {profile?.full_name || user?.user_metadata?.full_name || 'Reader'}
