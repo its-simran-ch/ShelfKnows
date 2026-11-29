@@ -377,6 +377,8 @@ function App() {
   const [authSuccessMsg, setAuthSuccessMsg] = useState(null)
   const [showResetPasswordModal, setShowResetPasswordModal] = useState(false)
   const [isRecoveryFlow, setIsRecoveryFlow] = useState(false)
+  const [changePasswordView, setChangePasswordView] = useState('change') // 'change' or 'forgot'
+  const [resetEmailInput, setResetEmailInput] = useState('')
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -1767,10 +1769,11 @@ function App() {
     }
   }
 
-  const handleSendResetEmailFromModal = async () => {
-    const targetEmail = user?.email || authEmail
+  const handleSendResetEmailFromModal = async (e) => {
+    if (e) e.preventDefault()
+    const targetEmail = resetEmailInput.trim() || user?.email || authEmail
     if (!targetEmail) {
-      setResetPasswordError('No registered email found for this account.')
+      setResetPasswordError('Please enter your registered email address.')
       return
     }
     setResetPasswordLoading(true)
@@ -1780,7 +1783,7 @@ function App() {
         redirectTo: window.location.origin
       })
       if (error) throw error
-      setResetLinkSentMsg(`Password reset link sent to ${targetEmail}! Please check your email inbox to reset directly.`)
+      setResetLinkSentMsg(`Password reset link sent to ${targetEmail}! Please check your email inbox (and spam folder).`)
     } catch (err) {
       setResetPasswordError(err.message || 'Could not send reset email. Please try again.')
     } finally {
@@ -4093,6 +4096,8 @@ function App() {
                         type="button"
                         onClick={() => {
                           setIsRecoveryFlow(false)
+                          setChangePasswordView('change')
+                          setResetEmailInput(user?.email || '')
                           setCurrentPassword('')
                           setNewPassword('')
                           setConfirmPassword('')
@@ -5847,48 +5852,55 @@ function App() {
       {showResetPasswordModal && (
         <div
           className="modal-backdrop-atelier"
-          onClick={(e) => { if (e.target === e.currentTarget && !resetPasswordSuccess) setShowResetPasswordModal(false) }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !resetPasswordSuccess) {
+              setShowResetPasswordModal(false)
+              setChangePasswordView('change')
+              setResetLinkSentMsg(null)
+              setResetPasswordError(null)
+            }
+          }}
         >
           <div
             className="modal-card-atelier"
             style={{ maxWidth: '440px', padding: '2.2rem 2rem' }}
           >
-            <div className="modal-header-atelier" style={{ marginBottom: isRecoveryFlow ? '1.4rem' : '1.3rem' }}>
+            <div className="modal-header-atelier" style={{ marginBottom: (isRecoveryFlow || (changePasswordView === 'forgot' && !resetLinkSentMsg)) ? '1.4rem' : '1.3rem' }}>
               <div>
                 <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.65rem', color: 'var(--forest-deep)', margin: 0 }}>
-                  {isRecoveryFlow ? 'Set a New Password' : 'Change Password'}
+                  {isRecoveryFlow
+                    ? 'Set a New Password'
+                    : changePasswordView === 'forgot'
+                      ? 'Reset Password'
+                      : 'Change Password'}
                 </h3>
                 {isRecoveryFlow && (
                   <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
                     Please enter a new secure password for your ShelfKnows account.
                   </p>
                 )}
+                {!isRecoveryFlow && changePasswordView === 'forgot' && !resetLinkSentMsg && (
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
+                    Enter your registered email and we'll send you a link to reset your password.
+                  </p>
+                )}
               </div>
               {!resetPasswordSuccess && (
                 <button
                   className="modal-close-round"
-                  onClick={() => setShowResetPasswordModal(false)}
+                  onClick={() => {
+                    setShowResetPasswordModal(false)
+                    setChangePasswordView('change')
+                    setResetLinkSentMsg(null)
+                    setResetPasswordError(null)
+                  }}
                 >
                   ✕
                 </button>
               )}
             </div>
 
-            {resetLinkSentMsg && (
-              <div style={{
-                background: '#EFF6FF',
-                border: '1.2px solid #BFDBFE',
-                color: '#1E40AF',
-                padding: '0.85rem 1rem',
-                borderRadius: '10px',
-                fontSize: '0.86rem',
-                lineHeight: 1.5,
-                marginBottom: '1.2rem'
-              }}>
-                📬 {resetLinkSentMsg}
-              </div>
-            )}
-
+            {/* Error Message */}
             {resetPasswordError && (
               <div style={{
                 background: '#FEF2F2',
@@ -5904,55 +5916,59 @@ function App() {
               </div>
             )}
 
-            {resetPasswordSuccess ? (
-              <div style={{
-                background: '#D1FAE5',
-                border: '1px solid #6EE7B7',
-                color: '#065F46',
-                padding: '1.1rem',
-                borderRadius: '12px',
-                fontSize: '0.9rem',
-                textAlign: 'center',
-                lineHeight: 1.55
-              }}>
-                <div style={{ fontSize: '1.5rem', marginBottom: '0.3rem' }}>✓</div>
-                <b>Password updated successfully!</b>
-                <p style={{ margin: '0.4rem 0 0 0', fontSize: '0.82rem', color: '#047857' }}>
-                  You are now securely signed in with your new password.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleUpdatePassword} style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
-                {!isRecoveryFlow && (
+            {/* VIEW 1: FORGOT PASSWORD (EMAIL INPUT & SEND LINK) */}
+            {!isRecoveryFlow && changePasswordView === 'forgot' ? (
+              resetLinkSentMsg ? (
+                <div>
+                  <div style={{
+                    background: '#D1FAE5',
+                    border: '1px solid #6EE7B7',
+                    color: '#065F46',
+                    padding: '1.2rem 1.1rem',
+                    borderRadius: '12px',
+                    fontSize: '0.9rem',
+                    textAlign: 'center',
+                    lineHeight: 1.55
+                  }}>
+                    <div style={{ fontSize: '1.6rem', marginBottom: '0.3rem' }}>✉️</div>
+                    <b style={{ fontSize: '1rem' }}>Password reset link sent!</b>
+                    <p style={{ margin: '0.45rem 0 0 0', fontSize: '0.85rem', color: '#047857', wordBreak: 'break-word' }}>
+                      {resetLinkSentMsg}
+                    </p>
+                  </div>
+                  <div style={{ textAlign: 'center', marginTop: '1.3rem' }}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setChangePasswordView('change')
+                        setResetLinkSentMsg(null)
+                        setResetPasswordError(null)
+                      }}
+                      style={{
+                        background: 'transparent',
+                        border: 'none',
+                        color: 'var(--forest-deep)',
+                        fontSize: '0.86rem',
+                        fontWeight: 700,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      ← Back to Change Password
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSendResetEmailFromModal} style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                      <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                        Current Password
-                      </label>
-                      <button
-                        type="button"
-                        onClick={handleSendResetEmailFromModal}
-                        disabled={resetPasswordLoading}
-                        style={{
-                          background: 'transparent',
-                          border: 'none',
-                          padding: 0,
-                          color: 'var(--forest-deep)',
-                          fontSize: '0.78rem',
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          textDecoration: 'underline'
-                        }}
-                      >
-                        Forgot password?
-                      </button>
-                    </div>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      Email Address
+                    </label>
                     <input
-                      type="password"
+                      type="email"
                       required
-                      placeholder="Enter your current password"
-                      value={currentPassword}
-                      onChange={(e) => setCurrentPassword(e.target.value)}
+                      placeholder="your.email@example.com"
+                      value={resetEmailInput}
+                      onChange={(e) => setResetEmailInput(e.target.value)}
                       style={{
                         width: '100%',
                         padding: '0.75rem 1rem',
@@ -5965,71 +5981,177 @@ function App() {
                       }}
                     />
                   </div>
-                )}
 
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                    New Password
-                  </label>
-                  <input
-                    type="password"
-                    required
-                    minLength={6}
-                    placeholder="At least 6 characters"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
+                  <button
+                    type="submit"
+                    disabled={resetPasswordLoading}
+                    className="btn-search-atelier"
                     style={{
                       width: '100%',
-                      padding: '0.75rem 1rem',
-                      borderRadius: '10px',
-                      border: '1.2px solid var(--border-warm)',
-                      background: 'var(--bg-surface)',
+                      padding: '0.8rem',
                       fontSize: '0.92rem',
-                      fontFamily: 'inherit',
-                      boxSizing: 'border-box'
+                      marginTop: '0.4rem',
+                      opacity: resetPasswordLoading ? 0.7 : 1
                     }}
-                  />
-                </div>
+                  >
+                    {resetPasswordLoading ? 'Sending link...' : 'Send Reset Link'}
+                  </button>
 
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                    Confirm New Password
-                  </label>
-                  <input
-                    type="password"
-                    required
-                    minLength={6}
-                    placeholder="Re-enter your new password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
+                  <div style={{ textAlign: 'center', marginTop: '0.4rem' }}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setChangePasswordView('change')
+                        setResetPasswordError(null)
+                      }}
+                      style={{
+                        background: 'transparent',
+                        border: 'none',
+                        color: 'var(--forest-deep)',
+                        fontSize: '0.85rem',
+                        fontWeight: 700,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      ← Back to Change Password
+                    </button>
+                  </div>
+                </form>
+              )
+            ) : (
+              /* VIEW 2: STANDARD CHANGE PASSWORD / SET NEW PASSWORD */
+              resetPasswordSuccess ? (
+                <div style={{
+                  background: '#D1FAE5',
+                  border: '1px solid #6EE7B7',
+                  color: '#065F46',
+                  padding: '1.1rem',
+                  borderRadius: '12px',
+                  fontSize: '0.9rem',
+                  textAlign: 'center',
+                  lineHeight: 1.55
+                }}>
+                  <div style={{ fontSize: '1.5rem', marginBottom: '0.3rem' }}>✓</div>
+                  <b>Password updated successfully!</b>
+                  <p style={{ margin: '0.4rem 0 0 0', fontSize: '0.82rem', color: '#047857' }}>
+                    You are now securely signed in with your new password.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleUpdatePassword} style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+                  {!isRecoveryFlow && (
+                    <div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
+                        <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                          Current Password
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setChangePasswordView('forgot')
+                            setResetEmailInput(user?.email || '')
+                            setResetPasswordError(null)
+                            setResetLinkSentMsg(null)
+                          }}
+                          disabled={resetPasswordLoading}
+                          style={{
+                            background: 'transparent',
+                            border: 'none',
+                            padding: 0,
+                            color: 'var(--forest-deep)',
+                            fontSize: '0.78rem',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                            textDecoration: 'underline'
+                          }}
+                        >
+                          Forgot password?
+                        </button>
+                      </div>
+                      <input
+                        type="password"
+                        required
+                        placeholder="Enter your current password"
+                        value={currentPassword}
+                        onChange={(e) => setCurrentPassword(e.target.value)}
+                        style={{
+                          width: '100%',
+                          padding: '0.75rem 1rem',
+                          borderRadius: '10px',
+                          border: '1.2px solid var(--border-warm)',
+                          background: 'var(--bg-surface)',
+                          fontSize: '0.92rem',
+                          fontFamily: 'inherit',
+                          boxSizing: 'border-box'
+                        }}
+                      />
+                    </div>
+                  )}
+
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      New Password
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      minLength={6}
+                      placeholder="At least 6 characters"
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      style={{
+                        width: '100%',
+                        padding: '0.75rem 1rem',
+                        borderRadius: '10px',
+                        border: '1.2px solid var(--border-warm)',
+                        background: 'var(--bg-surface)',
+                        fontSize: '0.92rem',
+                        fontFamily: 'inherit',
+                        boxSizing: 'border-box'
+                      }}
+                    />
+                  </div>
+
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      Confirm New Password
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      minLength={6}
+                      placeholder="Re-enter your new password"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      style={{
+                        width: '100%',
+                        padding: '0.75rem 1rem',
+                        borderRadius: '10px',
+                        border: '1.2px solid var(--border-warm)',
+                        background: 'var(--bg-surface)',
+                        fontSize: '0.92rem',
+                        fontFamily: 'inherit',
+                        boxSizing: 'border-box'
+                      }}
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={resetPasswordLoading}
+                    className="btn-search-atelier"
                     style={{
                       width: '100%',
-                      padding: '0.75rem 1rem',
-                      borderRadius: '10px',
-                      border: '1.2px solid var(--border-warm)',
-                      background: 'var(--bg-surface)',
+                      padding: '0.8rem',
                       fontSize: '0.92rem',
-                      fontFamily: 'inherit',
-                      boxSizing: 'border-box'
+                      marginTop: '0.4rem',
+                      opacity: resetPasswordLoading ? 0.7 : 1
                     }}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={resetPasswordLoading}
-                  className="btn-search-atelier"
-                  style={{
-                    width: '100%',
-                    padding: '0.8rem',
-                    fontSize: '0.92rem',
-                    marginTop: '0.4rem',
-                    opacity: resetPasswordLoading ? 0.7 : 1
-                  }}
-                >
-                  {resetPasswordLoading ? 'Updating password...' : 'Update Password'}
-                </button>
-              </form>
+                  >
+                    {resetPasswordLoading ? 'Updating password...' : 'Update Password'}
+                  </button>
+                </form>
+              )
             )}
           </div>
         </div>
