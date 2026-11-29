@@ -5853,16 +5853,16 @@ function App() {
             className="modal-card-atelier"
             style={{ maxWidth: '440px', padding: '2.2rem 2rem' }}
           >
-            <div className="modal-header-atelier" style={{ marginBottom: '1.5rem' }}>
+            <div className="modal-header-atelier" style={{ marginBottom: isRecoveryFlow ? '1.4rem' : '1.3rem' }}>
               <div>
                 <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.65rem', color: 'var(--forest-deep)', margin: 0 }}>
                   {isRecoveryFlow ? 'Set a New Password' : 'Change Password'}
                 </h3>
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
-                  {isRecoveryFlow
-                    ? 'Please enter a new secure password for your ShelfKnows account.'
-                    : 'Enter your current password to choose a new one.'}
-                </p>
+                {isRecoveryFlow && (
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
+                    Please enter a new secure password for your ShelfKnows account.
+                  </p>
+                )}
               </div>
               {!resetPasswordSuccess && (
                 <button
