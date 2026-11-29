@@ -5934,8 +5934,8 @@ function App() {
                     size={72}
                     style={{ border: '2px solid #FFFFFF', boxShadow: 'var(--shadow-sm)' }}
                   />
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', flex: 1 }}>
-                    <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', flex: 1 }}>
+                    <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center', flexWrap: 'wrap' }}>
                       <input
                         type="file"
                         id="reader-photo-upload"
@@ -5961,12 +5961,12 @@ function App() {
                         style={{
                           display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '0.4rem',
-                          padding: '0.52rem 0.95rem',
+                          gap: '0.55rem',
+                          padding: '0.62rem 1.15rem',
                           background: 'var(--forest-deep)',
                           color: '#FFFFFF',
                           borderRadius: '9999px',
-                          fontSize: '0.82rem',
+                          fontSize: '0.86rem',
                           fontWeight: 600,
                           cursor: 'pointer',
                           boxShadow: 'var(--shadow-sm)',
@@ -5974,19 +5974,23 @@ function App() {
                           userSelect: 'none'
                         }}
                       >
-                        📷 {editPhoto ? 'Change Photo' : 'Upload Photo'}
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                          <circle cx="12" cy="13" r="4"/>
+                        </svg>
+                        <span>{editPhoto ? 'Change Photo' : 'Upload Photo'}</span>
                       </label>
                       {editPhoto && (
                         <button
                           type="button"
                           onClick={() => setEditPhoto(null)}
                           style={{
-                            padding: '0.52rem 0.9rem',
+                            padding: '0.62rem 1.05rem',
                             background: '#FEE2E2',
                             color: '#991B1B',
                             border: '1px solid #FCA5A5',
                             borderRadius: '9999px',
-                            fontSize: '0.82rem',
+                            fontSize: '0.84rem',
                             fontWeight: 600,
                             cursor: 'pointer',
                             transition: 'background 0.2s'
@@ -5996,8 +6000,8 @@ function App() {
                         </button>
                       )}
                     </div>
-                    <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-                      Upload from phone camera, gallery, or laptop.
+                    <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+                      Upload directly from your phone, gallery, or computer.
                     </span>
                   </div>
                 </div>
