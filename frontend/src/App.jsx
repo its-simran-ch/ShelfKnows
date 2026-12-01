@@ -1265,6 +1265,7 @@ function App() {
   const [authorSearchQuery, setAuthorSearchQuery] = useState('')
   const [selectedAuthor, setSelectedAuthor] = useState(null)
   const [authorBooks, setAuthorBooks] = useState([])
+  const [authorTotalAvailable, setAuthorTotalAvailable] = useState(0)
   const [loadingAuthorBooks, setLoadingAuthorBooks] = useState(false)
   const [authorCurrentPage, setAuthorCurrentPage] = useState(1)
   const AUTHOR_BOOKS_PER_PAGE = 5
@@ -1892,14 +1893,16 @@ function App() {
     setAuthorCurrentPage(1)
     setLoadingAuthorBooks(true)
     setAuthorBooks([])
+    setAuthorTotalAvailable(0)
     try {
-      const res = await fetch(`${API_BASE_URL}/api/authors/books?author=${encodeURIComponent(authorName)}&limit=60`)
+      const res = await fetch(`${API_BASE_URL}/api/authors/books?author=${encodeURIComponent(authorName)}&limit=25`)
       if (res.ok) {
         const data = await res.json()
         const sortedAuthorBooks = (data.books || []).slice().sort((a, b) => {
           return (Number(b.average_rating) || 0) - (Number(a.average_rating) || 0)
         })
         setAuthorBooks(sortedAuthorBooks)
+        setAuthorTotalAvailable(data.total_available || sortedAuthorBooks.length)
       }
     } catch (err) {
       console.error("Failed to fetch author books:", err)
@@ -3016,7 +3019,9 @@ function App() {
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
                   <span className="nav-shelf-badge" style={{ padding: '0.55rem 1.2rem', fontSize: '0.88rem' }}>
-                    {authorBooks.length} {authorBooks.length === 1 ? 'Book' : 'Books'} Found
+                    {authorTotalAvailable > authorBooks.length
+                      ? `Top ${authorBooks.length} of ${authorTotalAvailable} Books`
+                      : `${authorBooks.length} ${authorBooks.length === 1 ? 'Book' : 'Books'} Found`}
                   </span>
                 </div>
               </div>

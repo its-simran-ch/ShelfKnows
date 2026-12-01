@@ -200,10 +200,10 @@ def get_popular_authors(q: Optional[str] = None, limit: int = 80):
     }
 
 @app.get("/api/authors/books")
-def get_books_by_author(author: str, limit: int = 60):
+def get_books_by_author(author: str, limit: int = 25):
     """
-    Returns all unique books by the specified author from the dataset,
-    sorted by popularity (ratings count) and rating.
+    Returns top unique books by the specified author from the dataset,
+    sorted by rating and popularity (ratings count).
     """
     if not hybrid_engine or not hybrid_engine.bm25_engine or hybrid_engine.bm25_engine.df is None:
         raise HTTPException(status_code=503, detail="Dataset is still loading into memory.")
@@ -251,6 +251,7 @@ def get_books_by_author(author: str, limit: int = 60):
     return {
         "author": author,
         "total_books": len(books),
+        "total_available": int(len(matches)),
         "books": books
     }
 
