@@ -77,6 +77,7 @@ class LiveMoodEngine:
         _load_dotenv_if_needed()
         self.gemini_api_key = os.getenv("GEMINI_API_KEY", "").strip()
         self.groq_api_key = os.getenv("GROQ_API_KEY", "").strip()
+        self._cached_gemini_model = None
         print(
             f"LiveMoodEngine initialized | Gemini: {'configured' if self.gemini_api_key else 'not set'} "
             f"| Groq: {'configured' if self.groq_api_key else 'not set'}"
@@ -105,12 +106,58 @@ class LiveMoodEngine:
             "- \"fallback_synopsis\": concise 3-sentence spoiler-free plot summary\n"
         )
 
+    def _discover_gemini_models(self, api_key: str):
+        """Fetch live models available to this Gemini API key so we never hit 404 on deprecated names."""
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={urllib.parse.quote(api_key)}"
+        try:
+            data = _http_get_json(url, timeout=6.0)
+            candidates = []
+            for m in data.get("models", []):
+                methods = m.get("supportedGenerationMethods") or []
+                if "generateContent" not in methods:
+                    continue
+                name = str(m.get("name", "")).replace("models/", "")
+                low = name.lower()
+                if any(skip in low for skip in ["embedding", "aqa", "imagen", "veo", "tts", "audio", "robotics"]):
+                    continue
+                candidates.append(name)
+
+            # Prefer fast flash/lite models first
+            def score(n: str):
+                nl = n.lower()
+                if "2.5-flash" in nl and "lite" not in nl and "preview" not in nl:
+                    return 0
+                if "flash" in nl and "lite" not in nl:
+                    return 1
+                if "flash" in nl:
+                    return 2
+                if "gemini" in nl:
+                    return 3
+                return 4
+
+            candidates.sort(key=score)
+            return candidates
+        except Exception as e:
+            print(f"Gemini model discovery failed: {e}")
+            return []
+
     def _call_gemini(self, prompt: str):
         api_key = self.gemini_api_key
         if not api_key:
             return None
 
-        models = ["gemini-2.5-flash", "gemini-2.0-flash"]
+        models_to_try = []
+        if self._cached_gemini_model:
+            models_to_try.append(self._cached_gemini_model)
+        else:
+            discovered = self._discover_gemini_models(api_key)
+            for m in discovered:
+                if m not in models_to_try:
+                    models_to_try.append(m)
+            for fallback in ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-1.5-flash"]:
+                if fallback not in models_to_try:
+                    models_to_try.append(fallback)
+
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {
@@ -118,7 +165,7 @@ class LiveMoodEngine:
                 "responseMimeType": "application/json",
             },
         }
-        for model in models:
+        for model in models_to_try[:5]:
             url = (
                 f"https://generativelanguage.googleapis.com/v1beta/models/"
                 f"{model}:generateContent?key={urllib.parse.quote(api_key)}"
@@ -132,10 +179,19 @@ class LiveMoodEngine:
                     .get("text", "")
                 )
                 if text:
-                    parsed = json.loads(text)
+                    cleaned_json = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+                    parsed = json.loads(cleaned_json)
                     books = parsed.get("books") if isinstance(parsed, dict) else parsed
                     if isinstance(books, list) and books:
+                        self._cached_gemini_model = model
                         return books
+            except urllib.error.HTTPError as e:
+                err_body = ""
+                try:
+                    err_body = e.read().decode("utf-8", errors="ignore")[:220]
+                except Exception:
+                    pass
+                print(f"Gemini ({model}) call failed: HTTP {e.code} {e.reason} {err_body}")
             except Exception as e:
                 print(f"Gemini ({model}) call failed: {e}")
         return None
