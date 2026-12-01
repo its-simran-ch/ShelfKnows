@@ -2158,8 +2158,9 @@ function App() {
                   height: '46px',
                   borderRadius: '50%',
                   background: 'transparent',
-                  border: 'none',
-                  padding: 0,
+                  border: '1.5px solid var(--forest-deep)',
+                  padding: '3px',
+                  boxSizing: 'border-box',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -2167,7 +2168,7 @@ function App() {
                   overflow: 'hidden',
                   transition: 'all 0.2s ease',
                   flexShrink: 0,
-                  boxShadow: profileDropdownOpen ? '0 0 0 2px var(--forest-deep)' : '0 2px 8px rgba(0,0,0,0.08)'
+                  boxShadow: profileDropdownOpen ? '0 0 0 2px rgba(27, 67, 50, 0.2)' : '0 2px 8px rgba(0,0,0,0.06)'
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'scale(1.05)'
