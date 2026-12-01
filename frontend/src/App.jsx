@@ -2495,7 +2495,7 @@ function App() {
 
                             {book.genres && (
                               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.35rem', marginBottom: '0.3rem' }}>
-                                {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 3).map((g, idx) => (
+                                {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 5).map((g, idx) => (
                                   <span
                                     key={idx}
                                     style={{
@@ -3089,7 +3089,7 @@ function App() {
 
                               {book.genres && (
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.35rem', marginBottom: '0.3rem' }}>
-                                  {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 3).map((g, idx) => (
+                                  {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 5).map((g, idx) => (
                                     <span
                                       key={idx}
                                       style={{
