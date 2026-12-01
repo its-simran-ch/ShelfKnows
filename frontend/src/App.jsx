@@ -4136,7 +4136,7 @@ function App() {
                   className={`profile-tab-btn ${profileActiveTab === 'writing' ? 'active' : ''}`}
                   onClick={() => setProfileActiveTab('writing')}
                 >
-                  <span>Your Writing Corner</span>
+                  <span>Your Shared Articles</span>
                   <span className="profile-tab-counter">{userArticles.length}</span>
                 </button>
 
@@ -4144,7 +4144,7 @@ function App() {
                   className={`profile-tab-btn ${profileActiveTab === 'quotes' ? 'active' : ''}`}
                   onClick={() => setProfileActiveTab('quotes')}
                 >
-                  <span>Your Favorite Book Lines & Quotes</span>
+                  <span>Your Favorite Lines & Quotes</span>
                   <span className="profile-tab-counter">{userQuotes.length}</span>
                 </button>
               </div>
@@ -4316,7 +4316,7 @@ function App() {
                   <div className="profile-section-topbar" style={{ marginBottom: '1.8rem' }}>
                     <div>
                       <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: 'var(--forest-deep)', margin: 0 }}>
-                        Your Writing Corner
+                        Your Shared Articles
                       </h3>
                       <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
                         All the book essays, newsletters, and reading reflections you've shared in The Reading Room.
@@ -4417,7 +4417,7 @@ function App() {
                   <div className="profile-section-topbar" style={{ marginBottom: '1.8rem' }}>
                     <div>
                       <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: 'var(--forest-deep)', margin: 0 }}>
-                        Your Favorite Book Lines & Quotes
+                        Your Favorite Lines & Quotes
                       </h3>
                       <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
                         All your favourite lines and quotes you've shared in The Community.
