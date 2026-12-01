@@ -120,25 +120,30 @@ class LiveMoodEngine:
                 low = name.lower()
                 if any(
                     skip in low
-                    for skip in ["embedding", "aqa", "imagen", "veo", "tts", "audio", "robotics", "image", "computer-use"]
+                    for skip in [
+                        "embedding", "aqa", "imagen", "veo", "tts", "audio",
+                        "robotics", "image", "computer-use", "omni", "native-audio"
+                    ]
                 ):
                     continue
                 candidates.append(name)
 
-            # Prefer fast stable text flash models first (e.g. gemini-3.8-flash / gemini-4-hydrogen)
+            # Prefer fast stable text flash & flash-lite models first
             def score(n: str):
                 nl = n.lower()
                 if "3.8-flash" in nl and "lite" not in nl and "preview" not in nl:
                     return 0
-                if "flash" in nl and "lite" not in nl and "preview" not in nl and "latest" not in nl and "2.5" not in nl and "2.0" not in nl:
+                if "flash-lite" in nl and "preview" not in nl and "2.5" not in nl and "2.0" not in nl:
                     return 1
-                if "flash" in nl and "preview" not in nl and "2.5" not in nl and "2.0" not in nl:
+                if "flash" in nl and "lite" not in nl and "preview" not in nl and "latest" not in nl and "2.5" not in nl and "2.0" not in nl:
                     return 2
-                if "flash" in nl and "2.5" not in nl and "2.0" not in nl:
+                if "flash" in nl and "preview" not in nl and "2.5" not in nl and "2.0" not in nl:
                     return 3
-                if "flash" in nl:
+                if "flash" in nl and "2.5" not in nl and "2.0" not in nl:
                     return 4
-                return 5
+                if "2.5" not in nl and "2.0" not in nl:
+                    return 5
+                return 6
 
             candidates.sort(key=score)
             return candidates
@@ -169,7 +174,7 @@ class LiveMoodEngine:
                 "responseMimeType": "application/json",
             },
         }
-        for model in models_to_try[:5]:
+        for model in models_to_try[:8]:
             url = (
                 f"https://generativelanguage.googleapis.com/v1beta/models/"
                 f"{model}:generateContent?key={urllib.parse.quote(api_key)}"
@@ -349,9 +354,70 @@ class LiveMoodEngine:
             "ai_explanation": _clean_text(suggestion.get("why_it_fits", "")),
         }
 
+    def _live_catalog_fallback(self, query: str, top_k: int = 5):
+        """
+        Live Google Books search fallback when LLM APIs hit a temporary 503 traffic spike.
+        Still returns real, modern books with authentic covers and synopses.
+        """
+        stop_words = {
+            "i", "am", "im", "feeling", "feel", "want", "something", "books", "book",
+            "recommend", "me", "for", "a", "an", "the", "and", "or", "to", "in", "at",
+            "of", "with", "about", "like", "please", "need", "looking", "read", "reading"
+        }
+        tokens = [w for w in re.findall(r"[a-zA-Z0-9]+", query.lower()) if w not in stop_words and len(w) > 2]
+        search_terms = " ".join(tokens[:6]) or query.strip()
+        url = (
+            f"https://www.googleapis.com/books/v1/volumes?q={urllib.parse.quote(search_terms)}"
+            f"&orderBy=relevance&langRestrict=en&printType=books&maxResults={min(max(top_k * 3, 12), 20)}"
+        )
+        try:
+            data = _http_get_json(url, timeout=6.0)
+            items = data.get("items") or []
+            results = []
+            seen = set()
+            for item in items:
+                vi = item.get("volumeInfo") or {}
+                title = str(vi.get("title") or "").strip()
+                authors = ", ".join(vi.get("authors") or [])
+                desc = _truncate_synopsis(vi.get("description", ""))
+                if not title or not authors or not desc:
+                    continue
+                key = title.lower()
+                if key in seen:
+                    continue
+                seen.add(key)
+                links = vi.get("imageLinks") or {}
+                cover = links.get("thumbnail") or links.get("smallThumbnail") or ""
+                if cover.startswith("http://"):
+                    cover = "https://" + cover[len("http://"):]
+                cover = cover.replace("&edge=curl", "")
+                categories = vi.get("categories") or []
+                genre = categories[0] if categories else "Fiction"
+                raw_rating = vi.get("averageRating")
+                try:
+                    rating = round(float(raw_rating), 2) if raw_rating is not None else 4.2
+                except (TypeError, ValueError):
+                    rating = 4.2
+                results.append({
+                    "book_id": None,
+                    "title": title,
+                    "authors": authors,
+                    "genres": genre,
+                    "average_rating": rating,
+                    "description": desc,
+                    "image_url": cover or None,
+                    "ai_explanation": f"Matched from live catalog for your mood ('{query.strip()}'), blending {genre.lower()} themes with engaging storytelling by {authors}.",
+                })
+                if len(results) >= top_k:
+                    break
+            return results
+        except Exception as e:
+            print(f"Live catalog fallback failed: {e}")
+            return []
+
     def recommend(self, query: str, top_k: int = 5):
         if not self.is_configured():
-            return []
+            return self._live_catalog_fallback(query, top_k=top_k)
 
         candidate_count = min(max(top_k + 3, 7), 12)
         prompt = self._build_prompt(query, candidate_count)
@@ -363,7 +429,7 @@ class LiveMoodEngine:
             suggestions = self._call_groq(prompt)
 
         if not suggestions:
-            return []
+            return self._live_catalog_fallback(query, top_k=top_k)
 
         enriched = []
         with ThreadPoolExecutor(max_workers=6) as executor:
