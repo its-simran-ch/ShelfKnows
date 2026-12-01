@@ -4039,21 +4039,31 @@ function App() {
             <>
               {/* Profile Context Header */}
               <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                marginBottom: '1rem',
+                textAlign: 'center',
+                marginTop: '0.2rem',
+                marginBottom: '1.5rem',
                 padding: '0 0.25rem'
               }}>
-                <span style={{
+                <h1 style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '1.9rem',
+                  fontWeight: 700,
+                  color: 'var(--forest-deep)',
+                  margin: 0,
+                  lineHeight: 1.2
+                }}>
+                  The Reader’s Desk
+                </h1>
+                <p style={{
                   fontSize: '0.78rem',
-                  letterSpacing: '0.08em',
+                  letterSpacing: '0.12em',
                   textTransform: 'uppercase',
                   fontWeight: 700,
-                  color: 'var(--text-muted)'
+                  color: 'var(--text-muted)',
+                  margin: '0.3rem 0 0 0'
                 }}>
-                  Reader Sanctuary · Your Profile
-                </span>
+                  Your Profile
+                </p>
               </div>
 
               {/* Profile Identity Card */}
