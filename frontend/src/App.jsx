@@ -4329,7 +4329,7 @@ function App() {
                         Your Shared Articles
                       </h3>
                       <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
-                        All the book essays, newsletters, and reading reflections you've shared in The Reading Room.
+                        All the reading reflections you've shared in The Reading Room.
                       </p>
                     </div>
                   </div>
