@@ -2490,6 +2490,28 @@ function App() {
                             <h3 className="card-book-title">{book.title}</h3>
                             <div className="card-book-author">By {book.authors || 'Unknown Author'}</div>
 
+                            {book.genres && (
+                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.35rem', marginBottom: '0.3rem' }}>
+                                {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 3).map((g, idx) => (
+                                  <span
+                                    key={idx}
+                                    style={{
+                                      fontSize: '0.7rem',
+                                      fontWeight: 600,
+                                      color: 'var(--forest-deep)',
+                                      background: 'rgba(27, 67, 50, 0.08)',
+                                      border: '1px solid rgba(27, 67, 50, 0.14)',
+                                      padding: '0.16rem 0.55rem',
+                                      borderRadius: '999px',
+                                      letterSpacing: '0.02em'
+                                    }}
+                                  >
+                                    {g}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+
                             <div className="card-rating-strip">
                               <span className="rating-star-gold">★</span>
                               <span>{book.average_rating ? Number(book.average_rating).toFixed(2) : '4.0'} / 5.0</span>
@@ -3059,6 +3081,28 @@ function App() {
                             <div className="card-body-atelier">
                               <h3 className="card-book-title">{book.title}</h3>
                               <div className="card-book-author">By {book.authors || selectedAuthor}</div>
+
+                              {book.genres && (
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.35rem', marginBottom: '0.3rem' }}>
+                                  {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 3).map((g, idx) => (
+                                    <span
+                                      key={idx}
+                                      style={{
+                                        fontSize: '0.7rem',
+                                        fontWeight: 600,
+                                        color: 'var(--forest-deep)',
+                                        background: 'rgba(27, 67, 50, 0.08)',
+                                        border: '1px solid rgba(27, 67, 50, 0.14)',
+                                        padding: '0.16rem 0.55rem',
+                                        borderRadius: '999px',
+                                        letterSpacing: '0.02em'
+                                      }}
+                                    >
+                                      {g}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
 
                               <div className="card-rating-strip">
                                 <span className="rating-star-gold">★</span>

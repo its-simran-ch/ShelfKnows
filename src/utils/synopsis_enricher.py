@@ -96,8 +96,18 @@ class SynopsisEnricher:
 
     def get_synopsis(self, book):
         """
-        Returns a rich 4-5 line narrative synopsis for any given book.
+        Returns the authentic book synopsis from the dataset when available,
+        falling back to curated or genre-aware summaries only if missing.
         """
+        raw_desc = str(book.get('description', '') or '').strip()
+        if (
+            raw_desc
+            and len(raw_desc) >= 50
+            and raw_desc.lower() not in ('nan', 'none')
+            and not raw_desc.startswith('A captivating ')
+        ):
+            return re.sub(r'\s+', ' ', raw_desc).strip()
+
         title = str(book.get('title', 'Unknown Title')).strip()
         authors = str(book.get('authors', 'Unknown Author')).strip()
         genre = str(book.get('genres', 'General Fiction')).strip()
