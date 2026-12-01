@@ -118,22 +118,27 @@ class LiveMoodEngine:
                     continue
                 name = str(m.get("name", "")).replace("models/", "")
                 low = name.lower()
-                if any(skip in low for skip in ["embedding", "aqa", "imagen", "veo", "tts", "audio", "robotics"]):
+                if any(
+                    skip in low
+                    for skip in ["embedding", "aqa", "imagen", "veo", "tts", "audio", "robotics", "image", "computer-use"]
+                ):
                     continue
                 candidates.append(name)
 
-            # Prefer fast flash/lite models first
+            # Prefer fast stable text flash models first (e.g. gemini-3.8-flash / gemini-4-hydrogen)
             def score(n: str):
                 nl = n.lower()
-                if "2.5-flash" in nl and "lite" not in nl and "preview" not in nl:
+                if "3.8-flash" in nl and "lite" not in nl and "preview" not in nl:
                     return 0
-                if "flash" in nl and "lite" not in nl:
+                if "flash" in nl and "lite" not in nl and "preview" not in nl and "latest" not in nl and "2.5" not in nl and "2.0" not in nl:
                     return 1
-                if "flash" in nl:
+                if "flash" in nl and "preview" not in nl and "2.5" not in nl and "2.0" not in nl:
                     return 2
-                if "gemini" in nl:
+                if "flash" in nl and "2.5" not in nl and "2.0" not in nl:
                     return 3
-                return 4
+                if "flash" in nl:
+                    return 4
+                return 5
 
             candidates.sort(key=score)
             return candidates
@@ -150,13 +155,12 @@ class LiveMoodEngine:
         if self._cached_gemini_model:
             models_to_try.append(self._cached_gemini_model)
         else:
+            for preferred in ["gemini-3.8-flash"]:
+                models_to_try.append(preferred)
             discovered = self._discover_gemini_models(api_key)
             for m in discovered:
                 if m not in models_to_try:
                     models_to_try.append(m)
-            for fallback in ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-1.5-flash"]:
-                if fallback not in models_to_try:
-                    models_to_try.append(fallback)
 
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
@@ -171,7 +175,7 @@ class LiveMoodEngine:
                 f"{model}:generateContent?key={urllib.parse.quote(api_key)}"
             )
             try:
-                data = _http_post_json(url, payload, timeout=14.0)
+                data = _http_post_json(url, payload, timeout=20.0)
                 text = (
                     data.get("candidates", [{}])[0]
                     .get("content", {})
