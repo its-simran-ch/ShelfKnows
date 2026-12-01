@@ -22,21 +22,23 @@ class HybridRetrievalEngine:
         self.cf_engine = CollaborativeFilteringEngine(csv_path=self.data_path)
         print("All three engines loaded successfully.")
 
-    def compute_rrf(self, ranked_lists):
+    def compute_rrf(self, ranked_lists, weights=None):
         """
-        Applies Reciprocal Rank Fusion to merge multiple ranked candidate lists.
-        Formula: RRF_Score = sum( 1 / (k + rank) )
+        Applies weighted Reciprocal Rank Fusion to merge multiple ranked candidate lists.
+        Formula: RRF_Score = sum( weight_i / (k + rank) )
         """
         rrf_scores = {}
         book_metadata = {}
+        if weights is None:
+            weights = [1.0] * len(ranked_lists)
 
-        for ranked_list in ranked_lists:
+        for ranked_list, weight in zip(ranked_lists, weights):
             for rank, book in enumerate(ranked_list, start=1):
                 book_id = book.get('book_id')
                 if not book_id:
                     continue
 
-                reciprocal_rank = 1.0 / (self.rrf_k + rank)
+                reciprocal_rank = weight / (self.rrf_k + rank)
 
                 if book_id not in rrf_scores:
                     rrf_scores[book_id] = 0.0
@@ -77,8 +79,11 @@ class HybridRetrievalEngine:
             top_title = bm25_candidates[0].get('title', '')
             cf_candidates = self.cf_engine.recommend(top_title, top_k=top_k)
 
-        # Step 4: Reciprocal Rank Fusion
-        fused_candidates = self.compute_rrf([vector_candidates, bm25_candidates, cf_candidates])
+        # Step 4: Weighted Reciprocal Rank Fusion (prioritize semantic Vector Search for mood understanding)
+        fused_candidates = self.compute_rrf(
+            [vector_candidates, bm25_candidates, cf_candidates],
+            weights=[2.0, 0.7, 0.8]
+        )
 
         # Step 5: Deduplicate by title to ensure distinct recommendations
         seen_titles = set()

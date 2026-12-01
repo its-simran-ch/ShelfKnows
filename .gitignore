@@ -19,8 +19,9 @@ frontend/.env.*
 # Operating System files
 .DS_Store
 
-# Heavy database cache
+# Heavy database cache & raw source downloads
 data/chroma_db/
+data/sources/
 
 # Local drafts and documentation
 docs/

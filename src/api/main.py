@@ -14,7 +14,6 @@ from pydantic import BaseModel, Field
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 
 from src.retrieval.hybrid_engine import HybridRetrievalEngine
-from src.retrieval.live_mood_engine import LiveMoodEngine
 from src.reranker.reranker import NeuralReranker
 from src.reranker.explainer import RecommendationExplainer
 from src.utils.synopsis_enricher import synopsis_enricher
@@ -37,7 +36,6 @@ app.add_middleware(
 
 # Global model state
 hybrid_engine = None
-live_mood_engine = None
 reranker = None
 explainer = None
 
@@ -46,9 +44,8 @@ def startup_event():
     """
     Loads all AI models into memory once when the server starts up.
     """
-    global hybrid_engine, live_mood_engine, reranker, explainer
+    global hybrid_engine, reranker, explainer
     print("Starting up ShelfKnows Backend Services...")
-    live_mood_engine = LiveMoodEngine()
     hybrid_engine = HybridRetrievalEngine()
     reranker = NeuralReranker()
     explainer = RecommendationExplainer()
@@ -102,8 +99,9 @@ def health_check():
 def get_recommendations(req: RecommendationRequest):
     """
     End-to-End Recommendation Pipeline:
-    1. Primary: Live Mood-AI (Gemini/Groq) + Google Books / Open Library Grounding
-    2. Automatic Fallback: Hybrid Retrieval (Vector + BM25) + Neural Cross-Encoder Reranking
+    1. Stage 1: Weighted Hybrid Retrieval (Vector + BM25 + RRF)
+    2. Stage 2: Neural Cross-Encoder Reranking (relevance-ordered)
+    3. Stage 3: Explainable AI Rationale Generation
     """
     if not hybrid_engine or not reranker or not explainer:
         raise HTTPException(status_code=503, detail="Models are still loading into memory.")
@@ -111,32 +109,7 @@ def get_recommendations(req: RecommendationRequest):
     start_time = time.time()
 
     try:
-        # Primary Path: Live Mood-AI + World Book Catalog Grounding
-        if live_mood_engine and live_mood_engine.is_configured():
-            live_books = live_mood_engine.recommend(req.query, top_k=req.top_k)
-            if live_books:
-                elapsed_ms = round((time.time() - start_time) * 1000, 2)
-                formatted_live = [
-                    BookResponse(
-                        book_id=b.get('book_id'),
-                        title=b.get('title', 'Unknown Title'),
-                        authors=b.get('authors', 'Unknown Author'),
-                        genres=b.get('genres', 'Literary Fiction'),
-                        average_rating=float(b.get('average_rating', 4.2)),
-                        description=b.get('description') or synopsis_enricher.get_synopsis(b),
-                        image_url=b.get('image_url'),
-                        ai_explanation=b.get('ai_explanation')
-                    )
-                    for b in live_books
-                ]
-                return RecommendationResponse(
-                    query=req.query,
-                    total_results=len(formatted_live),
-                    latency_ms=elapsed_ms,
-                    recommendations=formatted_live
-                )
-
-        # Fallback Path: Local Hybrid Retrieval (skip random simulated CF for mood relevance)
+        # Stage 1: Fast Hybrid Retrieval (skip random simulated CF for mood relevance)
         candidate_pool_size = max(req.top_k * 5, 25)
         candidates = hybrid_engine.search(req.query, top_k=candidate_pool_size, include_cf=False)
 
