@@ -6279,7 +6279,7 @@ function App() {
                       )}
                     </div>
                     <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
-                      Upload directly from your phone, gallery, or computer.
+                      Upload a photo from your phone or computer.
                     </span>
                   </div>
                 </div>
