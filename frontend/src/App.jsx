@@ -2311,9 +2311,9 @@ function App() {
             {/* Search Box & Try Exploring Pills - Cleanly positioned above Curator Controls Bar */}
             <div className="curator-search-block">
               <div className="curator-search-header">
-                <h2 className="curator-search-lead-serif">Your bookshelf awaits its next story.</h2>
+                <h2 className="curator-search-lead-serif">Not sure what to pick up next?</h2>
                 <p className="curator-search-lead-sub">
-                  Describe the mood, theme, or feeling you're looking for in the search box below.
+                  You don't need a title or an author. Just type what's on your mind — a mood, a feeling, or the kind of story you want to read.
                 </p>
               </div>
 
