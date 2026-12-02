@@ -168,20 +168,28 @@ def get_popular_authors(q: Optional[str] = None, limit: int = 80):
     if not hybrid_engine or not hybrid_engine.bm25_engine or hybrid_engine.bm25_engine.df is None:
         raise HTTPException(status_code=503, detail="Dataset is still loading into memory.")
 
-    df = hybrid_engine.bm25_engine.df.drop_duplicates(subset=['title'])
+    df = hybrid_engine.bm25_engine.df.drop_duplicates(subset=['title']).copy()
+    df_exploded = df.assign(
+        single_author=df['authors'].fillna('').astype(str).str.split(',')
+    ).explode('single_author')
+    df_exploded['single_author'] = df_exploded['single_author'].str.strip()
+    df_exploded = df_exploded[
+        (df_exploded['single_author'] != '') &
+        (df_exploded['single_author'].str.lower() != 'unknown author')
+    ].drop_duplicates(subset=['title', 'single_author'])
 
     if q and q.strip():
         search_term = q.strip()
-        matched = df[df['authors'].str.contains(search_term, case=False, na=False)]
-        matched_authors = matched['authors'].value_counts()
+        matched = df_exploded[df_exploded['single_author'].str.contains(search_term, case=False, na=False, regex=False)]
+        matched_authors = matched['single_author'].value_counts()
     else:
-        matched_authors = df['authors'].value_counts()
+        matched_authors = df_exploded['single_author'].value_counts()
 
     popular_list = []
     for author, count in matched_authors.head(limit).items():
         if not author or pd.isna(author) or str(author).strip() == "":
             continue
-        sub = df[df['authors'] == author]
+        sub = df_exploded[df_exploded['single_author'] == author]
         mode_genre = "Literary Fiction"
         if not sub['genres'].empty:
             genre_modes = sub['genres'].mode()
@@ -212,7 +220,13 @@ def get_books_by_author(author: str, limit: int = 25):
         raise HTTPException(status_code=400, detail="Author name parameter is required.")
 
     df = hybrid_engine.bm25_engine.df
-    matches = df[df['authors'].str.contains(author.strip(), case=False, na=False)].drop_duplicates(subset=['title'])
+    target_author = author.strip().lower()
+    exact_mask = df['authors'].fillna('').astype(str).apply(
+        lambda s: any(part.strip().lower() == target_author for part in s.split(','))
+    )
+    matches = df[exact_mask].drop_duplicates(subset=['title'])
+    if matches.empty:
+        matches = df[df['authors'].str.contains(author.strip(), case=False, na=False, regex=False)].drop_duplicates(subset=['title'])
 
     if matches.empty:
         return {

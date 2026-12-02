@@ -3020,7 +3020,7 @@ function App() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
                   <span className="nav-shelf-badge" style={{ padding: '0.55rem 1.2rem', fontSize: '0.88rem' }}>
                     {authorTotalAvailable > authorBooks.length
-                      ? `Top ${authorBooks.length} of ${authorTotalAvailable} Books`
+                      ? `Top ${authorBooks.length} Books`
                       : `${authorBooks.length} ${authorBooks.length === 1 ? 'Book' : 'Books'} Found`}
                   </span>
                 </div>
