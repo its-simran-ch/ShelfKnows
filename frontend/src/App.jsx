@@ -3008,18 +3008,13 @@ function App() {
               <div className="author-selected-header">
                 <div>
                   <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2.4rem', color: 'var(--forest-deep)', margin: 0 }}>
-                    The {selectedAuthor} Collection
+                    {authorBooks.length >= 25
+                      ? `The ${selectedAuthor} Top 25 Books Collection`
+                      : `The ${selectedAuthor} Collection`}
                   </h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.35rem' }}>
                     Explore celebrated books, reader favorites, and hidden gems curated for your shelf.
                   </p>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
-                  <span className="nav-shelf-badge" style={{ padding: '0.55rem 1.2rem', fontSize: '0.88rem' }}>
-                    {authorTotalAvailable > authorBooks.length
-                      ? `Top ${authorBooks.length} Books`
-                      : `${authorBooks.length} ${authorBooks.length === 1 ? 'Book' : 'Books'} Found`}
-                  </span>
                 </div>
               </div>
 
