@@ -1311,10 +1311,10 @@ function App() {
   }
 
   const samplePrompts = [
-    "high-stakes survival games and rebellion",
-    "philosophical space exploration",
-    "magical academy and dark secrets",
-    "cozy mystery in a quiet coastal town"
+    "feeling burnt out and need a warm, hopeful read",
+    "a quiet, emotional story for a rainy night",
+    "healing after heartbreak and finding yourself",
+    "looking for clarity, purpose, and quiet wisdom"
   ]
 
   // Top 10 Most Liked Recommendations from The Community
@@ -2321,7 +2321,7 @@ function App() {
                 <input
                   type="text"
                   className="search-input-atelier"
-                  placeholder="e.g. books about high-stakes survival, quiet mysteries, or space odyssey..."
+                  placeholder="e.g. feeling burnt out, a rainy-night mystery, or stories about healing..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
