@@ -2844,7 +2844,7 @@ function App() {
               <div className="editorial-page-hero">
                 <h1 className="editorial-page-title">Meet the Authors</h1>
                 <p className="editorial-page-subtitle">
-                  Find the authors you love, discover new ones, and dive into their complete collections.
+                  From familiar favorites to new voices — explore the authors behind the stories you love.
                 </p>
               </div>
 
@@ -2906,14 +2906,11 @@ function App() {
                 </div>
               ) : (
                 <div id="authors-catalog-anchor">
-                  <div style={{ textAlign: 'center', marginBottom: '1.4rem', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-                    {authorSearchQuery.trim() ? (
-                      <div style={{ marginBottom: '0.35rem', color: 'var(--forest-deep)', fontWeight: 600 }}>
-                        Found <strong>{popularAuthors.length}</strong> {popularAuthors.length === 1 ? 'author' : 'authors'} for "{authorSearchQuery}"
-                      </div>
-                    ) : null}
-                    <span>Click any author to inspect all their published works.</span>
-                  </div>
+                  {authorSearchQuery.trim() ? (
+                    <div style={{ textAlign: 'center', marginBottom: '1.4rem', fontSize: '0.88rem', color: 'var(--forest-deep)', fontWeight: 600 }}>
+                      Found <strong>{popularAuthors.length}</strong> {popularAuthors.length === 1 ? 'author' : 'authors'} for "{authorSearchQuery}"
+                    </div>
+                  ) : null}
                   <div className="author-directory-grid">
                     {popularAuthors
                       .slice((authorsCatalogCurrentPage - 1) * AUTHORS_PER_PAGE, authorsCatalogCurrentPage * AUTHORS_PER_PAGE)
