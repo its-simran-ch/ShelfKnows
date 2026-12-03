@@ -4575,7 +4575,7 @@ function App() {
           {/* Hero Header */}
           <div className="editorial-page-hero" style={{ marginBottom: '3.5rem', textAlign: 'center' }}>
             <h1 className="editorial-page-title">
-              The Community
+              The ShelfKnows Community
             </h1>
 
             <p className="editorial-page-subtitle" style={{ maxWidth: '680px', margin: '0 auto 2.2rem auto', fontSize: '1.08rem', lineHeight: 1.8 }}>
