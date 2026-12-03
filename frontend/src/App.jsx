@@ -2660,7 +2660,7 @@ function App() {
               <div className="section-editorial-header">
                 <h2 className="section-title-serif">Most Liked Recommended Books from the ShelfKnows Community</h2>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.4rem' }}>
-                  The top stories voted and recommended by fellow readers. Tap 'Discover More Like This' on any book to find similar reads.
+                  The top stories liked and recommended by your fellow readers. Tap 'Discover More Like This' on any book to find similar reads.
                 </p>
               </div>
 
@@ -2733,11 +2733,11 @@ function App() {
 
                         {/* Right: Body Content */}
                         <div className="card-body-atelier">
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.8rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
-                            <div>
-                              <h3 className="card-book-title">{item.book_title}</h3>
-                              <div className="card-book-author">By {item.book_author || 'Unknown Author'}</div>
-                            </div>
+                          {/* Top Row: Reader Attribution & Likes Badge */}
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.8rem', marginBottom: '0.45rem', flexWrap: 'wrap' }}>
+                            <span style={{ fontSize: '0.92rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+                              Recommended by <strong style={{ color: 'var(--forest-deep)', fontWeight: 700 }}>{item.author_name || 'Fellow Reader'}</strong>
+                            </span>
 
                             {/* Community Likes Badge */}
                             <span style={{
@@ -2758,27 +2758,28 @@ function App() {
                             </span>
                           </div>
 
-                          {/* Reader Attribution & Genre */}
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.8rem', flexWrap: 'wrap' }}>
-                            {item.genre && (
+                          <div style={{ marginBottom: '0.55rem' }}>
+                            <h3 className="card-book-title">{item.book_title}</h3>
+                            <div className="card-book-author">By {item.book_author || 'Unknown Author'}</div>
+                          </div>
+
+                          {/* Genre Pill */}
+                          {item.genre && (
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.8rem' }}>
                               <span style={{
                                 fontSize: '0.74rem',
                                 fontWeight: 700,
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.06em',
-                                color: 'var(--forest-deep)',
-                                background: 'var(--bg-surface-soft)',
-                                padding: '0.2rem 0.55rem',
-                                borderRadius: '6px',
-                                border: '1px solid var(--border-warm)'
+                                color: '#FFFFFF',
+                                background: 'var(--forest-deep)',
+                                padding: '0.26rem 0.78rem',
+                                borderRadius: '9999px',
+                                letterSpacing: '0.02em',
+                                boxShadow: '0 2px 8px rgba(18, 18, 18, 0.14)'
                               }}>
                                 {item.genre}
                               </span>
-                            )}
-                            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                              Recommended by <strong style={{ color: 'var(--forest-deep)' }}>{item.author_name || 'Fellow Reader'}</strong>
-                            </span>
-                          </div>
+                            </div>
+                          )}
 
                           {/* Reader's Reflection Box */}
                           {item.why_loved && (
