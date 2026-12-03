@@ -4708,7 +4708,7 @@ function App() {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.2rem', marginBottom: '1.6rem' }}>
                   <div>
                     <label className="recommend-label">
-                      <span>Your Name or Alias</span> <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(Optional)</span>
+                      <span>Your Name</span> <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(Optional)</span>
                     </label>
                     <input
                       type="text"
@@ -4721,7 +4721,7 @@ function App() {
 
                   <div>
                     <label className="recommend-label">
-                      <span>Reader Headline / Tagline</span> <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(Optional)</span>
+                      <span>Reader Headline</span> <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(Optional)</span>
                     </label>
                     <input
                       type="text"
