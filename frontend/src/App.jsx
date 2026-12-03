@@ -2494,19 +2494,19 @@ function App() {
                             <div className="card-book-author">By {book.authors || 'Unknown Author'}</div>
 
                             {book.genres && (
-                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.35rem', marginBottom: '0.3rem' }}>
+                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.35rem', marginBottom: '0.45rem', paddingRight: '150px' }}>
                                 {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 5).map((g, idx) => (
                                   <span
                                     key={idx}
                                     style={{
-                                      fontSize: '0.7rem',
-                                      fontWeight: 600,
-                                      color: 'var(--forest-deep)',
-                                      background: 'rgba(27, 67, 50, 0.08)',
-                                      border: '1px solid rgba(27, 67, 50, 0.14)',
-                                      padding: '0.16rem 0.55rem',
-                                      borderRadius: '999px',
-                                      letterSpacing: '0.02em'
+                                      fontSize: '0.74rem',
+                                      fontWeight: 700,
+                                      color: '#FFFFFF',
+                                      background: 'var(--forest-deep)',
+                                      padding: '0.26rem 0.78rem',
+                                      borderRadius: '9999px',
+                                      letterSpacing: '0.02em',
+                                      boxShadow: '0 2px 8px rgba(18, 18, 18, 0.14)'
                                     }}
                                   >
                                     {g}
@@ -3080,19 +3080,19 @@ function App() {
                               <div className="card-book-author">By {book.authors || selectedAuthor}</div>
 
                               {book.genres && (
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.35rem', marginBottom: '0.3rem' }}>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.35rem', marginBottom: '0.45rem', paddingRight: '150px' }}>
                                   {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 5).map((g, idx) => (
                                     <span
                                       key={idx}
                                       style={{
-                                        fontSize: '0.7rem',
-                                        fontWeight: 600,
-                                        color: 'var(--forest-deep)',
-                                        background: 'rgba(27, 67, 50, 0.08)',
-                                        border: '1px solid rgba(27, 67, 50, 0.14)',
-                                        padding: '0.16rem 0.55rem',
-                                        borderRadius: '999px',
-                                        letterSpacing: '0.02em'
+                                        fontSize: '0.74rem',
+                                        fontWeight: 700,
+                                        color: '#FFFFFF',
+                                        background: 'var(--forest-deep)',
+                                        padding: '0.26rem 0.78rem',
+                                        borderRadius: '9999px',
+                                        letterSpacing: '0.02em',
+                                        boxShadow: '0 2px 8px rgba(18, 18, 18, 0.14)'
                                       }}
                                     >
                                       {g}
