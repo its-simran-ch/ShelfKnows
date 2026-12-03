@@ -2721,29 +2721,9 @@ function App() {
                             </div>
                           </div>
 
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                            {item.genre && (
-                              <span className="community-genre-badge">
-                                {item.genre}
-                              </span>
-                            )}
-                            <span style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.35rem',
-                              background: 'rgba(225, 29, 72, 0.08)',
-                              color: '#E11D48',
-                              padding: '0.32rem 0.8rem',
-                              borderRadius: '9999px',
-                              fontSize: '0.78rem',
-                              fontWeight: 700,
-                              letterSpacing: '0.02em',
-                              whiteSpace: 'nowrap'
-                            }}>
-                              <span>❤️</span>
-                              <span>{item.likes || 0} {(item.likes === 1) ? 'Like' : 'Likes'}</span>
-                            </span>
-                          </div>
+                          <span className="community-genre-badge">
+                            {item.genre || 'Other'}
+                          </span>
                         </div>
 
                         {/* Highlighted Book & Info Showcase */}
@@ -2815,11 +2795,22 @@ function App() {
                           </div>
                         )}
 
-                        {/* Bottom Action Bar: Only Save to My Shelf & Discover More Like This */}
-                        <div className="community-actions-bar" style={{ justifyContent: 'center', gap: '0.9rem' }}>
+                        {/* Bottom Action Bar: Likes + Save to My Shelf (Dark Forest) + Discover More Like This */}
+                        <div className="community-actions-bar" style={{ justifyContent: 'center', gap: '0.8rem', flexWrap: 'wrap' }}>
                           <button
                             type="button"
-                            className={`community-action-btn ${saved ? 'saved' : ''}`}
+                            className={`community-action-btn ${item.user_liked ? 'liked' : ''}`}
+                            onClick={() => handleToggleLike(item.id)}
+                            title={item.user_liked ? 'Unlike' : 'Like'}
+                          >
+                            <span>{item.user_liked ? '❤️' : '🤍'}</span>
+                            <span>{item.likes || 0} {(item.likes === 1) ? 'Like' : 'Likes'}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            className={`btn-card-action btn-save-shelf ${saved ? 'saved' : ''}`}
+                            style={{ flex: '0 0 auto', padding: '0.55rem 1.3rem', fontSize: '0.86rem' }}
                             onClick={(e) => {
                               e.stopPropagation()
                               toggleSaveBook({
@@ -2837,7 +2828,7 @@ function App() {
 
                           <button
                             type="button"
-                            className="btn-card-action btn-discover-more"
+                            className="community-action-btn"
                             onClick={(e) => {
                               e.stopPropagation()
                               const nextQ = `books like ${item.book_title}`
