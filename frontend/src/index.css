@@ -1426,21 +1426,25 @@ body {
   margin-bottom: 0.45rem;
 }
 
+.curator-note-card .curator-note-text,
 .card-dual-boxes-row .curator-note-text {
   font-size: 0.84rem;
   color: var(--text-dark);
   line-height: 1.58;
   font-weight: 500;
   display: -webkit-box;
-  -webkit-line-clamp: 5;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.curator-note-card .curator-note-text.expanded,
 .card-dual-boxes-row .curator-note-text.expanded {
   display: block !important;
   -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
   overflow: visible !important;
   text-overflow: unset !important;
 }
@@ -1577,6 +1581,22 @@ body {
   color: var(--text-dark);
   line-height: 1.6;
   font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#curated-results-shelf .curator-note-text.expanded,
+.author-books-container .curator-note-text.expanded,
+.bestsellers-strip-container .curator-note-text.expanded {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
 }
 
 /* Mobile responsive layout */
