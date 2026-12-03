@@ -2684,38 +2684,142 @@ function App() {
                   </button>
                 </div>
               ) : (
-                <div className="books-editorial-grid">
+                <div className="community-feed-container">
                   {mostLikedCommunityBooks.map((item, index) => {
                     const saved = isBookSaved(item)
                     return (
-                      <div
-                        key={item.id || index}
-                        className="book-card-atelier"
-                      >
-                        {/* Left: Book Cover Thumbnail */}
-                        <div className="card-top-cover-wrap">
-                          {item.book_cover ? (
-                            <img
-                              src={item.book_cover}
-                              alt={item.book_title}
-                              className="card-cover-image"
-                              onError={(e) => {
-                                e.target.style.display = 'none';
-                                if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex';
-                              }}
+                      <article key={item.id || index} className="community-post-card">
+                        {/* Author Header + Genre & Likes in Top-Right */}
+                        <div className="community-author-row">
+                          <div className="community-author-info">
+                            <UserAvatar
+                              src={getAuthorAvatar(item.author_name, item.avatar)}
+                              name={item.author_name || 'Reader'}
+                              size={44}
+                              className="community-avatar-img"
                             />
-                          ) : null}
-                          <div
-                            className="card-cover-fallback"
-                            style={{ display: item.book_cover ? 'none' : 'flex' }}
-                          >
-                            {item.book_title}
+                            <div>
+                              <div style={{
+                                fontSize: '0.68rem',
+                                fontWeight: 800,
+                                letterSpacing: '0.08em',
+                                textTransform: 'uppercase',
+                                color: 'var(--text-muted)',
+                                marginBottom: '0.18rem',
+                                lineHeight: 1
+                              }}>
+                                Recommended by
+                              </div>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                                <span style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-dark)' }}>
+                                  {item.author_name || 'Reader'}
+                                </span>
+                              </div>
+                              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
+                                {item.author_role || 'Your Fellow Reader'}{item.date ? ` • ${item.date}` : ''}
+                              </div>
+                            </div>
                           </div>
 
-                          {/* Bookmark Ribbon Drop Button */}
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                            {item.genre && (
+                              <span className="community-genre-badge">
+                                {item.genre}
+                              </span>
+                            )}
+                            <span style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.35rem',
+                              background: 'rgba(225, 29, 72, 0.08)',
+                              color: '#E11D48',
+                              padding: '0.32rem 0.8rem',
+                              borderRadius: '9999px',
+                              fontSize: '0.78rem',
+                              fontWeight: 700,
+                              letterSpacing: '0.02em',
+                              whiteSpace: 'nowrap'
+                            }}>
+                              <span>❤️</span>
+                              <span>{item.likes || 0} {(item.likes === 1) ? 'Like' : 'Likes'}</span>
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Highlighted Book & Info Showcase */}
+                        <div className="community-book-box">
+                          <CommunityBookCover
+                            cover={item.book_cover}
+                            title={item.book_title}
+                            author={item.book_author}
+                            genre={item.genre}
+                          />
+                          <div style={{ flex: 1, minWidth: 0 }}>
+                            <h3 style={{
+                              fontFamily: 'var(--font-heading)',
+                              fontSize: '1.75rem',
+                              lineHeight: 1.22,
+                              color: 'var(--forest-deep)',
+                              margin: '0 0 0.45rem 0',
+                              letterSpacing: '-0.015em'
+                            }}>
+                              {item.book_title}
+                            </h3>
+                            <div style={{ fontSize: '0.98rem', color: 'var(--text-muted)', fontWeight: 400 }}>
+                              by {item.book_author || 'Unknown Author'}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* A Few Words on This Read */}
+                        {item.why_loved && (
+                          <div style={{ marginTop: '1.4rem', marginBottom: '1.4rem', textAlign: 'center', padding: '0.2rem 0.5rem' }}>
+                            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.85rem' }}>
+                              <span className="quote-badge-pill" style={{ marginBottom: 0, padding: '0.35rem 0.95rem', fontSize: '0.68rem', letterSpacing: '0.12em' }}>
+                                A Few Words on This Read
+                              </span>
+                            </div>
+                            <p style={{
+                              fontSize: '0.96rem',
+                              lineHeight: 1.72,
+                              color: 'var(--text-dark)',
+                              margin: '0 auto',
+                              maxWidth: '100%',
+                              textAlign: 'center'
+                            }}>
+                              {item.why_loved}
+                            </p>
+                          </div>
+                        )}
+
+                        {/* Favorite Line / Quote */}
+                        {item.favorite_quote && (
+                          <div style={{ marginTop: '1.5rem', marginBottom: '1.6rem', textAlign: 'center', padding: '0.4rem 0.5rem' }}>
+                            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
+                              <span className="quote-badge-pill" style={{ marginBottom: 0, padding: '0.35rem 0.95rem', fontSize: '0.68rem', letterSpacing: '0.12em' }}>
+                                Favorite Line / Quote
+                              </span>
+                            </div>
+                            <p
+                              className="literary-quote-text"
+                              style={{
+                                fontSize: '1.22rem',
+                                lineHeight: 1.68,
+                                margin: '0 auto',
+                                maxWidth: '100%',
+                                textAlign: 'center'
+                              }}
+                            >
+                              “{item.favorite_quote.replace(/^[“"']+|[”"']+$/g, '')}”
+                            </p>
+                          </div>
+                        )}
+
+                        {/* Bottom Action Bar: Only Save to My Shelf & Discover More Like This */}
+                        <div className="community-actions-bar" style={{ justifyContent: 'center', gap: '0.9rem' }}>
                           <button
-                            className={`ribbon-bookmark-btn ${saved ? 'saved' : ''}`}
-                            title={saved ? 'Remove from My Shelf' : 'Save to My Shelf'}
+                            type="button"
+                            className={`community-action-btn ${saved ? 'saved' : ''}`}
                             onClick={(e) => {
                               e.stopPropagation()
                               toggleSaveBook({
@@ -2727,128 +2831,24 @@ function App() {
                               }, e)
                             }}
                           >
-                            {saved ? '★' : '★'}
+                            <span>{saved ? '★' : '☆'}</span>
+                            <span>{saved ? 'On Your Shelf' : 'Save to My Shelf'}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            className="btn-card-action btn-discover-more"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              const nextQ = `books like ${item.book_title}`
+                              setQuery(nextQ)
+                              handleSearch(nextQ)
+                            }}
+                          >
+                            Discover More Like This
                           </button>
                         </div>
-
-                        {/* Right: Body Content */}
-                        <div className="card-body-atelier">
-                          {/* Top Row: Reader Attribution & Likes Badge */}
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.8rem', marginBottom: '0.45rem', flexWrap: 'wrap' }}>
-                            <span style={{ fontSize: '0.92rem', color: 'var(--text-muted)', fontWeight: 500 }}>
-                              Recommended by <strong style={{ color: 'var(--forest-deep)', fontWeight: 700 }}>{item.author_name || 'Fellow Reader'}</strong>
-                            </span>
-
-                            {/* Community Likes Badge */}
-                            <span style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.35rem',
-                              background: 'rgba(225, 29, 72, 0.08)',
-                              color: '#E11D48',
-                              padding: '0.3rem 0.75rem',
-                              borderRadius: '9999px',
-                              fontSize: '0.78rem',
-                              fontWeight: 700,
-                              letterSpacing: '0.02em',
-                              whiteSpace: 'nowrap'
-                            }}>
-                              <span>❤️</span>
-                              <span>{item.likes || 0} {(item.likes === 1) ? 'Like' : 'Likes'}</span>
-                            </span>
-                          </div>
-
-                          <div style={{ marginBottom: '0.55rem' }}>
-                            <h3 className="card-book-title">{item.book_title}</h3>
-                            <div className="card-book-author">By {item.book_author || 'Unknown Author'}</div>
-                          </div>
-
-                          {/* Genre Pill */}
-                          {item.genre && (
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.8rem' }}>
-                              <span style={{
-                                fontSize: '0.74rem',
-                                fontWeight: 700,
-                                color: '#FFFFFF',
-                                background: 'var(--forest-deep)',
-                                padding: '0.26rem 0.78rem',
-                                borderRadius: '9999px',
-                                letterSpacing: '0.02em',
-                                boxShadow: '0 2px 8px rgba(18, 18, 18, 0.14)'
-                              }}>
-                                {item.genre}
-                              </span>
-                            </div>
-                          )}
-
-                          {/* In Their Words & Favourite Quote Box */}
-                          {item.why_loved && (
-                            <div className="curator-note-card" style={{ width: '100%', boxSizing: 'border-box', marginTop: 'auto', marginBottom: '1.25rem' }}>
-                              <div className="curator-box-header">In Their Words</div>
-                              <p
-                                className={`curator-note-text ${expandedBoxes[`${item.id || index}_community_why`] ? 'expanded' : ''}`}
-                                style={{ margin: 0 }}
-                              >
-                                "{item.why_loved}"
-                              </p>
-                              {item.why_loved.length > 170 && (
-                                <button
-                                  type="button"
-                                  className="btn-read-more-toggle"
-                                  style={{ alignSelf: 'flex-start', marginBottom: item.favorite_quote ? '0.65rem' : 0 }}
-                                  onClick={(e) => {
-                                    e.stopPropagation()
-                                    toggleBoxExpand(`${item.id || index}_community_why`)
-                                  }}
-                                >
-                                  {expandedBoxes[`${item.id || index}_community_why`] ? 'Show Less ▴' : 'Read More ▾'}
-                                </button>
-                              )}
-                              {item.favorite_quote && (
-                                <div style={{ marginTop: item.why_loved.length > 170 ? '0.2rem' : '0.75rem', borderTop: '1px dashed var(--border-warm)', paddingTop: '0.65rem' }}>
-                                  <div className="curator-box-header" style={{ marginBottom: '0.3rem' }}>
-                                    Favourite Quote From This Read
-                                  </div>
-                                  <p style={{ fontSize: '0.84rem', fontStyle: 'italic', color: 'var(--forest-deep)', margin: 0, lineHeight: 1.55 }}>
-                                    “{item.favorite_quote.replace(/^[“"']+|[”"']+$/g, '')}”
-                                  </p>
-                                </div>
-                              )}
-                            </div>
-                          )}
-
-                          {/* Inline Card Action Buttons */}
-                          <div className="card-actions-row">
-                            <button
-                              className={`btn-card-action btn-save-shelf ${saved ? 'saved' : ''}`}
-                              onClick={(e) => {
-                                e.stopPropagation()
-                                toggleSaveBook({
-                                  title: item.book_title,
-                                  authors: item.book_author || 'Unknown Author',
-                                  image_url: item.book_cover || '',
-                                  description: item.why_loved || '',
-                                  genre: item.genre || ''
-                                }, e)
-                              }}
-                            >
-                              {saved ? '★ On Your Shelf' : '☆ Save to My Shelf'}
-                            </button>
-
-                            <button
-                              className="btn-card-action btn-discover-more"
-                              onClick={(e) => {
-                                e.stopPropagation()
-                                const nextQ = `books like ${item.book_title}`
-                                setQuery(nextQ)
-                                handleSearch(nextQ)
-                              }}
-                            >
-                              Discover More Like This
-                            </button>
-                          </div>
-                        </div>
-                      </div>
+                      </article>
                     )
                   })}
                 </div>
