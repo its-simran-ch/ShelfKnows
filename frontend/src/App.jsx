@@ -4655,10 +4655,10 @@ function App() {
                     />
                   </div>
 
-                  {/* Box 3: Theme */}
+                  {/* Box 3: Genre */}
                   <div>
                     <label className="recommend-label">
-                      <span>Reading Theme / Category</span> <span style={{ color: '#E11D48' }}>*</span>
+                      <span>Genre</span> <span style={{ color: '#E11D48' }}>*</span>
                     </label>
                     <select
                       required
@@ -4666,7 +4666,7 @@ function App() {
                       value={commGenre}
                       onChange={(e) => setCommGenre(e.target.value)}
                     >
-                      <option value="" disabled>Select a Theme...</option>
+                      <option value="" disabled>Select a Genre...</option>
                       {COMMUNITY_GENRES.map((g) => (
                         <option key={g} value={g}>{g}</option>
                       ))}
@@ -4787,7 +4787,7 @@ function App() {
               gap: '0.5rem'
             }}>
               <span style={{ fontSize: '0.78rem', textTransform: 'uppercase', fontWeight: 800, letterSpacing: '0.08em', color: 'var(--forest-deep)' }}>
-                Browse by Theme
+                Browse by Genre
               </span>
               <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
                 Showing {filteredCommunityPosts.length} {filteredCommunityPosts.length === 1 ? 'recommendation' : 'recommendations'}
