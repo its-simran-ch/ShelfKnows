@@ -2781,17 +2781,38 @@ function App() {
                             </div>
                           )}
 
-                          {/* Reader's Reflection Box */}
+                          {/* In Their Words & Favourite Quote Box */}
                           {item.why_loved && (
                             <div className="curator-note-card" style={{ width: '100%', boxSizing: 'border-box', marginTop: 'auto', marginBottom: '1.25rem' }}>
-                              <div className="curator-box-header">Reader's Reflection</div>
-                              <p className="curator-note-text" style={{ margin: 0 }}>
+                              <div className="curator-box-header">In Their Words</div>
+                              <p
+                                className={`curator-note-text ${expandedBoxes[`${item.id || index}_community_why`] ? 'expanded' : ''}`}
+                                style={{ margin: 0 }}
+                              >
                                 "{item.why_loved}"
                               </p>
+                              {item.why_loved.length > 170 && (
+                                <button
+                                  type="button"
+                                  className="btn-read-more-toggle"
+                                  style={{ alignSelf: 'flex-start', marginBottom: item.favorite_quote ? '0.65rem' : 0 }}
+                                  onClick={(e) => {
+                                    e.stopPropagation()
+                                    toggleBoxExpand(`${item.id || index}_community_why`)
+                                  }}
+                                >
+                                  {expandedBoxes[`${item.id || index}_community_why`] ? 'Show Less ▴' : 'Read More ▾'}
+                                </button>
+                              )}
                               {item.favorite_quote && (
-                                <p style={{ fontSize: '0.84rem', fontStyle: 'italic', color: 'var(--forest-deep)', marginTop: '0.6rem', borderTop: '1px dashed var(--border-warm)', paddingTop: '0.5rem', marginBottom: 0 }}>
-                                  “{item.favorite_quote.replace(/^[“"']+|[”"']+$/g, '')}”
-                                </p>
+                                <div style={{ marginTop: item.why_loved.length > 170 ? '0.2rem' : '0.75rem', borderTop: '1px dashed var(--border-warm)', paddingTop: '0.65rem' }}>
+                                  <div className="curator-box-header" style={{ marginBottom: '0.3rem' }}>
+                                    Favourite Quote From This Read
+                                  </div>
+                                  <p style={{ fontSize: '0.84rem', fontStyle: 'italic', color: 'var(--forest-deep)', margin: 0, lineHeight: 1.55 }}>
+                                    “{item.favorite_quote.replace(/^[“"']+|[”"']+$/g, '')}”
+                                  </p>
+                                </div>
                               )}
                             </div>
                           )}
