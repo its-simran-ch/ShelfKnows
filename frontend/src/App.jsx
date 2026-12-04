@@ -2821,7 +2821,6 @@ function App() {
                           <button
                             type="button"
                             className={`btn-card-action btn-save-shelf ${saved ? 'saved' : ''}`}
-                            style={{ flex: '0 0 auto', padding: '0.55rem 1.3rem', fontSize: '0.86rem' }}
                             onClick={(e) => {
                               e.stopPropagation()
                               toggleSaveBook({
@@ -2839,7 +2838,7 @@ function App() {
 
                           <button
                             type="button"
-                            className="community-action-btn"
+                            className="btn-card-action btn-discover-more"
                             onClick={(e) => {
                               e.stopPropagation()
                               const nextQ = `books like ${item.book_title}`

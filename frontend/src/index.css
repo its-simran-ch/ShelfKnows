@@ -1494,41 +1494,28 @@ body {
   gap: 0.4rem;
 }
 
-.btn-save-shelf {
-  background: var(--forest-deep);
-  color: #FFFFFF;
-  border: none;
-  box-shadow: 0 4px 10px rgba(18, 18, 18, 0.22);
-}
-
-.btn-save-shelf:hover {
-  background: var(--forest-darker);
-  border-color: var(--gold-accent);
-  color: #FFFFFF;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(18, 18, 18, 0.32);
-}
-
-.btn-save-shelf.saved {
-  background: var(--forest-darker);
-  color: var(--gold-accent);
-  border-color: var(--gold-accent);
-  box-shadow: 0 4px 14px rgba(197, 184, 165, 0.40);
-}
-
+.btn-save-shelf,
 .btn-discover-more {
-  background: var(--bg-surface-soft);
+  background: var(--bg-surface);
   color: var(--forest-deep);
-  border: 1px solid var(--border-warm);
+  border: 1.5px solid var(--forest-deep);
   box-shadow: none;
 }
 
+.btn-save-shelf:hover,
 .btn-discover-more:hover {
-  background: var(--forest-deep);
-  color: #FFFFFF;
+  background: var(--bg-surface);
+  color: var(--forest-deep);
   border-color: var(--forest-deep);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(18, 18, 18, 0.22);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(27, 67, 50, 0.12);
+}
+
+.btn-save-shelf.saved {
+  background: var(--bg-surface);
+  color: var(--forest-deep);
+  border: 1.5px solid var(--forest-deep);
+  box-shadow: none;
 }
 
 /* 7. Curator Note Box (For standalone single use, e.g. author pages) */
@@ -4777,9 +4764,9 @@ select.recommend-input:focus {
 }
 
 .community-action-btn.saved {
-  border-color: var(--forest-deep);
+  border: 1.5px solid var(--forest-deep);
   color: var(--forest-deep);
-  background: rgba(43, 62, 51, 0.08);
+  background: var(--bg-surface);
 }
 
 .community-comments-thread {
