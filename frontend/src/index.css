@@ -4736,13 +4736,13 @@ select.recommend-input:focus {
 }
 
 .community-action-btn {
-  background: transparent;
-  border: 1px solid var(--border-warm);
-  padding: 0.55rem 1.1rem;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--forest-deep);
+  padding: 0.55rem 1.15rem;
   border-radius: 9999px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--forest-deep);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -4752,9 +4752,11 @@ select.recommend-input:focus {
 }
 
 .community-action-btn:hover {
-  border-color: var(--gold-accent);
+  border-color: var(--forest-deep);
   color: var(--forest-deep);
-  background: var(--bg-surface-soft);
+  background: var(--bg-surface);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(27, 67, 50, 0.12);
 }
 
 .community-action-btn.liked {
