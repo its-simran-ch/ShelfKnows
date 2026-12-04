@@ -2797,29 +2797,26 @@ function App() {
 
                         {/* Bottom Action Bar: Likes + Save to My Shelf (Dark Forest) + Discover More Like This */}
                         <div className="community-actions-bar" style={{ justifyContent: 'center', gap: '0.8rem', flexWrap: 'wrap' }}>
-                          <button
-                            type="button"
-                            onClick={() => handleToggleLike(item.id)}
-                            title={item.user_liked ? 'Unlike' : 'Like'}
+                          <span
                             style={{
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '0.35rem',
                               background: 'rgba(225, 29, 72, 0.08)',
                               color: '#E11D48',
-                              border: 'none',
                               padding: '0.52rem 1.05rem',
                               borderRadius: '9999px',
                               fontSize: '0.84rem',
                               fontWeight: 700,
                               letterSpacing: '0.02em',
                               whiteSpace: 'nowrap',
-                              cursor: 'pointer'
+                              cursor: 'default',
+                              userSelect: 'none'
                             }}
                           >
                             <span>❤️</span>
                             <span>{item.likes || 0} {(item.likes === 1) ? 'Like' : 'Likes'}</span>
-                          </button>
+                          </span>
 
                           <button
                             type="button"
