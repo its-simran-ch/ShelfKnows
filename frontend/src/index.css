@@ -4513,13 +4513,11 @@ select.recommend-input:focus {
 
 .community-genre-pill-bar {
   display: flex;
-  gap: 0.55rem;
-  overflow-x: auto;
-  padding-bottom: 0.6rem;
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
-  max-width: 820px;
-  margin: 0 auto 2.2rem auto;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-bottom: 0.4rem;
+  max-width: 100%;
+  margin: 0 0 1.2rem 0;
 }
 
 .community-genre-pill-bar::-webkit-scrollbar {
