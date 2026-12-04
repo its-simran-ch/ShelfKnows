@@ -2313,7 +2313,7 @@ function App() {
               <div className="curator-search-header">
                 <h2 className="curator-search-lead-serif">Not sure what to pick up next?</h2>
                 <p className="curator-search-lead-sub">
-                  You don't need a title or an author. Just type what's on your mind — a mood, a feeling, or the kind of story you want to read.
+                  Just type what's on your mind in the search bar below — a mood, a feeling, or the kind of story you want to read, and let ShelfKnows help you find your next read.
                 </p>
               </div>
 
