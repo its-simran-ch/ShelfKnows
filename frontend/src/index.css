@@ -2480,7 +2480,7 @@ body {
 
 /* --- Dedicated Editorial Page Containers --- */
 .editorial-page-container {
-  max-width: 1140px;
+  max-width: 1250px;
   margin: 0 auto;
   padding: 3.5rem 2rem 5rem 2rem;
   min-height: 70vh;
@@ -3050,11 +3050,9 @@ body {
 
 /* Articles Page Grid / Editorial Stack */
 .articles-page-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 2.8rem;
-  max-width: 860px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  gap: 2.2rem;
   width: 100%;
 }
 
@@ -3080,7 +3078,7 @@ body {
   width: 100%;
   min-width: 100%;
   max-width: 100%;
-  height: 380px;
+  height: 300px;
   overflow: hidden;
   background: var(--bg-surface-soft);
   position: relative;
@@ -3100,7 +3098,7 @@ body {
 }
 
 .article-card-body-content {
-  padding: 2.2rem 2.4rem;
+  padding: 1.85rem 2rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -3108,6 +3106,7 @@ body {
 
 @media (max-width: 768px) {
   .articles-page-grid {
+    grid-template-columns: 1fr;
     gap: 1.8rem;
   }
 
@@ -4499,11 +4498,17 @@ select.recommend-input:focus {
    THE READER COMMUNITY FEED & DISCUSSIONS
    ========================================================== */
 .community-feed-container {
-  max-width: 820px;
+  max-width: 100%;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .community-feed-container {
+    grid-template-columns: 1fr;
+  }
 }
 
 .community-genre-pill-bar {

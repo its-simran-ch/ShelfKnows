@@ -3800,18 +3800,18 @@ function App() {
       {currentPage === 'about' && (
         <main className="editorial-page-container">
           {/* Hero Header */}
-          <div className="editorial-page-hero" style={{ marginBottom: '2.5rem' }}>
+          <div className="editorial-page-hero" style={{ marginBottom: '2.8rem', maxWidth: '920px' }}>
             <h1 className="editorial-page-title">About ShelfKnows</h1>
-            <p className="editorial-page-subtitle" style={{ maxWidth: '720px', margin: '0 auto', fontSize: '1.08rem', lineHeight: 1.75, color: 'var(--text-dark)', fontWeight: 500 }}>
+            <p className="editorial-page-subtitle" style={{ maxWidth: '820px', margin: '0 auto', fontSize: '1.08rem', lineHeight: 1.75, color: 'var(--text-dark)', fontWeight: 500 }}>
               ShelfKnows is a quiet, intelligent corner for anyone who loves books.
             </p>
-            <p className="editorial-page-subtitle" style={{ maxWidth: '720px', margin: '0.65rem auto 0 auto', fontSize: '0.98rem', lineHeight: 1.75, color: 'var(--text-muted)' }}>
+            <p className="editorial-page-subtitle" style={{ maxWidth: '860px', margin: '0.65rem auto 0 auto', fontSize: '0.98rem', lineHeight: 1.75, color: 'var(--text-muted)' }}>
               Here, you can find your next read based on how you feel or what you want to learn, and build your own digital bookshelf. You can also recommend books and talk about stories in <strong>The Community</strong>, and share your reading experiences — or read what others have written — in <strong>The Reading Room</strong>.
             </p>
           </div>
 
           {/* Section 1: The Story Behind ShelfKnows */}
-          <div id="why-we-built-shelfknows" style={{ marginBottom: '3rem' }}>
+          <div id="why-we-built-shelfknows" style={{ marginBottom: '3.2rem' }}>
             <div style={{ textAlign: 'center', marginBottom: '1.8rem' }}>
               <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2.2rem', color: 'var(--forest-deep)', margin: 0 }}>
                 The Story Behind ShelfKnows
@@ -3819,7 +3819,7 @@ function App() {
             </div>
 
             <div style={{
-              maxWidth: '720px',
+              maxWidth: '880px',
               margin: '0 auto',
               textAlign: 'center'
             }}>
@@ -3846,16 +3846,25 @@ function App() {
 
           {/* Section 2: How It Works */}
           <div id="how-it-works" style={{ marginBottom: '3.5rem' }}>
-            <div style={{ textAlign: 'center', marginBottom: '1.8rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2.2rem', color: 'var(--forest-deep)', margin: '0 0 0.5rem 0' }}>
-                How Does It Work?
-              </h2>
-              <p style={{ fontSize: '1.02rem', color: 'var(--text-muted)', maxWidth: '680px', margin: '0 auto', lineHeight: 1.7 }}>
-                Instead of searching by exact titles or authors, just describe the mood, feeling, or kind of story you're craving in your own everyday words. ShelfKnows understands the meaning behind your thought and finds books that truly match that vibe.
-              </p>
-            </div>
+            <div
+              className="arch-story-card"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+                gap: '2.4rem',
+                alignItems: 'center',
+                marginBottom: '2rem'
+              }}
+            >
+              <div>
+                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2.1rem', color: 'var(--forest-deep)', margin: '0 0 0.85rem 0' }}>
+                  How Does It Work?
+                </h2>
+                <p style={{ fontSize: '1.02rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.75 }}>
+                  Instead of searching by exact titles or authors, just describe the mood, feeling, or kind of story you're craving in your own everyday words. ShelfKnows understands the meaning behind your thought and finds books that truly match that vibe.
+                </p>
+              </div>
 
-            <div className="arch-story-card" style={{ marginBottom: '2rem' }}>
               <div style={{
                 background: 'var(--bg-surface-soft)',
                 border: '1px solid var(--border-warm)',
@@ -4741,7 +4750,7 @@ function App() {
           )}
 
           {/* Genre Filter Pills */}
-          <div style={{ maxWidth: '820px', margin: '0 auto 2.2rem auto' }}>
+          <div style={{ width: '100%', margin: '0 auto 2.2rem auto' }}>
             <div style={{
               display: 'flex',
               alignItems: 'center',
