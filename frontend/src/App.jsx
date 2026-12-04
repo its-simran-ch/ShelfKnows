@@ -3236,7 +3236,7 @@ function App() {
                     {/* 1. Literary Category / Shelf */}
                     <div style={{ marginBottom: '1.3rem' }}>
                       <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--forest-deep)', marginBottom: '0.55rem' }}>
-                        <span>Literary Category / Shelf</span> <span style={{ color: '#E11D48' }}>*</span>
+                        <span>Category</span> <span style={{ color: '#E11D48' }}>*</span>
                       </label>
                       <select
                         required
@@ -3260,7 +3260,7 @@ function App() {
                           backgroundSize: '1.1rem'
                         }}
                       >
-                        <option value="" disabled>Select a literary shelf...</option>
+                        <option value="" disabled>Select a category...</option>
                         {READING_ROOM_CATEGORIES.map((cat) => (
                           <option key={cat} value={cat}>
                             {cat}
