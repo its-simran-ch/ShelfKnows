@@ -121,6 +121,16 @@ def get_recommendations(req: RecommendationRequest):
                 recommendations=[]
             )
 
+        # Hydrate real descriptions from books_cleaned.csv for vector-only candidates
+        if hybrid_engine.bm25_engine and hybrid_engine.bm25_engine.df is not None:
+            df_ref = hybrid_engine.bm25_engine.df
+            desc_by_id = df_ref.set_index('book_id')['description'].to_dict() if 'book_id' in df_ref.columns else {}
+            for c in candidates:
+                if not c.get('description') and c.get('book_id') in desc_by_id:
+                    val = desc_by_id[c['book_id']]
+                    if pd.notna(val) and str(val).strip():
+                        c['description'] = str(val).strip()
+
         # Stage 2: Neural Cross-Encoder Reranking (preserve relevance order)
         if req.rerank:
             final_books = reranker.rerank(req.query, candidates, top_k=req.top_k)

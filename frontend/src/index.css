@@ -1208,13 +1208,13 @@ body {
   min-width: 160px;
   height: 250px;
   border-radius: 14px;
-  border: 2px solid var(--forest-deep);
+  border: none;
   background: var(--bg-surface-soft);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 8px 20px rgba(18, 18, 18, 0.15);
+  box-shadow: 0 8px 20px rgba(18, 18, 18, 0.14);
   flex-shrink: 0;
 }
 
