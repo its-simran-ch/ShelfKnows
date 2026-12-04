@@ -3943,23 +3943,23 @@ function App() {
                 {[
                   {
                     q: "How detailed or specific can my search prompt be?",
-                    a: "As detailed as you'd like! You can describe an atmosphere, an emotional craving, a character dynamic, or even a scenario — such as 'a slow-burn mystery set in a stormy coastal town with rainy evening vibes' or 'a thoughtful book about starting over in your twenties'. You never have to compress your thoughts into rigid keywords."
+                    a: "As detailed as you want! You can type a mood, a feeling, or a situation you are going through — like 'feeling burnt out and need a warm, hopeful read' or 'a quiet, emotional story for a rainy night'. You don't have to worry about picking the right keywords; just write it the way you'd tell a friend."
                   },
                   {
                     q: "Does ShelfKnows only show famous bestsellers, or can I find hidden gems too?",
-                    a: "You will discover both! Because recommendations are ranked by thematic depth and genuine community ratings rather than advertising budgets, ShelfKnows frequently uncovers quiet literary masterpieces and overlooked gems alongside celebrated classics."
+                    a: "You'll find both! Books are matched based on how well they fit what you're looking for and their reader ratings — not paid promotions. So along with popular favorites, you'll also come across lesser-known books that you might not have found otherwise."
                   },
                   {
                     q: "Can I search for exact book titles and authors as well?",
-                    a: "Yes, absolutely! While ShelfKnows specializes in mood and theme discovery, it also balances keyword retrieval — so if you search for an author like 'Franz Kafka' or a title like 'Pride and Prejudice', it will find it right away."
+                    a: "Yes, of course! Even though ShelfKnows is built for searching by mood and feeling, it still handles regular searches too — so if you already have a title like 'Pride and Prejudice' or an author like 'Franz Kafka' in mind, you can search for them directly."
                   },
                   {
                     q: "How does 'My Shelf' work, and can I access it across devices?",
-                    a: "You can save any book to your personal shelf with a single click. When browsing as a guest, your saved books stay safely stored in your browser. When you create a free account, your shelf syncs seamlessly across your phone, tablet, and laptop in real time."
+                    a: "You can save any book you like using the 'Save to My Shelf' button. If you're browsing without an account, your saved books stay in your browser. And if you sign up for a free account, your shelf stays saved and synced across your phone, tablet, and laptop whenever you log in."
                   },
                   {
                     q: "Can I recommend books or share my own writing on ShelfKnows?",
-                    a: "Yes, absolutely! ShelfKnows is built for fellow readers. You can recommend books that touched you in The Community, or share your own essays, reading reflections, and Substack newsletters directly in The Reading Room."
+                    a: "Yes! ShelfKnows is made for readers to share with each other. You can recommend a book you loved in The Community, or share a link to your own article or Substack post in The Reading Room."
                   }
                 ].map((faq, idx) => (
                   <div key={idx} className="arch-faq-item">
