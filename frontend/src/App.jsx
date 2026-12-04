@@ -2350,25 +2350,17 @@ function App() {
               </div>
             </div>
 
-            {/* Playful Curator Toggle Bar */}
-            <div className="curator-controls-bar">
-              <div
-                className="curator-toggle-wrap"
-                onClick={() => setRerank(!rerank)}
-              >
-                <div className={`curator-toggle-switch ${rerank ? 'active' : ''}`}>
-                  <span className="toggle-thumb" />
-                </div>
-                <div className="curator-text-wrap">
-                  <span className="curator-label-main">
-                    {rerank ? 'Curator Deep Precision Mode (Active)' : 'Fast Broad Exploration Mode'}
-                  </span>
-                  <span className="curator-label-sub">
-                    {rerank ? 'Deep semantic reranking enabled for subtle nuances' : 'Fast semantic vector & keyword search'}
-                  </span>
-                </div>
-              </div>
-
+            {/* Compact Results Count & Latency Bar */}
+            <div
+              className="curator-controls-bar"
+              style={{
+                justifyContent: 'center',
+                width: 'fit-content',
+                margin: '0 auto 2rem auto',
+                padding: '0.65rem 1.35rem',
+                gap: '1rem'
+              }}
+            >
               <div className="curator-meta-right">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Show:</span>
