@@ -3867,12 +3867,7 @@ function App() {
                   Instead of rigid keywords, you can literally search:
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                  {[
-                    "A cozy mystery set in a small village where everyone has a secret",
-                    "A book that feels like a quiet rainy Sunday morning with chai",
-                    "A thoughtful story about someone starting over in their twenties",
-                    "An emotional adventure where family bonds triumph over tough odds"
-                  ].map((example, idx) => (
+                  {samplePrompts.map((example, idx) => (
                     <div
                       key={idx}
                       onClick={() => onChipClick(example)}
