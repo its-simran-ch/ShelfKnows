@@ -2474,18 +2474,6 @@ function App() {
                             >
                               {book.title}
                             </div>
-
-                            {/* Bookmark Ribbon Drop Button */}
-                            <button
-                              className={`ribbon-bookmark-btn ${saved ? 'saved' : ''}`}
-                              title={saved ? 'Remove from My Shelf' : 'Save to My Shelf'}
-                              onClick={(e) => {
-                                e.stopPropagation()
-                                toggleSaveBook(book, e)
-                              }}
-                            >
-                              {saved ? '★' : '★'}
-                            </button>
                           </div>
 
                           {/* Body Content */}
@@ -3086,15 +3074,6 @@ function App() {
                               >
                                 {book.title}
                               </div>
-
-                              {/* Ribbon Bookmark Button */}
-                              <button
-                                className={`ribbon-bookmark-btn ${saved ? 'saved' : ''}`}
-                                title={saved ? 'Remove from My Shelf' : 'Save to My Shelf'}
-                                onClick={(e) => toggleSaveBook(book, e)}
-                              >
-                                {saved ? '★' : '★'}
-                              </button>
                             </div>
 
                             {/* Right Body Content */}
