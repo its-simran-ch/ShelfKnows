@@ -3955,10 +3955,6 @@ function App() {
                     a: "As detailed as you want! You can type a mood, a feeling, or a situation you are going through — like 'feeling burnt out and need a warm, hopeful read' or 'a quiet, emotional story for a rainy night'. You don't have to worry about picking the right keywords; just write it the way you'd tell a friend."
                   },
                   {
-                    q: "Does ShelfKnows only show famous bestsellers, or can I find hidden gems too?",
-                    a: "You'll find both! Books are matched based on how well they fit what you're looking for and their reader ratings — not paid promotions. So along with popular favorites, you'll also come across lesser-known books that you might not have found otherwise."
-                  },
-                  {
                     q: "Can I search for exact book titles and authors as well?",
                     a: "Yes, of course! Even though ShelfKnows is built for searching by mood and feeling, it still handles regular searches too — so if you already have a title like 'Pride and Prejudice' or an author like 'Franz Kafka' in mind, you can search for them directly."
                   },
