@@ -3819,12 +3819,9 @@ function App() {
             </div>
 
             <div style={{
-              background: 'var(--bg-surface)',
-              border: '1.5px solid var(--border-warm)',
-              borderRadius: '24px',
-              padding: '2.4rem 2.5rem',
-              boxShadow: 'var(--shadow-card)',
-              position: 'relative'
+              maxWidth: '720px',
+              margin: '0 auto',
+              textAlign: 'center'
             }}>
               <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem', marginTop: 0 }}>
                 As readers, our desire to pick up a book usually comes from where we are in life — a mood, an unanswered question, or a specific phase we are navigating.
@@ -3836,7 +3833,7 @@ function App() {
                 The funny thing is, in all these moments, we rarely know an exact book title or author. We just know what we're going through, how we want to feel, or what we need help with.
               </p>
               <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
-                That's really the whole reason I built <strong>ShelfKnows</strong>.
+                That's why I built <strong>ShelfKnows</strong>.
               </p>
               <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
                 I wanted a place where you don't have to worry about search keywords or book titles. You can just type whatever is on your mind in your own everyday words — a feeling, a goal, a mood, or a phase of life — and find real, thoughtful books that actually fit that moment.
