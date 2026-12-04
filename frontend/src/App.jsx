@@ -2799,11 +2799,25 @@ function App() {
                         <div className="community-actions-bar" style={{ justifyContent: 'center', gap: '0.8rem', flexWrap: 'wrap' }}>
                           <button
                             type="button"
-                            className={`community-action-btn ${item.user_liked ? 'liked' : ''}`}
                             onClick={() => handleToggleLike(item.id)}
                             title={item.user_liked ? 'Unlike' : 'Like'}
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.35rem',
+                              background: 'rgba(225, 29, 72, 0.08)',
+                              color: '#E11D48',
+                              border: 'none',
+                              padding: '0.52rem 1.05rem',
+                              borderRadius: '9999px',
+                              fontSize: '0.84rem',
+                              fontWeight: 700,
+                              letterSpacing: '0.02em',
+                              whiteSpace: 'nowrap',
+                              cursor: 'pointer'
+                            }}
                           >
-                            <span>{item.user_liked ? '❤️' : '🤍'}</span>
+                            <span>❤️</span>
                             <span>{item.likes || 0} {(item.likes === 1) ? 'Like' : 'Likes'}</span>
                           </button>
 
