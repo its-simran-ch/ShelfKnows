@@ -5033,7 +5033,7 @@ function App() {
                       </button>
 
                       <button
-                        className={`community-action-btn ${isSaved ? 'saved' : ''}`}
+                        className={`btn-card-action btn-save-shelf ${isSaved ? 'saved' : ''}`}
                         onClick={() => toggleSaveBook({
                           title: post.book_title,
                           authors: post.book_author,
