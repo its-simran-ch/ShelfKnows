@@ -3802,7 +3802,7 @@ function App() {
           {/* Hero Header */}
           <div className="editorial-page-hero" style={{ marginBottom: '2.8rem', maxWidth: '100%' }}>
             <h1 className="editorial-page-title">About ShelfKnows</h1>
-            <p className="editorial-page-subtitle" style={{ maxWidth: '100%', margin: '0 auto', fontSize: '1.05rem', lineHeight: 1.75 }}>
+            <p style={{ maxWidth: '100%', margin: '0 auto', color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem' }}>
               ShelfKnows is an AI-powered book recommendation system where you can describe what's on your mind in everyday words and find books that match. Alongside personalized recommendations, you can build your own digital bookshelf, recommend books in <strong>The Community</strong>, and share or read personal reading stories in <strong>The Reading Room</strong>.
             </p>
           </div>
