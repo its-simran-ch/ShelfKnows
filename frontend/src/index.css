@@ -5030,29 +5030,33 @@ select.recommend-input:focus {
 /* Comprehensive Mobile Compatibility (360px - 600px) */
 @media (max-width: 650px) {
   .footer-atelier {
-    padding: 3.2rem 1.25rem 2rem 1.25rem;
+    padding: 3.2rem 1.5rem 2.2rem 1.5rem;
   }
 
   .footer-top-grid {
-    grid-template-columns: minmax(110px, 0.85fr) minmax(0, 1.35fr);
-    gap: 2rem 1.25rem;
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
     align-items: start;
   }
 
   .footer-brand {
     justify-self: start !important;
     max-width: 100% !important;
+    text-align: left;
   }
 
   .footer-top-grid > :first-child {
-    grid-column: 1 / -1;
-    text-align: center;
-    margin: 0 auto;
-    justify-self: center !important;
+    text-align: left;
+    margin: 0;
+    justify-self: start !important;
   }
 
   .footer-col-center {
     text-align: left;
+  }
+
+  .footer-col-center .footer-links-list {
+    align-items: flex-start;
   }
 }
 
