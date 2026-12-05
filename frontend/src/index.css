@@ -5125,14 +5125,41 @@ select.recommend-input:focus {
     font-size: 0.96rem;
   }
 
+  .section-title-serif {
+    font-size: 1.65rem;
+    line-height: 1.25;
+  }
+
   .community-post-card {
     padding: 1.35rem 1.05rem;
     border-radius: 20px;
   }
 
+  .community-author-row {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .community-author-info {
+    gap: 0.6rem;
+    min-width: 0;
+    flex: 1;
+  }
+
   .community-avatar-img {
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .community-genre-badge {
+    font-size: 0.58rem;
+    padding: 0.28rem 0.6rem;
+    letter-spacing: 0.02em;
+    max-width: 128px;
+    text-align: center;
+    line-height: 1.25;
+    flex-shrink: 0;
   }
 
   .community-book-box {
