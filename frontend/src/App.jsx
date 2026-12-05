@@ -1699,7 +1699,7 @@ function App() {
     } catch (err) {
       const msg = err.message || ''
       if (msg.toLowerCase().includes('credential') || msg.toLowerCase().includes('invalid')) {
-        setAuthError('No account found with this email, or incorrect password.')
+        setAuthError('Incorrect email or password.')
       } else {
         setAuthError(msg || 'Failed to sign in. Please try again.')
       }
@@ -5553,59 +5553,10 @@ function App() {
                 marginBottom: '1.2rem',
                 lineHeight: 1.55
               }}>
-                <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: authMode === 'signin' || (authMode === 'signup' && (authError.toLowerCase().includes('already registered') || authError.toLowerCase().includes('already exists'))) ? '0.45rem' : '0' }}>
+                <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: authMode === 'signup' && (authError.toLowerCase().includes('already registered') || authError.toLowerCase().includes('already exists')) ? '0.45rem' : '0' }}>
                   <span>⚠️</span>
                   <span>{authError}</span>
                 </div>
-                {authMode === 'signin' && (
-                  <div style={{ fontSize: '0.82rem', color: 'var(--text-dark)', paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', marginTop: '0.35rem' }}>
-                    <div>
-                      Forgot your password?{' '}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAuthMode('forgot')
-                          setAuthError(null)
-                          setAuthSuccessMsg(null)
-                        }}
-                        style={{
-                          background: 'transparent',
-                          border: 'none',
-                          color: 'var(--forest-deep)',
-                          fontWeight: 800,
-                          textDecoration: 'underline',
-                          cursor: 'pointer',
-                          padding: 0,
-                          fontSize: '0.82rem'
-                        }}
-                      >
-                        Reset Password ➔
-                      </button>
-                    </div>
-                    <div>
-                      Haven't created an account yet?{' '}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAuthMode('signup')
-                          setAuthError(null)
-                        }}
-                        style={{
-                          background: 'transparent',
-                          border: 'none',
-                          color: 'var(--forest-deep)',
-                          fontWeight: 800,
-                          textDecoration: 'underline',
-                          cursor: 'pointer',
-                          padding: 0,
-                          fontSize: '0.82rem'
-                        }}
-                      >
-                        Click here to Create Account ➔
-                      </button>
-                    </div>
-                  </div>
-                )}
                 {authMode === 'signup' && (authError.toLowerCase().includes('already registered') || authError.toLowerCase().includes('already exists')) && (
                   <div style={{ fontSize: '0.82rem', color: 'var(--text-dark)', paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', marginTop: '0.35rem' }}>
                     <div>
