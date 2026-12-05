@@ -3811,7 +3811,7 @@ function App() {
           <div id="why-we-built-shelfknows" style={{ marginBottom: '3.2rem' }}>
             <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
               <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2.2rem', color: 'var(--forest-deep)', margin: 0 }}>
-                The Story Behind ShelfKnows
+                Why ShelfKnows?
               </h2>
             </div>
 
