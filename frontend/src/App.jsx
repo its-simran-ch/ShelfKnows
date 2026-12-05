@@ -3800,47 +3800,64 @@ function App() {
       {currentPage === 'about' && (
         <main className="editorial-page-container">
           {/* Hero Header */}
-          <div className="editorial-page-hero" style={{ marginBottom: '2.8rem', maxWidth: '920px' }}>
-            <h1 className="editorial-page-title">About ShelfKnows</h1>
-            <p className="editorial-page-subtitle" style={{ maxWidth: '820px', margin: '0 auto', fontSize: '1.08rem', lineHeight: 1.75, color: 'var(--text-dark)', fontWeight: 500 }}>
-              ShelfKnows is a quiet, intelligent corner for anyone who loves books.
-            </p>
-            <p className="editorial-page-subtitle" style={{ maxWidth: '860px', margin: '0.65rem auto 0 auto', fontSize: '0.98rem', lineHeight: 1.75, color: 'var(--text-muted)' }}>
-              Here, you can find your next read based on how you feel or what you want to learn, and build your own digital bookshelf. You can also recommend books and talk about stories in <strong>The Community</strong>, and share your reading experiences — or read what others have written — in <strong>The Reading Room</strong>.
-            </p>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+            gap: '2.2rem',
+            alignItems: 'center',
+            marginBottom: '3rem',
+            paddingBottom: '2.5rem',
+            borderBottom: '1px solid var(--border-warm)'
+          }}>
+            <div>
+              <h1 className="editorial-page-title" style={{ marginBottom: '0.75rem' }}>About ShelfKnows</h1>
+              <p className="editorial-page-subtitle" style={{ margin: 0, fontSize: '1.12rem', lineHeight: 1.7, color: 'var(--text-dark)', fontWeight: 500 }}>
+                ShelfKnows is a quiet, intelligent corner for anyone who loves books.
+              </p>
+            </div>
+            <div>
+              <p className="editorial-page-subtitle" style={{ margin: 0, fontSize: '1rem', lineHeight: 1.8, color: 'var(--text-muted)' }}>
+                Here, you can find your next read based on how you feel or what you want to learn, and build your own digital bookshelf. You can also recommend books and talk about stories in <strong>The Community</strong>, and share your reading experiences — or read what others have written — in <strong>The Reading Room</strong>.
+              </p>
+            </div>
           </div>
 
           {/* Section 1: The Story Behind ShelfKnows */}
-          <div id="why-we-built-shelfknows" style={{ marginBottom: '3.2rem' }}>
-            <div style={{ textAlign: 'center', marginBottom: '1.8rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2.2rem', color: 'var(--forest-deep)', margin: 0 }}>
+          <div id="why-we-built-shelfknows" style={{ marginBottom: '3.5rem' }}>
+            <div style={{ marginBottom: '1.6rem' }}>
+              <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2.1rem', color: 'var(--forest-deep)', margin: 0 }}>
                 The Story Behind ShelfKnows
               </h2>
             </div>
 
             <div style={{
-              maxWidth: '880px',
-              margin: '0 auto',
-              textAlign: 'center'
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+              gap: '2.4rem',
+              alignItems: 'start'
             }}>
-              <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem', marginTop: 0 }}>
-                As readers, our desire to pick up a book usually comes from where we are in life — a mood, an unanswered question, or a specific phase we are navigating.
-              </p>
-              <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
-                Whenever things feel a bit stuck or aren't working out, I find myself looking for books on habits, focus, and ways to get back on track. When I'm curious to learn something new — like tech, machine learning, or a new skill — I look for books that teach me something useful. And on days when I feel low, tired, or simply want to relax with a cup of chai, I just want a good story to get lost in — whether that's a warm, comforting read or a thrilling mystery.
-              </p>
-              <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
-                The funny thing is, in all these moments, we rarely know an exact book title or author. We just know what we're going through, how we want to feel, or what we need help with.
-              </p>
-              <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
-                That's why I built <strong>ShelfKnows</strong>.
-              </p>
-              <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
-                I wanted a place where you don't have to worry about search keywords or book titles. You can just type whatever is on your mind in your own everyday words — a feeling, a goal, a mood, or a phase of life — and find real, thoughtful books that actually fit that moment.
-              </p>
-              <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', margin: 0 }}>
-                And beyond finding books, it's also a quiet little corner to save your favorites to your personal shelf, recommend books and talk about stories with other readers in <strong>The Community</strong>, and share your reading experiences and how books have shaped your life in <strong>The Reading Room</strong>.
-              </p>
+              <div>
+                <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem', marginTop: 0 }}>
+                  As readers, our desire to pick up a book usually comes from where we are in life — a mood, an unanswered question, or a specific phase we are navigating.
+                </p>
+                <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
+                  Whenever things feel a bit stuck or aren't working out, I find myself looking for books on habits, focus, and ways to get back on track. When I'm curious to learn something new — like tech, machine learning, or a new skill — I look for books that teach me something useful. And on days when I feel low, tired, or simply want to relax with a cup of chai, I just want a good story to get lost in — whether that's a warm, comforting read or a thrilling mystery.
+                </p>
+                <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', margin: 0 }}>
+                  The funny thing is, in all these moments, we rarely know an exact book title or author. We just know what we're going through, how we want to feel, or what we need help with.
+                </p>
+              </div>
+              <div>
+                <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem', marginTop: 0 }}>
+                  That's why I built <strong>ShelfKnows</strong>.
+                </p>
+                <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
+                  I wanted a place where you don't have to worry about search keywords or book titles. You can just type whatever is on your mind in your own everyday words — a feeling, a goal, a mood, or a phase of life — and find real, thoughtful books that actually fit that moment.
+                </p>
+                <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', margin: 0 }}>
+                  And beyond finding books, it's also a quiet little corner to save your favorites to your personal shelf, recommend books and talk about stories with other readers in <strong>The Community</strong>, and share your reading experiences and how books have shaped your life in <strong>The Reading Room</strong>.
+                </p>
+              </div>
             </div>
           </div>
 
