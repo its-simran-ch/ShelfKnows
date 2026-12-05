@@ -3205,7 +3205,7 @@ function App() {
               <div className="editorial-page-hero">
                 <h1 className="editorial-page-title">The Reading Room</h1>
                 <p className="editorial-page-subtitle">
-                  If you write about your reading experiences and how books have shaped your life, your perspective, or the way you see the world—we would love to read your words here too.
+                  If you write about your reading experiences and how books have shaped your life, your perspective, or the way you see the world — we would love to read your words here too.
                 </p>
                 <div style={{ marginTop: '1.8rem', display: 'flex', justifyContent: 'center' }}>
                   <button
@@ -3228,7 +3228,7 @@ function App() {
                 <div className="recommend-card-box essay-share-card-box" style={{ maxWidth: '880px', marginBottom: '3.5rem', animation: 'fadeIn 0.3s ease' }}>
                   <div style={{ marginBottom: '1.4rem', borderBottom: '1px solid var(--border-warm)', paddingBottom: '0.9rem' }}>
                     <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.45rem', color: 'var(--forest-deep)', margin: 0 }}>
-                      Share What You've Written, We'd Love to Read It ❤️
+                      Share What You've Written — We'd Love to Read It ❤️
                     </h3>
                   </div>
 
@@ -3769,7 +3769,7 @@ function App() {
               <footer className="article-reader-footer">
                 <div className="article-footer-card">
                   <p style={{ fontStyle: 'italic', color: 'var(--text-muted)', fontSize: '0.96rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
-                    I hope you enjoyed your visit to <strong>The Reading Room</strong>. Deepen your reading journey by discovering celebrated books from our 50,000 Goodreads library.
+                    I hope you enjoyed your visit to <strong>The Reading Room</strong>. Deepen your reading journey by discovering celebrated books from our 50,000-book Goodreads library.
                   </p>
                   <div style={{ display: 'flex', gap: '0.9rem', flexWrap: 'wrap' }}>
                     <button
