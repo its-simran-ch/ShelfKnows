@@ -2474,7 +2474,7 @@ function App() {
                             <div className="card-book-author">By {book.authors || 'Unknown Author'}</div>
 
                             {book.genres && (
-                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.35rem', marginBottom: '0.45rem', paddingRight: '150px' }}>
+                              <div className="card-genres-row">
                                 {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 5).map((g, idx) => (
                                   <span
                                     key={idx}
@@ -3074,7 +3074,7 @@ function App() {
                               <div className="card-book-author">By {book.authors || selectedAuthor}</div>
 
                               {book.genres && (
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.35rem', marginBottom: '0.45rem', paddingRight: '150px' }}>
+                                <div className="card-genres-row">
                                   {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 5).map((g, idx) => (
                                     <span
                                       key={idx}
@@ -3847,8 +3847,8 @@ function App() {
               className="arch-story-card"
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-                gap: '2.4rem',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+                gap: '2.2rem',
                 alignItems: 'center',
                 marginBottom: '2rem'
               }}
@@ -3888,9 +3888,10 @@ function App() {
                         cursor: 'pointer',
                         transition: 'all 0.2s ease',
                         display: 'flex',
+                        flexWrap: 'wrap',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        gap: '1rem'
+                        gap: '0.65rem 1rem'
                       }}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.borderColor = 'var(--forest-deep)'
@@ -5014,7 +5015,7 @@ function App() {
                       {canManageCommunityPost(post) && (
                         <button
                           type="button"
-                          className="community-action-btn"
+                          className="community-action-btn community-delete-card-btn"
                           style={{ color: '#DC2626', marginLeft: 'auto' }}
                           onClick={(e) => {
                             e.stopPropagation()
