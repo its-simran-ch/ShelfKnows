@@ -5694,7 +5694,7 @@ function App() {
                     boxSizing: 'border-box'
                   }}
                 />
-                {authMode === 'signup' && authEmail.trim() && knownEmails.includes(authEmail.trim().toLowerCase()) && (
+                {!authError && authMode === 'signup' && authEmail.trim() && knownEmails.includes(authEmail.trim().toLowerCase()) && (
                   <div style={{
                     marginTop: '0.45rem',
                     padding: '0.55rem 0.85rem',
