@@ -4869,10 +4869,6 @@ function App() {
                           </div>
                         </div>
                       </div>
-
-                      <span className="community-genre-badge">
-                        {post.genre || 'Other'}
-                      </span>
                     </div>
 
                     {/* Split Showcase: Book Cover + Title on Left, Thoughts + Quote on Right */}
@@ -4902,6 +4898,12 @@ function App() {
                       </div>
 
                       <div className="community-thoughts-col">
+                        <div style={{ display: 'flex', justifyContent: 'center' }}>
+                          <span className="community-genre-badge">
+                            {post.genre || 'Other'}
+                          </span>
+                        </div>
+
                         {/* Reader's Thoughts */}
                         <div style={{ width: '100%' }}>
                           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.8rem' }}>
@@ -5019,7 +5021,7 @@ function App() {
                         <button
                           type="button"
                           className="community-action-btn"
-                          style={{ color: '#DC2626', marginLeft: 'auto' }}
+                          style={{ color: '#DC2626' }}
                           onClick={(e) => {
                             e.stopPropagation()
                             if (window.confirm(`Are you sure you want to delete "${post.book_title}" from the community?`)) {
