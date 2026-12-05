@@ -413,6 +413,7 @@ function App() {
   const [editHeadline, setEditHeadline] = useState('')
   const [editLoading, setEditLoading] = useState(false)
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const profileDropdownRef = useRef(null)
   const [userPhoto, setUserPhoto] = useState(() => {
     try {
@@ -1203,6 +1204,7 @@ function App() {
   }
 
   const navigateTo = (page) => {
+    setMobileMenuOpen(false)
     setCurrentPage(page)
     setShowCommunityForm(false)
     setShowShareEssayForm(false)
@@ -2271,7 +2273,53 @@ function App() {
               )}
             </div>
           )}
+
+          {currentPage !== 'profile' && (
+            <button
+              type="button"
+              className="nav-hamburger-btn"
+              onClick={() => {
+                setMobileMenuOpen((prev) => !prev)
+                setProfileDropdownOpen(false)
+              }}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              ) : (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                  <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+              )}
+            </button>
+          )}
         </div>
+
+        {mobileMenuOpen && currentPage !== 'profile' && (
+          <nav className="mobile-nav-drawer" aria-label="Mobile Navigation">
+            <button className={`mobile-nav-link ${currentPage === 'home' ? 'active' : ''}`} onClick={() => navigateTo('home')}>
+              Home
+            </button>
+            <button className={`mobile-nav-link ${currentPage === 'authors' ? 'active' : ''}`} onClick={() => navigateTo('authors')}>
+              Authors
+            </button>
+            <button className={`mobile-nav-link ${currentPage === 'articles' ? 'active' : ''}`} onClick={() => navigateTo('articles')}>
+              Reading Room
+            </button>
+            <button className={`mobile-nav-link ${currentPage === 'community' ? 'active' : ''}`} onClick={() => navigateTo('community')}>
+              Community
+            </button>
+            <button className={`mobile-nav-link ${currentPage === 'about' ? 'active' : ''}`} onClick={() => navigateTo('about')}>
+              About ShelfKnows
+            </button>
+          </nav>
+        )}
       </header>
 
       {/* ================= PAGE: HOME ================= */}
