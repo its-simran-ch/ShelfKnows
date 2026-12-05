@@ -3928,7 +3928,7 @@ function App() {
                     maxWidth: '100%'
                   }}
                 >
-                  “At the end of the day, a good book is like a quiet conversation that changes you just a little bit. I hope ShelfKnows leads you to a story that stays with you long after the last page — welcome to ShelfKnows. Happy reading.”
+                  “At the end of the day, a good book is like a quiet conversation that changes you just a little bit. I hope ShelfKnows leads you to a story that stays with you long after the last page. Happy reading.”
                 </p>
 
                 <div className="literary-quote-author">
