@@ -4578,7 +4578,7 @@ function App() {
                       color: 'var(--forest-deep)',
                       margin: 0
                     }}>
-                      Talk About Your Favourite Books with the Community ❤️
+                      Talk About Your Favorite Books with the Community ❤️
                     </h3>
                   </div>
                   <button
@@ -4664,7 +4664,7 @@ function App() {
                     rows={5}
                     required
                     className="recommend-textarea"
-                    placeholder="Tell us like you're recommending it to a friend — did it change your perspective, make you smile? No fancy review needed, just your honest thoughts..."
+                    placeholder="Tell us like you're recommending it to a friend — did it change your perspective or make you smile? No fancy review needed, just your honest thoughts..."
                     value={commWhyLoved}
                     onChange={(e) => setCommWhyLoved(e.target.value)}
                   />
