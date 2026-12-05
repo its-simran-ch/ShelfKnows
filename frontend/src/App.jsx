@@ -2294,7 +2294,7 @@ function App() {
             <div className="hero-atelier-container">
               <div className="hero-left-content">
                 <h1 className="hero-headline-serif">
-                  Your BookShelf <br />
+                  Your Bookshelf <br />
                   Says More About You <br />
                   <em>Than You Think.</em>
                 </h1>
@@ -2313,7 +2313,7 @@ function App() {
               <div className="curator-search-header">
                 <h2 className="curator-search-lead-serif">Not sure what to pick up next?</h2>
                 <p className="curator-search-lead-sub">
-                  Just type what's on your mind in the search bar below — a mood, a feeling, or the kind of story you want to read, and let ShelfKnows help you find your next read.
+                  Just type what's on your mind in the search bar below — a mood, a feeling, or the kind of story you want to read — and let ShelfKnows help you find your next book.
                 </p>
               </div>
 
@@ -2524,7 +2524,7 @@ function App() {
 
                               {book.ai_explanation && (
                                 <div className="curator-note-card rationale-box">
-                                  <div className="curator-box-header">Why This Was Picked For You?</div>
+                                  <div className="curator-box-header">Why This Was Picked For You</div>
                                   <div className={`curator-note-text ${expandedBoxes[`${book.book_id || book.title}_rationale`] ? 'expanded' : ''}`}>
                                     {book.ai_explanation}
                                   </div>
