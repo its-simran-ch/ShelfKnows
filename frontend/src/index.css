@@ -5052,11 +5052,23 @@ select.recommend-input:focus {
   }
 
   .footer-col-center {
+    align-items: flex-start;
+    justify-self: start;
+    text-align: left;
+  }
+
+  .footer-col-center h5 {
     text-align: left;
   }
 
   .footer-col-center .footer-links-list {
     align-items: flex-start;
+  }
+
+  .footer-col-center .footer-links-list a,
+  .footer-col-center .footer-links-list button {
+    text-align: left;
+    justify-content: flex-start;
   }
 }
 
