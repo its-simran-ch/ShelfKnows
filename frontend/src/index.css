@@ -4527,16 +4527,15 @@ select.recommend-input:focus {
   display: inline-flex;
   align-items: center;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  padding: 0.35rem 0.95rem;
+  padding: 0.45rem 1.05rem;
   border-radius: 9999px;
-  background: var(--forest-deep);
-  color: #FFFFFF;
-  border: none;
-  box-shadow: 0 4px 10px rgba(18, 18, 18, 0.18);
+  background: var(--bg-surface);
+  color: var(--forest-deep);
+  border: 1.5px solid var(--forest-deep);
 }
 
 .community-post-card {
