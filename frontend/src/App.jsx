@@ -4843,28 +4843,28 @@ function App() {
                         <UserAvatar
                           src={getAuthorAvatar(post.author_name, post.avatar)}
                           name={post.author_name || 'Reader'}
-                          size={44}
+                          size={60}
                           className="community-avatar-img"
                         />
 
                         <div>
                           <div style={{
-                            fontSize: '0.68rem',
+                            fontSize: '0.76rem',
                             fontWeight: 800,
                             letterSpacing: '0.08em',
                             textTransform: 'uppercase',
                             color: 'var(--text-muted)',
-                            marginBottom: '0.18rem',
+                            marginBottom: '0.22rem',
                             lineHeight: 1
                           }}>
                             Recommended by
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                            <span style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-dark)' }}>
+                            <span style={{ fontWeight: 800, fontSize: '1.18rem', color: 'var(--text-dark)' }}>
                               {post.author_name || 'Reader'}
                             </span>
                           </div>
-                          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
+                          <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
                             {post.author_role || 'Reader'}{post.date ? ` • ${post.date}` : ''}
                           </div>
                         </div>

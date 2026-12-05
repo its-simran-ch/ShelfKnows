@@ -4500,15 +4500,9 @@ select.recommend-input:focus {
 .community-feed-container {
   max-width: 100%;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
-  gap: 2rem;
-}
-
-@media (max-width: 768px) {
-  .community-feed-container {
-    grid-template-columns: 1fr;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
 }
 
 .community-genre-pill-bar {
@@ -4572,8 +4566,8 @@ select.recommend-input:focus {
 }
 
 .community-avatar-img {
-  width: 44px;
-  height: 44px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   object-fit: cover;
   box-shadow: var(--shadow-sm);
