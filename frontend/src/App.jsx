@@ -2714,7 +2714,7 @@ function App() {
                             author={item.book_author}
                             genre={item.genre}
                           />
-                          <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ minWidth: 0 }}>
                             <h3 style={{
                               fontFamily: 'var(--font-heading)',
                               fontSize: '1.75rem',
@@ -4883,7 +4883,7 @@ function App() {
                         author={post.book_author}
                         genre={post.genre}
                       />
-                      <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ minWidth: 0 }}>
                         <h3 style={{
                           fontFamily: 'var(--font-heading)',
                           fontSize: '1.75rem',
