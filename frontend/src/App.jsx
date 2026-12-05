@@ -4869,84 +4869,78 @@ function App() {
                           </div>
                         </div>
                       </div>
+
+                      <span className="community-genre-badge">
+                        {post.genre || 'Other'}
+                      </span>
                     </div>
 
-                    {/* Split Showcase: Book Cover + Title on Left, Thoughts + Quote on Right */}
-                    <div className="community-card-body-split">
-                      <div className="community-book-showcase-col">
-                        <CommunityBookCover
-                          cover={post.book_cover}
-                          title={post.book_title}
-                          author={post.book_author}
-                          genre={post.genre}
-                        />
-                        <div>
-                          <h3 style={{
-                            fontFamily: 'var(--font-heading)',
-                            fontSize: '1.5rem',
-                            lineHeight: 1.25,
-                            color: 'var(--forest-deep)',
-                            margin: '0 0 0.3rem 0',
-                            letterSpacing: '-0.015em'
-                          }}>
-                            {post.book_title}
-                          </h3>
-                          <div style={{ fontSize: '0.96rem', color: 'var(--text-muted)', fontWeight: 400 }}>
-                            by {post.book_author}
-                          </div>
+                    {/* Highlighted 3D Book & Info Showcase */}
+                    <div className="community-book-box">
+                      <CommunityBookCover
+                        cover={post.book_cover}
+                        title={post.book_title}
+                        author={post.book_author}
+                        genre={post.genre}
+                      />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <h3 style={{
+                          fontFamily: 'var(--font-heading)',
+                          fontSize: '1.75rem',
+                          lineHeight: 1.22,
+                          color: 'var(--forest-deep)',
+                          margin: '0 0 0.45rem 0',
+                          letterSpacing: '-0.015em'
+                        }}>
+                          {post.book_title}
+                        </h3>
+                        <div style={{ fontSize: '0.98rem', color: 'var(--text-muted)', fontWeight: 400 }}>
+                          by {post.book_author}
                         </div>
                       </div>
+                    </div>
 
-                      <div className="community-thoughts-col">
-                        <div style={{ display: 'flex', justifyContent: 'center' }}>
-                          <span className="community-genre-badge">
-                            {post.genre || 'Other'}
+                    {/* Reader's Thoughts */}
+                    <div style={{ marginTop: '1.4rem', marginBottom: '1.4rem', textAlign: 'center', padding: '0.2rem 0.5rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.85rem' }}>
+                        <span className="quote-badge-pill" style={{ marginBottom: 0, padding: '0.35rem 0.95rem', fontSize: '0.68rem', letterSpacing: '0.12em' }}>
+                          A Few Words on This Read
+                        </span>
+                      </div>
+                      <p style={{
+                        fontSize: '0.96rem',
+                        lineHeight: 1.72,
+                        color: 'var(--text-dark)',
+                        margin: '0 auto',
+                        maxWidth: '100%',
+                        textAlign: 'center'
+                      }}>
+                        {post.why_loved}
+                      </p>
+                    </div>
+
+                    {/* Favorite Quote */}
+                    {post.favorite_quote && (
+                      <div style={{ marginTop: '1.5rem', marginBottom: '1.6rem', textAlign: 'center', padding: '0.4rem 0.5rem' }}>
+                        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
+                          <span className="quote-badge-pill" style={{ marginBottom: 0, padding: '0.35rem 0.95rem', fontSize: '0.68rem', letterSpacing: '0.12em' }}>
+                            Favorite Line / Quote
                           </span>
                         </div>
-
-                        {/* Reader's Thoughts */}
-                        <div style={{ width: '100%' }}>
-                          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.8rem' }}>
-                            <span className="quote-badge-pill" style={{ marginBottom: 0, padding: '0.35rem 0.95rem', fontSize: '0.68rem', letterSpacing: '0.12em' }}>
-                              A Few Words on This Read
-                            </span>
-                          </div>
-                          <p style={{
-                            fontSize: '0.98rem',
-                            lineHeight: 1.72,
-                            color: 'var(--text-dark)',
+                        <p
+                          className="literary-quote-text"
+                          style={{
+                            fontSize: '1.22rem',
+                            lineHeight: 1.68,
                             margin: '0 auto',
-                            maxWidth: '640px',
+                            maxWidth: '100%',
                             textAlign: 'center'
-                          }}>
-                            {post.why_loved}
-                          </p>
-                        </div>
-
-                        {/* Favorite Quote */}
-                        {post.favorite_quote && (
-                          <div style={{ width: '100%' }}>
-                            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.85rem' }}>
-                              <span className="quote-badge-pill" style={{ marginBottom: 0, padding: '0.35rem 0.95rem', fontSize: '0.68rem', letterSpacing: '0.12em' }}>
-                                Favorite Line / Quote
-                              </span>
-                            </div>
-                            <p
-                              className="literary-quote-text"
-                              style={{
-                                fontSize: '1.22rem',
-                                lineHeight: 1.65,
-                                margin: '0 auto',
-                                maxWidth: '640px',
-                                textAlign: 'center'
-                              }}
-                            >
-                              “{post.favorite_quote.replace(/^[“"']+|[”"']+$/g, '')}”
-                            </p>
-                          </div>
-                        )}
+                          }}
+                        >
+                          “{post.favorite_quote.replace(/^[“"']+|[”"']+$/g, '')}”
+                        </p>
                       </div>
-                    </div>
+                    )}
 
                     {/* Action Bar */}
                     <div className="community-actions-bar">
@@ -5021,7 +5015,7 @@ function App() {
                         <button
                           type="button"
                           className="community-action-btn"
-                          style={{ color: '#DC2626' }}
+                          style={{ color: '#DC2626', marginLeft: 'auto' }}
                           onClick={(e) => {
                             e.stopPropagation()
                             if (window.confirm(`Are you sure you want to delete "${post.book_title}" from the community?`)) {
