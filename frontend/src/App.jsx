@@ -2552,7 +2552,7 @@ function App() {
                                   toggleSaveBook(book, e)
                                 }}
                               >
-                                {saved ? '★ On Your Shelf' : '☆ Save to My Shelf'}
+                                {saved ? '★ Saved to Your Shelf' : '☆ Save to My Shelf'}
                               </button>
 
                               <button
@@ -2813,7 +2813,7 @@ function App() {
                             }}
                           >
                             <span>{saved ? '★' : '☆'}</span>
-                            <span>{saved ? 'On Your Shelf' : 'Save to My Shelf'}</span>
+                            <span>{saved ? 'Saved to Your Shelf' : 'Save to My Shelf'}</span>
                           </button>
 
                           <button
@@ -2876,7 +2876,7 @@ function App() {
               {loadingAuthors ? (
                 <div style={{ textAlign: 'center', padding: '5rem 1rem' }}>
                   <div className="atelier-spinner" style={{ margin: '0 auto 1.2rem auto' }}></div>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>Searching authors in Goodreads dataset...</p>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>Searching authors...</p>
                 </div>
               ) : !backendOnline ? (
                 <div style={{ textAlign: 'center', padding: '4rem 1.5rem', background: 'var(--bg-surface)', borderRadius: '20px', border: '1px dashed var(--border-warm)', maxWidth: '680px', margin: '0 auto' }}>
@@ -3032,7 +3032,7 @@ function App() {
               ) : authorBooks.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: '4rem 1rem', background: 'var(--bg-surface)', borderRadius: '20px', border: '1px dashed var(--border-warm)' }}>
                   <p style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', color: 'var(--forest-deep)' }}>
-                    No books found for this author in current dataset slice.
+                    No books found for this author in the current catalog.
                   </p>
                 </div>
               ) : (
@@ -3104,7 +3104,7 @@ function App() {
                               <div className="curator-note-card">
                                 <div className="curator-box-header">BOOK SYNOPSIS</div>
                                 <p className={`curator-note-text ${expandedBoxes[`${book.book_id || book.title}_author_syn`] ? 'expanded' : ''}`}>
-                                  {book.description || "Detailed synopsis available in catalog edition."}
+                                  {book.description || "Detailed synopsis available in the catalog edition."}
                                 </p>
                                 {(book.description || '').length > 170 && (
                                   <button
@@ -3125,7 +3125,7 @@ function App() {
                                   className={`btn-card-action btn-save-shelf ${saved ? 'saved' : ''}`}
                                   onClick={(e) => toggleSaveBook(book, e)}
                                 >
-                                  {saved ? '★ Saved on Shelf' : '☆ Save to My Shelf'}
+                                  {saved ? '★ Saved to Your Shelf' : '☆ Save to My Shelf'}
                                 </button>
                               </div>
                             </div>
@@ -5008,7 +5008,7 @@ function App() {
                         })}
                       >
                         <span style={{ fontSize: '1.05rem', lineHeight: 1 }}>{isSaved ? '★' : '☆'}</span>
-                        <span>{isSaved ? 'On Your Shelf' : 'Save to My Shelf'}</span>
+                        <span>{isSaved ? 'Saved to Your Shelf' : 'Save to My Shelf'}</span>
                       </button>
 
                       {canManageCommunityPost(post) && (
@@ -5368,7 +5368,7 @@ function App() {
                     style={{ background: isBookSaved(selectedBook) ? 'var(--gold-ribbon)' : 'var(--forest-deep)' }}
                     onClick={() => toggleSaveBook(selectedBook)}
                   >
-                    {isBookSaved(selectedBook) ? '★ On Your Shelf' : '☆ Save to My Shelf'}
+                    {isBookSaved(selectedBook) ? '★ Saved to Your Shelf' : '☆ Save to My Shelf'}
                   </button>
 
                   <button
