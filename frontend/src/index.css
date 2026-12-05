@@ -5227,4 +5227,34 @@ select.recommend-input:focus {
   .arch-cta-title {
     font-size: 1.65rem;
   }
+
+  .genre-pagination-bar,
+  .author-pagination-bar {
+    padding: 0.9rem 0.65rem;
+  }
+
+  .genre-pagination-controls {
+    gap: 0.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  .pagination-nav-btn {
+    font-size: 0.72rem;
+    padding: 0.35rem 0.45rem;
+    letter-spacing: 0.03em;
+  }
+
+  .pagination-page-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+
+  .pagination-ellipsis {
+    width: 18px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
 }
