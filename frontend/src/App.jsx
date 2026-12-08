@@ -101,19 +101,31 @@ const formatRatingsCount = (count) => {
 
 const BookRatingBadge = ({ rating, count }) => {
   const numericRating = rating ? Number(rating) : 4.0
-  const filledStars = Math.max(1, Math.min(5, Math.round(numericRating)))
   const formattedCount = formatRatingsCount(count)
   return (
     <div className="card-rating-strip">
       <span className="rating-stars-row" aria-label={`${numericRating.toFixed(2)} out of 5 stars`}>
-        {[1, 2, 3, 4, 5].map((star) => (
-          <span key={star} className={star <= filledStars ? 'rating-star-gold' : 'rating-star-empty'}>
-            {star <= filledStars ? '★' : '☆'}
-          </span>
-        ))}
+        {[1, 2, 3, 4, 5].map((star) => {
+          const fillPct = Math.max(0, Math.min(1, numericRating - (star - 1))) * 100
+          const gradId = `star-grad-${star}-${Math.round(numericRating * 100)}`
+          return (
+            <svg key={star} width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <defs>
+                <linearGradient id={gradId}>
+                  <stop offset={`${fillPct}%`} stopColor="#F59E0B" />
+                  <stop offset={`${fillPct}%`} stopColor="rgba(255, 255, 255, 0.28)" />
+                </linearGradient>
+              </defs>
+              <path
+                fill={`url(#${gradId})`}
+                d="M12 2.2l2.92 6.06 6.68.93-4.86 4.68 1.18 6.63L12 17.32 6.08 20.5l1.18-6.63L2.4 9.19l6.68-.93L12 2.2z"
+              />
+            </svg>
+          )
+        })}
       </span>
-      <span>{numericRating.toFixed(2)} / 5.0</span>
-      {formattedCount && <span className="rating-count-subtle">({formattedCount})</span>}
+      <span>{numericRating.toFixed(2)}</span>
+      {formattedCount && <span className="rating-count-subtle">({formattedCount} ratings)</span>}
     </div>
   )
 }
