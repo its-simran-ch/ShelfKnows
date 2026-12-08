@@ -91,6 +91,150 @@ const getBookExternalLinks = (title, authors) => {
   }
 }
 
+const formatRatingsCount = (count) => {
+  const num = Number(count)
+  if (!num || Number.isNaN(num) || num <= 0) return null
+  if (num >= 1000000) return `${(num / 1000000).toFixed(1)}M`
+  if (num >= 1000) return `${(num / 1000).toFixed(1)}k`
+  return String(Math.round(num))
+}
+
+const BookRatingBadge = ({ rating, count }) => {
+  const numericRating = rating ? Number(rating) : 4.0
+  const filledStars = Math.max(1, Math.min(5, Math.round(numericRating)))
+  const formattedCount = formatRatingsCount(count)
+  return (
+    <div className="card-rating-strip">
+      <span className="rating-stars-row" aria-label={`${numericRating.toFixed(2)} out of 5 stars`}>
+        {[1, 2, 3, 4, 5].map((star) => (
+          <span key={star} className={star <= filledStars ? 'rating-star-gold' : 'rating-star-empty'}>
+            {star <= filledStars ? '★' : '☆'}
+          </span>
+        ))}
+      </span>
+      <span>{numericRating.toFixed(2)} / 5.0</span>
+      {formattedCount && <span className="rating-count-subtle">({formattedCount})</span>}
+    </div>
+  )
+}
+
+const READING_STATUS_OPTIONS = ['Want to Read', 'Currently Reading', 'Already Read']
+
+const ShelfSaveButton = ({ book, saved, status, onToggle, onSelectStatus }) => {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const wrapRef = useRef(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const handleOutside = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        setMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleOutside)
+    return () => document.removeEventListener('mousedown', handleOutside)
+  }, [menuOpen])
+
+  if (!saved) {
+    return (
+      <button
+        type="button"
+        className="btn-card-action btn-save-shelf"
+        onClick={(e) => {
+          e.stopPropagation()
+          onToggle(book, e)
+        }}
+      >
+        ☆ Save to My Shelf
+      </button>
+    )
+  }
+
+  return (
+    <div ref={wrapRef} className="shelf-status-dropdown-wrap" onClick={(e) => e.stopPropagation()}>
+      <button
+        type="button"
+        className="btn-card-action btn-save-shelf saved"
+        onClick={(e) => {
+          e.stopPropagation()
+          setMenuOpen((prev) => !prev)
+        }}
+      >
+        <span>★ Saved to Your Shelf · {status || 'Want to Read'}</span>
+        <span style={{ fontSize: '0.72rem', marginLeft: '0.25rem' }}>{menuOpen ? '▴' : '▾'}</span>
+      </button>
+      {menuOpen && (
+        <div className="shelf-status-menu">
+          {READING_STATUS_OPTIONS.map((opt) => (
+            <button
+              key={opt}
+              type="button"
+              className={`shelf-status-option ${status === opt ? 'active' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                onSelectStatus(book, opt)
+                setMenuOpen(false)
+              }}
+            >
+              <span>{opt}</span>
+              {status === opt && <span>✓</span>}
+            </button>
+          ))}
+          <div className="shelf-status-divider" />
+          <button
+            type="button"
+            className="shelf-status-option remove"
+            onClick={(e) => {
+              e.stopPropagation()
+              onToggle(book, e)
+              setMenuOpen(false)
+            }}
+          >
+            ✕ Remove from Shelf
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+const BookCardFooter = ({ book, userRating, onRate }) => {
+  if (!book?.title) return null
+  const links = getBookExternalLinks(book.title, book.authors)
+  return (
+    <div className="book-card-footer-meta" onClick={(e) => e.stopPropagation()}>
+      <div className="book-rate-row">
+        <span className="book-external-label">Rate this book:</span>
+        <div className="book-rate-stars">
+          {[1, 2, 3, 4, 5].map((star) => (
+            <button
+              key={star}
+              type="button"
+              className={`book-rate-star-btn ${star <= (userRating || 0) ? 'filled' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                onRate(book, star)
+              }}
+              title={`Rate ${star} star${star > 1 ? 's' : ''}`}
+              aria-label={`Rate ${star} out of 5 stars`}
+            >
+              {star <= (userRating || 0) ? '★' : '☆'}
+            </button>
+          ))}
+        </div>
+        {userRating > 0 && <span className="book-user-rating-pill">{userRating}/5</span>}
+      </div>
+
+      <div className="book-external-inline">
+        <span className="book-external-label">Get this book:</span>
+        <a href={links.amazon} target="_blank" rel="noopener noreferrer" className="book-ext-link">
+          Amazon ↗
+        </a>
+      </div>
+    </div>
+  )
+}
+
 const BookExternalLinksRow = ({ book, centered = false }) => {
   if (!book?.title) return null
   const links = getBookExternalLinks(book.title, book.authors)
@@ -383,6 +527,22 @@ function App() {
       return local ? JSON.parse(local) : []
     } catch {
       return []
+    }
+  })
+  const [readingStatusMap, setReadingStatusMap] = useState(() => {
+    try {
+      const local = localStorage.getItem('shelfknows_reading_status_v1')
+      return local ? JSON.parse(local) : {}
+    } catch {
+      return {}
+    }
+  })
+  const [userBookRatings, setUserBookRatings] = useState(() => {
+    try {
+      const local = localStorage.getItem('shelfknows_user_book_ratings_v1')
+      return local ? JSON.parse(local) : {}
+    } catch {
+      return {}
     }
   })
   const [showShelfModal, setShowShelfModal] = useState(false)
@@ -2167,6 +2327,37 @@ function App() {
     return savedBooks.some((b) => (b.title || '').trim().toLowerCase() === t)
   }
 
+  const getBookKey = (book) => (book?.title || book?.book_title || '').trim().toLowerCase()
+
+  const getBookReadingStatus = (book) => {
+    const key = getBookKey(book)
+    return (key && readingStatusMap[key]) || 'Want to Read'
+  }
+
+  const handleSelectReadingStatus = (book, status) => {
+    const key = getBookKey(book)
+    if (!key) return
+    setReadingStatusMap((prev) => {
+      const next = { ...prev, [key]: status }
+      try {
+        localStorage.setItem('shelfknows_reading_status_v1', JSON.stringify(next))
+      } catch { }
+      return next
+    })
+  }
+
+  const handleRateBook = (book, stars) => {
+    const key = getBookKey(book)
+    if (!key) return
+    setUserBookRatings((prev) => {
+      const next = { ...prev, [key]: prev[key] === stars ? 0 : stars }
+      try {
+        localStorage.setItem('shelfknows_user_book_ratings_v1', JSON.stringify(next))
+      } catch { }
+      return next
+    })
+  }
+
   const scrollToSection = (id) => {
     const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
@@ -2627,7 +2818,7 @@ function App() {
 
                             {book.genres && (
                               <div className="card-genres-row">
-                                {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 5).map((g, idx) => (
+                                {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 3).map((g, idx) => (
                                   <span
                                     key={idx}
                                     style={{
@@ -2647,10 +2838,7 @@ function App() {
                               </div>
                             )}
 
-                            <div className="card-rating-strip">
-                              <span className="rating-star-gold">★</span>
-                              <span>{book.average_rating ? Number(book.average_rating).toFixed(2) : '4.0'} / 5.0</span>
-                            </div>
+                            <BookRatingBadge rating={book.average_rating} count={book.ratings_count} />
 
                             {/* Dual Side-by-Side Information Boxes with Inline More/Less */}
                             <div className="card-dual-boxes-row">
@@ -2697,15 +2885,13 @@ function App() {
 
                             {/* Inline Card Action Buttons */}
                             <div className="card-actions-row">
-                              <button
-                                className={`btn-card-action btn-save-shelf ${saved ? 'saved' : ''}`}
-                                onClick={(e) => {
-                                  e.stopPropagation()
-                                  toggleSaveBook(book, e)
-                                }}
-                              >
-                                {saved ? '★ Saved to Your Shelf' : '☆ Save to My Shelf'}
-                              </button>
+                              <ShelfSaveButton
+                                book={book}
+                                saved={saved}
+                                status={getBookReadingStatus(book)}
+                                onToggle={toggleSaveBook}
+                                onSelectStatus={handleSelectReadingStatus}
+                              />
 
                               <button
                                 className="btn-card-action btn-discover-more"
@@ -2720,7 +2906,11 @@ function App() {
                               </button>
                             </div>
 
-                            <BookExternalLinksRow book={book} />
+                            <BookCardFooter
+                              book={book}
+                              userRating={userBookRatings[getBookKey(book)] || 0}
+                              onRate={handleRateBook}
+                            />
                           </div>
                         </div>
                       )
@@ -3234,7 +3424,7 @@ function App() {
 
                               {book.genres && (
                                 <div className="card-genres-row">
-                                  {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 5).map((g, idx) => (
+                                  {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 3).map((g, idx) => (
                                     <span
                                       key={idx}
                                       style={{
@@ -3254,10 +3444,7 @@ function App() {
                                 </div>
                               )}
 
-                              <div className="card-rating-strip">
-                                <span className="rating-star-gold">★</span>
-                                <span>{book.average_rating ? Number(book.average_rating).toFixed(2) : '4.0'} / 5.0</span>
-                              </div>
+                              <BookRatingBadge rating={book.average_rating} count={book.ratings_count} />
 
                               {/* Book Synopsis Box with Expand/Collapse */}
                               <div className="curator-note-card">
@@ -3280,15 +3467,20 @@ function App() {
 
                               {/* Interactive Bottom Actions */}
                               <div className="card-actions-row" onClick={(e) => e.stopPropagation()}>
-                                <button
-                                  className={`btn-card-action btn-save-shelf ${saved ? 'saved' : ''}`}
-                                  onClick={(e) => toggleSaveBook(book, e)}
-                                >
-                                  {saved ? '★ Saved to Your Shelf' : '☆ Save to My Shelf'}
-                                </button>
+                                <ShelfSaveButton
+                                  book={book}
+                                  saved={saved}
+                                  status={getBookReadingStatus(book)}
+                                  onToggle={toggleSaveBook}
+                                  onSelectStatus={handleSelectReadingStatus}
+                                />
                               </div>
 
-                              <BookExternalLinksRow book={book} />
+                              <BookCardFooter
+                                book={book}
+                                userRating={userBookRatings[getBookKey(book)] || 0}
+                                onRate={handleRateBook}
+                              />
                             </div>
                           </div>
                         )
