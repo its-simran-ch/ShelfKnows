@@ -474,10 +474,10 @@ function App() {
     }
   }, [userArticles])
 
-  // Reading Room Articles (persisted in localStorage or fallback to default articlesData)
+  // Reading Room Articles (persisted in localStorage v4 + synced with Supabase reading_room_articles)
   const [readingRoomArticles, setReadingRoomArticles] = useState(() => {
     try {
-      const local = localStorage.getItem('shelfknows_reading_room_articles_v3')
+      const local = localStorage.getItem('shelfknows_reading_room_articles_v4')
       if (local) {
         const parsed = JSON.parse(local)
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -492,11 +492,51 @@ function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('shelfknows_reading_room_articles_v3', JSON.stringify(readingRoomArticles))
+      localStorage.setItem('shelfknows_reading_room_articles_v4', JSON.stringify(readingRoomArticles))
     } catch (e) {
       console.error(e)
     }
   }, [readingRoomArticles])
+
+  // Load shared Reading Room articles from Supabase when available
+  useEffect(() => {
+    if (!supabase) return
+    let cancelled = false
+    const loadRemoteArticles = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('reading_room_articles')
+          .select('*')
+          .order('created_at', { ascending: false })
+        if (error || !Array.isArray(data) || cancelled) return
+        const mapped = data.map((row) => ({
+          id: row.id,
+          title: row.title,
+          url: row.url,
+          platform: row.platform || 'Substack',
+          category: row.category,
+          coverImage: row.cover_image || '/articles/article1.jpeg',
+          teaser: row.teaser || '',
+          author: row.author,
+          avatar: row.avatar || null,
+          date: row.date || '',
+          author_id: row.author_id || null
+        }))
+        const seen = new Set(mapped.map((a) => a.url || a.id))
+        const merged = [
+          ...mapped,
+          ...articlesData.filter((a) => !seen.has(a.url || a.id))
+        ]
+        if (!cancelled) {
+          setReadingRoomArticles(merged)
+        }
+      } catch {
+        // Table may not exist yet; keep localStorage + articlesData fallback
+      }
+    }
+    loadRemoteArticles()
+    return () => { cancelled = true }
+  }, [])
 
   // Reading Room Essay Share State & Handlers
   const [showShareEssayForm, setShowShareEssayForm] = useState(false)
@@ -651,6 +691,27 @@ function App() {
 
     setReadingRoomArticles((prev) => [newArticle, ...prev])
 
+    // Sync to Supabase reading_room_articles (non-blocking)
+    if (supabase) {
+      supabase
+        .from('reading_room_articles')
+        .insert([{
+          id: newArticle.id,
+          title: newArticle.title,
+          url: newArticle.url,
+          platform: newArticle.platform,
+          category: newArticle.category,
+          cover_image: newArticle.coverImage,
+          teaser: newArticle.teaser,
+          author: newArticle.author,
+          avatar: newArticle.avatar,
+          date: newArticle.date,
+          author_id: newArticle.author_id
+        }])
+        .then(() => {})
+        .catch(() => {})
+    }
+
     // Sync to user profile articles
     const userArt = {
       id: newId,
@@ -679,6 +740,14 @@ function App() {
   const handleDeleteReadingRoomArticle = (id) => {
     setReadingRoomArticles((prev) => prev.filter((a) => a.id !== id))
     setUserArticles((prev) => prev.filter((a) => a.id !== id))
+    if (supabase) {
+      supabase
+        .from('reading_room_articles')
+        .delete()
+        .eq('id', id)
+        .then(() => {})
+        .catch(() => {})
+    }
   }
 
   const [showAddArticleForm, setShowAddArticleForm] = useState(false)
