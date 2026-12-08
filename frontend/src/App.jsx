@@ -76,6 +76,37 @@ const getCommentThreads = (comments = []) => {
   return { topLevel, repliesByParent }
 }
 
+const getBookExternalLinks = (title, authors) => {
+  const cleanTitle = String(title || '').trim()
+  const cleanAuthor = String(authors || '').trim()
+  const query = encodeURIComponent([cleanTitle, cleanAuthor].filter(Boolean).join(' '))
+  const titleOnly = encodeURIComponent(cleanTitle)
+  return {
+    amazon: `https://www.amazon.in/s?k=${query}`,
+    goodreads: `https://www.goodreads.com/search?q=${query}`,
+    openLibrary: `https://openlibrary.org/search?q=${titleOnly}`
+  }
+}
+
+const BookExternalLinksRow = ({ book }) => {
+  if (!book?.title) return null
+  const links = getBookExternalLinks(book.title, book.authors)
+  return (
+    <div className="book-external-links-row" onClick={(e) => e.stopPropagation()}>
+      <span className="book-external-label">Get this book:</span>
+      <a href={links.amazon} target="_blank" rel="noopener noreferrer" className="book-ext-link">
+        Amazon ↗
+      </a>
+      <a href={links.goodreads} target="_blank" rel="noopener noreferrer" className="book-ext-link">
+        Goodreads ↗
+      </a>
+      <a href={links.openLibrary} target="_blank" rel="noopener noreferrer" className="book-ext-link">
+        Open Library ↗
+      </a>
+    </div>
+  )
+}
+
 const CommunityBookCover = ({ cover, title, author, genre }) => {
   const [resolvedCover, setResolvedCover] = useState(cover)
   const [imgError, setImgError] = useState(false)
@@ -2588,7 +2619,10 @@ function App() {
                           {/* Body Content */}
                           <div className="card-body-atelier">
                             <h3 className="card-book-title">{book.title}</h3>
-                            <div className="card-book-author">By {book.authors || 'Unknown Author'}</div>
+                            <div className="card-book-author">
+                              By {book.authors || 'Unknown Author'}
+                              {book.published_year ? ` · Published ${book.published_year}` : ''}
+                            </div>
 
                             {book.genres && (
                               <div className="card-genres-row">
@@ -2684,6 +2718,8 @@ function App() {
                                 Discover More Like This
                               </button>
                             </div>
+
+                            <BookExternalLinksRow book={book} />
                           </div>
                         </div>
                       )
@@ -3188,7 +3224,10 @@ function App() {
                             {/* Right Body Content */}
                             <div className="card-body-atelier">
                               <h3 className="card-book-title">{book.title}</h3>
-                              <div className="card-book-author">By {book.authors || selectedAuthor}</div>
+                              <div className="card-book-author">
+                                By {book.authors || selectedAuthor}
+                                {book.published_year ? ` · Published ${book.published_year}` : ''}
+                              </div>
 
                               {book.genres && (
                                 <div className="card-genres-row">
@@ -3245,6 +3284,8 @@ function App() {
                                   {saved ? '★ Saved to Your Shelf' : '☆ Save to My Shelf'}
                                 </button>
                               </div>
+
+                              <BookExternalLinksRow book={book} />
                             </div>
                           </div>
                         )
@@ -5469,18 +5510,18 @@ function App() {
                     Plot Synopsis
                   </strong>
                   <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-                    {selectedBook.description || "Detailed synopsis available in catalog edition."}
+                    {selectedBook.description || "Detailed synopsis available in the catalog edition."}
                   </p>
                 </div>
 
                 {selectedBook.ai_explanation && (
                   <div className="curator-note-card" style={{ marginBottom: '1.5rem' }}>
-                    <div className="curator-note-title">Why This Was Picked For You?</div>
+                    <div className="curator-note-title">Why This Was Picked For You</div>
                     <div className="curator-note-text">{selectedBook.ai_explanation}</div>
                   </div>
                 )}
 
-                <div style={{ display: 'flex', gap: '0.8rem' }}>
+                <div style={{ display: 'flex', gap: '0.8rem', flexWrap: 'wrap' }}>
                   <button
                     className="btn-search-atelier"
                     style={{ background: isBookSaved(selectedBook) ? 'var(--gold-ribbon)' : 'var(--forest-deep)' }}
@@ -5502,6 +5543,8 @@ function App() {
                     Discover More Like This
                   </button>
                 </div>
+
+                <BookExternalLinksRow book={selectedBook} />
               </div>
             </div>
           </div>

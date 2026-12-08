@@ -5011,6 +5011,52 @@ select.recommend-input:focus {
   }
 }
 
+.book-external-links-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-warm);
+}
+
+.book-external-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-right: 0.25rem;
+}
+
+.book-ext-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--forest-deep);
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-warm);
+  border-radius: 9999px;
+  padding: 0.28rem 0.75rem;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.book-ext-link:hover {
+  background: var(--forest-deep);
+  color: #FFFFFF;
+  border-color: var(--forest-deep);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .book-external-links-row {
+    justify-content: center;
+  }
+}
+
 .card-genres-row {
   display: flex;
   flex-wrap: wrap;
