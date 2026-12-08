@@ -91,11 +91,15 @@ const getBookExternalLinks = (title, authors) => {
   }
 }
 
-const BookExternalLinksRow = ({ book }) => {
+const BookExternalLinksRow = ({ book, centered = false }) => {
   if (!book?.title) return null
   const links = getBookExternalLinks(book.title, book.authors)
   return (
-    <div className="book-external-links-row" onClick={(e) => e.stopPropagation()}>
+    <div
+      className="book-external-links-row"
+      style={centered ? { justifyContent: 'center' } : undefined}
+      onClick={(e) => e.stopPropagation()}
+    >
       <span className="book-external-label">Get this book:</span>
       <a href={links.amazon} target="_blank" rel="noopener noreferrer" className="book-ext-link">
         Amazon ↗
@@ -2979,6 +2983,8 @@ function App() {
                             Discover More Like This
                           </button>
                         </div>
+
+                        <BookExternalLinksRow book={{ title: item.book_title, authors: item.book_author }} centered />
                       </article>
                     )
                   })}
@@ -5185,6 +5191,8 @@ function App() {
                         </button>
                       )}
                     </div>
+
+                    <BookExternalLinksRow book={{ title: post.book_title, authors: post.book_author }} />
 
                     {/* Instagram-Style Thoughts / Comments Thread */}
                     {openComments[post.id] && (
