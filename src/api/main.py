@@ -123,15 +123,27 @@ def get_recommendations(req: RecommendationRequest):
                 recommendations=[]
             )
 
-        # Hydrate real descriptions from books_cleaned.csv for vector-only candidates
+        # Hydrate real descriptions, ratings_count, and published_year from books_cleaned.csv for vector-only candidates
         if hybrid_engine.bm25_engine and hybrid_engine.bm25_engine.df is not None:
             df_ref = hybrid_engine.bm25_engine.df
-            desc_by_id = df_ref.set_index('book_id')['description'].to_dict() if 'book_id' in df_ref.columns else {}
+            has_id = 'book_id' in df_ref.columns
+            desc_by_id = df_ref.set_index('book_id')['description'].to_dict() if has_id and 'description' in df_ref.columns else {}
+            ratings_by_id = df_ref.set_index('book_id')['ratings_count'].to_dict() if has_id and 'ratings_count' in df_ref.columns else {}
+            year_by_id = df_ref.set_index('book_id')['published_year'].to_dict() if has_id and 'published_year' in df_ref.columns else {}
             for c in candidates:
-                if not c.get('description') and c.get('book_id') in desc_by_id:
-                    val = desc_by_id[c['book_id']]
+                bid = c.get('book_id')
+                if not c.get('description') and bid in desc_by_id:
+                    val = desc_by_id[bid]
                     if pd.notna(val) and str(val).strip():
                         c['description'] = str(val).strip()
+                if c.get('ratings_count') is None and bid in ratings_by_id:
+                    r_val = ratings_by_id[bid]
+                    if pd.notna(r_val):
+                        c['ratings_count'] = int(float(r_val))
+                if c.get('published_year') is None and bid in year_by_id:
+                    y_val = year_by_id[bid]
+                    if pd.notna(y_val):
+                        c['published_year'] = int(float(y_val))
 
         # Stage 2: Neural Cross-Encoder Reranking (preserve relevance order)
         if req.rerank:
