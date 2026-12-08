@@ -62,6 +62,7 @@ class BookResponse(BaseModel):
     book_id: Optional[int] = None
     title: str
     authors: str
+    published_year: Optional[int] = None
     genres: str
     average_rating: float
     description: Optional[str] = None
@@ -148,6 +149,7 @@ def get_recommendations(req: RecommendationRequest):
                 book_id=b.get('book_id'),
                 title=b.get('title', 'Unknown Title'),
                 authors=b.get('authors', 'Unknown Author'),
+                published_year=int(b['published_year']) if b.get('published_year') is not None and str(b.get('published_year')).strip() != '' else None,
                 genres=b.get('genres', 'Fiction'),
                 average_rating=float(b.get('average_rating', 4.0)),
                 description=synopsis_enricher.get_synopsis(b),
@@ -266,6 +268,7 @@ def get_books_by_author(author: str, limit: int = 25):
             "book_id": int(row['book_id']) if pd.notna(row.get('book_id')) else None,
             "title": title,
             "authors": authors_val,
+            "published_year": int(row['published_year']) if pd.notna(row.get('published_year')) else None,
             "genres": genres_val,
             "average_rating": round(rating_val, 2),
             "description": synopsis_enricher.get_synopsis(row.to_dict()),

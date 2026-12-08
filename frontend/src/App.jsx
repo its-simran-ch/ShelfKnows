@@ -87,9 +87,7 @@ const getBookExternalLinks = (title, authors) => {
     cleanAuthor ? `"${cleanTitle}" ${cleanAuthor}` : `"${cleanTitle}"`
   )
   return {
-    amazon: `https://www.amazon.in/s?k=${exactQuery}&i=stripbooks`,
-    goodreads: `https://www.goodreads.com/search?q=${exactQuery}&search_type=books`,
-    openLibrary: `https://openlibrary.org/search?title=${encodeURIComponent(cleanTitle)}${cleanAuthor ? `&author=${encodeURIComponent(cleanAuthor)}` : ''}`
+    amazon: `https://www.amazon.in/s?k=${exactQuery}&i=stripbooks`
   }
 }
 
@@ -101,12 +99,6 @@ const BookExternalLinksRow = ({ book }) => {
       <span className="book-external-label">Get this book:</span>
       <a href={links.amazon} target="_blank" rel="noopener noreferrer" className="book-ext-link">
         Amazon ↗
-      </a>
-      <a href={links.goodreads} target="_blank" rel="noopener noreferrer" className="book-ext-link">
-        Goodreads ↗
-      </a>
-      <a href={links.openLibrary} target="_blank" rel="noopener noreferrer" className="book-ext-link">
-        Open Library ↗
       </a>
     </div>
   )

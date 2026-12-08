@@ -5012,6 +5012,7 @@ select.recommend-input:focus {
 }
 
 .book-external-links-row {
+  order: 6;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
