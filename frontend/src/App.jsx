@@ -77,14 +77,19 @@ const getCommentThreads = (comments = []) => {
 }
 
 const getBookExternalLinks = (title, authors) => {
-  const cleanTitle = String(title || '').trim()
-  const cleanAuthor = String(authors || '').trim()
-  const query = encodeURIComponent([cleanTitle, cleanAuthor].filter(Boolean).join(' '))
-  const titleOnly = encodeURIComponent(cleanTitle)
+  const cleanTitle = String(title || '')
+    .replace(/\s*\([^)]*#\d+[^)]*\)\s*$/g, '')
+    .trim()
+  const cleanAuthor = String(authors || '')
+    .split(',')[0]
+    .trim()
+  const exactQuery = encodeURIComponent(
+    cleanAuthor ? `"${cleanTitle}" ${cleanAuthor}` : `"${cleanTitle}"`
+  )
   return {
-    amazon: `https://www.amazon.in/s?k=${query}`,
-    goodreads: `https://www.goodreads.com/search?q=${query}`,
-    openLibrary: `https://openlibrary.org/search?q=${titleOnly}`
+    amazon: `https://www.amazon.in/s?k=${exactQuery}&i=stripbooks`,
+    goodreads: `https://www.goodreads.com/search?q=${exactQuery}&search_type=books`,
+    openLibrary: `https://openlibrary.org/search?title=${encodeURIComponent(cleanTitle)}${cleanAuthor ? `&author=${encodeURIComponent(cleanAuthor)}` : ''}`
   }
 }
 
