@@ -3186,7 +3186,11 @@ function App() {
                           </button>
                         </div>
 
-                        <BookExternalLinksRow book={{ title: item.book_title, authors: item.book_author }} centered />
+                        <BookCardFooter
+                          book={{ title: item.book_title, authors: item.book_author }}
+                          userRating={userBookRatings[getBookKey({ title: item.book_title })] || 0}
+                          onRate={handleRateBook}
+                        />
                       </article>
                     )
                   })}
@@ -5396,7 +5400,11 @@ function App() {
                       )}
                     </div>
 
-                    <BookExternalLinksRow book={{ title: post.book_title, authors: post.book_author }} />
+                    <BookCardFooter
+                      book={{ title: post.book_title, authors: post.book_author }}
+                      userRating={userBookRatings[getBookKey({ title: post.book_title })] || 0}
+                      onRate={handleRateBook}
+                    />
 
                     {/* Instagram-Style Thoughts / Comments Thread */}
                     {openComments[post.id] && (
