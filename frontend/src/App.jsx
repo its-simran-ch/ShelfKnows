@@ -2375,6 +2375,177 @@ function App() {
     })
   }
 
+  const renderThoughtsThread = (post, inputPrefix = 'comment-input') => {
+    if (!openComments[post.id]) return null
+    const inputId = `${inputPrefix}-${post.id}`
+    return (
+      <div className="community-comments-thread">
+        {post.comments && post.comments.length > 0 ? (() => {
+          const { topLevel, repliesByParent } = getCommentThreads(post.comments)
+          return (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+              {topLevel.map((comment) => (
+                <div key={comment.id}>
+                  <div className="community-comment-row">
+                    <UserAvatar
+                      src={getCommentAvatar(comment)}
+                      name={comment.author_name || comment.author || 'Reader'}
+                      size={32}
+                      className="community-comment-avatar-img"
+                    />
+                    <div className="community-comment-content">
+                      <div style={{ fontSize: '0.9rem', lineHeight: 1.55, color: 'var(--text-dark)' }}>
+                        <span style={{ fontWeight: 700, color: 'var(--forest-deep)', marginRight: '0.45rem' }}>
+                          {comment.author_name || comment.author || 'Reader'}
+                        </span>
+                        {comment.text || comment.content}
+                      </div>
+                      <div className="community-comment-meta">
+                        <span>{comment.date || 'Recently'}</span>
+                        <button
+                          type="button"
+                          className="community-reply-btn"
+                          onClick={() => {
+                            setReplyingTo((prev) => ({ ...prev, [post.id]: { id: comment.id, name: comment.author_name || comment.author || 'Reader' } }))
+                            setCommentInputs((prev) => ({
+                              ...prev,
+                              [post.id]: `@${comment.author_name || comment.author || 'Reader'} `
+                            }))
+                            const inputEl = document.getElementById(inputId)
+                            if (inputEl) inputEl.focus()
+                          }}
+                        >
+                          Reply
+                        </button>
+                        {canDeleteComment(post, comment) && (
+                          <button
+                            type="button"
+                            className="community-delete-btn"
+                            onClick={() => handleDeleteComment(post.id, comment.id)}
+                          >
+                            Delete
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {repliesByParent[comment.id] && repliesByParent[comment.id].map((reply) => (
+                    <div key={reply.id} className="community-comment-row reply-nested">
+                      <UserAvatar
+                        src={getCommentAvatar(reply)}
+                        name={reply.author_name || reply.author || 'Reader'}
+                        size={25}
+                        className="community-comment-avatar-img reply-avatar-img"
+                      />
+                      <div className="community-comment-content">
+                        <div style={{ fontSize: '0.88rem', lineHeight: 1.55, color: 'var(--text-dark)' }}>
+                          <span style={{ fontWeight: 700, color: 'var(--forest-deep)', marginRight: '0.45rem' }}>
+                            {reply.author_name || reply.author || 'Reader'}
+                          </span>
+                          {reply.text || reply.content}
+                        </div>
+                        <div className="community-comment-meta">
+                          <span>{reply.date || 'Recently'}</span>
+                          <button
+                            type="button"
+                            className="community-reply-btn"
+                            onClick={() => {
+                              setReplyingTo((prev) => ({ ...prev, [post.id]: { id: comment.id, name: reply.author_name || reply.author || 'Reader' } }))
+                              setCommentInputs((prev) => ({
+                                ...prev,
+                                [post.id]: `@${reply.author_name || reply.author || 'Reader'} `
+                              }))
+                              const inputEl = document.getElementById(inputId)
+                              if (inputEl) inputEl.focus()
+                            }}
+                          >
+                            Reply
+                          </button>
+                          {canDeleteComment(post, reply) && (
+                            <button
+                              type="button"
+                              className="community-delete-btn"
+                              onClick={() => handleDeleteComment(post.id, reply.id)}
+                            >
+                              Delete
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )
+        })() : (
+          <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', fontStyle: 'italic', margin: '0.4rem 0 0.8rem 0' }}>
+            No thoughts shared yet. Be the first to share one!
+          </p>
+        )}
+
+        {replyingTo[post.id] && (
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '0.35rem 0.85rem',
+            background: 'rgba(18, 30, 23, 0.05)',
+            borderRadius: '10px',
+            fontSize: '0.78rem',
+            color: 'var(--forest-deep)',
+            marginTop: '0.8rem',
+            marginBottom: '-0.4rem'
+          }}>
+            <span>Replying to <strong>@{replyingTo[post.id]?.name || 'Reader'}</strong></span>
+            <button
+              type="button"
+              onClick={() => {
+                setReplyingTo((prev) => ({ ...prev, [post.id]: null }))
+                setCommentInputs((prev) => ({ ...prev, [post.id]: '' }))
+              }}
+              style={{
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                fontSize: '0.82rem',
+                fontWeight: 700,
+                color: 'var(--text-muted)'
+              }}
+            >
+              ✕ Cancel
+            </button>
+          </div>
+        )}
+
+        <form
+          onSubmit={(e) => handleAddComment(post.id, e)}
+          className="community-input-bar"
+        >
+          <UserAvatar
+            src={userPhoto}
+            name={profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : 'Simran Chaudhary')}
+            size={28}
+            style={{ marginRight: '0.65rem' }}
+          />
+          <input
+            id={inputId}
+            type="text"
+            required
+            placeholder={`Add a thought on "${post.book_title}"...`}
+            value={commentInputs[post.id] || ''}
+            onChange={(e) => setCommentInputs((prev) => ({ ...prev, [post.id]: e.target.value }))}
+            className="community-input-field"
+          />
+          <button type="submit" className="community-post-btn">
+            Post
+          </button>
+        </form>
+      </div>
+    )
+  }
+
   const scrollToSection = (id) => {
     const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
@@ -3136,8 +3307,17 @@ function App() {
                           </div>
                         )}
 
-                        {/* Bottom Action Bar: Save to My Shelf + Discover More Like This */}
+                        {/* Bottom Action Bar: Thoughts + Save to My Shelf + Discover More Like This */}
                         <div className="community-actions-bar" style={{ justifyContent: 'center', gap: '0.8rem', flexWrap: 'wrap' }}>
+                          <button
+                            type="button"
+                            className="community-action-btn"
+                            onClick={() => handleToggleComments(item.id)}
+                          >
+                            <span>💬</span>
+                            <span>{item.comments?.length || 0} {item.comments?.length === 1 ? 'Thought' : 'Thoughts'}</span>
+                          </button>
+
                           <button
                             type="button"
                             className={`btn-card-action btn-save-shelf ${saved ? 'saved' : ''}`}
@@ -3175,6 +3355,8 @@ function App() {
                           userRating={userBookRatings[getBookKey({ title: item.book_title })] || 0}
                           onRate={handleRateBook}
                         />
+
+                        {renderThoughtsThread(item, 'home-comment-input')}
                       </article>
                     )
                   })}
@@ -5346,182 +5528,7 @@ function App() {
                     />
 
                     {/* Instagram-Style Thoughts / Comments Thread */}
-                    {openComments[post.id] && (
-                      <div className="community-comments-thread">
-                        {/* Comment Items */}
-                        {post.comments && post.comments.length > 0 ? (() => {
-                          const { topLevel, repliesByParent } = getCommentThreads(post.comments)
-                          return (
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                              {topLevel.map((comment) => (
-                                <div key={comment.id}>
-                                  {/* Top-Level Comment */}
-                                  <div className="community-comment-row">
-                                    <UserAvatar
-                                      src={getCommentAvatar(comment)}
-                                      name={comment.author_name || comment.author || 'Reader'}
-                                      size={32}
-                                      className="community-comment-avatar-img"
-                                    />
-                                    <div className="community-comment-content">
-                                      <div style={{ fontSize: '0.9rem', lineHeight: 1.55, color: 'var(--text-dark)' }}>
-                                        <span style={{ fontWeight: 700, color: 'var(--forest-deep)', marginRight: '0.45rem' }}>
-                                          {comment.author_name || comment.author || 'Reader'}
-                                        </span>
-                                        {comment.text || comment.content}
-                                      </div>
-                                      <div className="community-comment-meta">
-                                        <span>{comment.date || 'Recently'}</span>
-                                        <button
-                                          type="button"
-                                          className="community-reply-btn"
-                                          onClick={() => {
-                                            setReplyingTo((prev) => ({ ...prev, [post.id]: { id: comment.id, name: comment.author_name || comment.author || 'Reader' } }))
-                                            setCommentInputs((prev) => ({
-                                              ...prev,
-                                              [post.id]: `@${comment.author_name || comment.author || 'Reader'} `
-                                            }))
-                                            const inputEl = document.getElementById(`comment-input-${post.id}`)
-                                            if (inputEl) inputEl.focus()
-                                          }}
-                                        >
-                                          Reply
-                                        </button>
-                                        {canDeleteComment(post, comment) && (
-                                          <button
-                                            type="button"
-                                            className="community-delete-btn"
-                                            onClick={() => handleDeleteComment(post.id, comment.id)}
-                                          >
-                                            Delete
-                                          </button>
-                                        )}
-                                      </div>
-                                    </div>
-                                  </div>
-
-                                  {/* Nested Replies (4-Tab Spaces / Indented like Instagram) */}
-                                  {repliesByParent[comment.id] && repliesByParent[comment.id].map((reply) => (
-                                    <div key={reply.id} className="community-comment-row reply-nested">
-                                      <UserAvatar
-                                        src={getCommentAvatar(reply)}
-                                        name={reply.author_name || reply.author || 'Reader'}
-                                        size={25}
-                                        className="community-comment-avatar-img reply-avatar-img"
-                                      />
-                                      <div className="community-comment-content">
-                                        <div style={{ fontSize: '0.88rem', lineHeight: 1.55, color: 'var(--text-dark)' }}>
-                                          <span style={{ fontWeight: 700, color: 'var(--forest-deep)', marginRight: '0.45rem' }}>
-                                            {reply.author_name || reply.author || 'Reader'}
-                                          </span>
-                                          {reply.text || reply.content}
-                                        </div>
-                                        <div className="community-comment-meta">
-                                          <span>{reply.date || 'Recently'}</span>
-                                          <button
-                                            type="button"
-                                            className="community-reply-btn"
-                                            onClick={() => {
-                                              setReplyingTo((prev) => ({ ...prev, [post.id]: { id: comment.id, name: reply.author_name || reply.author || 'Reader' } }))
-                                              setCommentInputs((prev) => ({
-                                                ...prev,
-                                                [post.id]: `@${reply.author_name || reply.author || 'Reader'} `
-                                              }))
-                                              const inputEl = document.getElementById(`comment-input-${post.id}`)
-                                              if (inputEl) inputEl.focus()
-                                            }}
-                                          >
-                                            Reply
-                                          </button>
-                                          {canDeleteComment(post, reply) && (
-                                            <button
-                                              type="button"
-                                              className="community-delete-btn"
-                                              onClick={() => handleDeleteComment(post.id, reply.id)}
-                                            >
-                                              Delete
-                                            </button>
-                                          )}
-                                        </div>
-                                      </div>
-                                    </div>
-                                  ))}
-                                </div>
-                              ))}
-                            </div>
-                          )
-                        })() : (
-                          <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', fontStyle: 'italic', margin: '0.4rem 0 0.8rem 0' }}>
-                            No thoughts shared yet. Be the first to share one!
-                          </p>
-                        )}
-
-                        {/* Replying indicator */}
-                        {replyingTo[post.id] && (
-                          <div style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            padding: '0.35rem 0.85rem',
-                            background: 'rgba(18, 30, 23, 0.05)',
-                            borderRadius: '10px',
-                            fontSize: '0.78rem',
-                            color: 'var(--forest-deep)',
-                            marginTop: '0.8rem',
-                            marginBottom: '-0.4rem'
-                          }}>
-                            <span>Replying to <strong>@{replyingTo[post.id]?.name || 'Reader'}</strong></span>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setReplyingTo((prev) => ({ ...prev, [post.id]: null }))
-                                setCommentInputs((prev) => ({ ...prev, [post.id]: '' }))
-                              }}
-                              style={{
-                                background: 'none',
-                                border: 'none',
-                                cursor: 'pointer',
-                                fontSize: '0.82rem',
-                                fontWeight: 700,
-                                color: 'var(--text-muted)'
-                              }}
-                            >
-                              ✕ Cancel
-                            </button>
-                          </div>
-                        )}
-
-                        {/* Sleek Instagram-style Input Bar */}
-                        <form
-                          onSubmit={(e) => handleAddComment(post.id, e)}
-                          className="community-input-bar"
-                        >
-                          <UserAvatar
-                            src={userPhoto}
-                            name={profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : 'Simran Chaudhary')}
-                            size={28}
-                            style={{
-                              marginRight: '0.65rem'
-                            }}
-                          />
-                          <input
-                            id={`comment-input-${post.id}`}
-                            type="text"
-                            required
-                            placeholder={`Add a thought on "${post.book_title}"...`}
-                            value={commentInputs[post.id] || ''}
-                            onChange={(e) => setCommentInputs((prev) => ({ ...prev, [post.id]: e.target.value }))}
-                            className="community-input-field"
-                          />
-                          <button
-                            type="submit"
-                            className="community-post-btn"
-                          >
-                            Post
-                          </button>
-                        </form>
-                      </div>
-                    )}
+                    {renderThoughtsThread(post, 'comment-input')}
                   </article>
                 )
               })
