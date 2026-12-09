@@ -2930,7 +2930,7 @@ function App() {
                 </h1>
 
                 <p className="hero-subtext">
-                  Meet <strong style={{ color: 'var(--forest-deep)', fontWeight: 800 }}>ShelfKnows</strong> — an AI-powered book recommendation platform I built to help you discover your next favorite read through the themes, moods, and stories you love.
+                  Meet <strong style={{ color: 'var(--forest-deep)', fontWeight: 800 }}>ShelfKnows</strong> — an AI-powered book recommendation platform built to help you discover your next favorite read through the themes, moods, and stories you love.
                 </p>
               </div>
             </div>
