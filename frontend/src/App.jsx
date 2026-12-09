@@ -469,6 +469,7 @@ function App() {
   const [latency, setLatency] = useState(null)
   const [shelfTailoredBooks, setShelfTailoredBooks] = useState([])
   const [shelfTailoredLoading, setShelfTailoredLoading] = useState(false)
+  const hasFetchedShelfPicksRef = useRef(false)
   const [backendOnline, setBackendOnline] = useState(false)
 
   // 1. My Reading Shelf (LocalStorage Persistence)
@@ -2170,9 +2171,14 @@ function App() {
   useEffect(() => {
     const titles = savedBooks.map((b) => b.title).filter(Boolean)
     if (titles.length === 0) {
+      hasFetchedShelfPicksRef.current = false
       setShelfTailoredBooks([])
       return
     }
+    if (hasFetchedShelfPicksRef.current) {
+      return
+    }
+    hasFetchedShelfPicksRef.current = true
     let cancelled = false
     const fetchShelfPicks = async () => {
       setShelfTailoredLoading(true)
