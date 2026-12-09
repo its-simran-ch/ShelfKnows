@@ -2951,7 +2951,7 @@ function App() {
                 <input
                   type="text"
                   className="search-input-atelier"
-                  placeholder="e.g. feeling burnt out, a rainy-night mystery, or stories about healing..."
+                  placeholder="e.g. feeling low, a cozy read, or Atomic Habits"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
