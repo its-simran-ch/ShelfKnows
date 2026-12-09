@@ -3142,9 +3142,9 @@ function App() {
               <div className="section-wrapper">
                 <div className="section-editorial-header">
                   <div className="section-kicker">Curated for You · Tailored to Your Shelf</div>
-                  <h2 className="section-title-serif">Top 5 Picks for Your Reading Taste</h2>
+                  <h2 className="section-title-serif">5 Books Your Shelf Thinks You'll Love</h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.4rem' }}>
-                    Fresh recommendations matched to the themes, moods, and genres of the books saved in Your Shelf.
+                    Based on the stories you've saved, here are 5 reads that quietly match your vibe.
                   </p>
                 </div>
 
