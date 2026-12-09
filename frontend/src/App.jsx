@@ -132,81 +132,18 @@ const BookRatingBadge = ({ rating, count }) => {
 
 const READING_STATUS_OPTIONS = ['Want to Read', 'Currently Reading', 'Already Read']
 
-const ShelfSaveButton = ({ book, saved, status, onToggle, onSelectStatus }) => {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const wrapRef = useRef(null)
-
-  useEffect(() => {
-    if (!menuOpen) return
-    const handleOutside = (e) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
-        setMenuOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleOutside)
-    return () => document.removeEventListener('mousedown', handleOutside)
-  }, [menuOpen])
-
-  if (!saved) {
-    return (
-      <button
-        type="button"
-        className="btn-card-action btn-save-shelf"
-        onClick={(e) => {
-          e.stopPropagation()
-          onToggle(book, e)
-        }}
-      >
-        ☆ Save to My Shelf
-      </button>
-    )
-  }
-
+const ShelfSaveButton = ({ book, saved, onToggle }) => {
   return (
-    <div ref={wrapRef} className="shelf-status-dropdown-wrap" onClick={(e) => e.stopPropagation()}>
-      <button
-        type="button"
-        className="btn-card-action btn-save-shelf saved"
-        onClick={(e) => {
-          e.stopPropagation()
-          setMenuOpen((prev) => !prev)
-        }}
-      >
-        <span>★ Saved to Your Shelf · {status || 'Want to Read'}</span>
-        <span style={{ fontSize: '0.72rem', marginLeft: '0.25rem' }}>{menuOpen ? '▴' : '▾'}</span>
-      </button>
-      {menuOpen && (
-        <div className="shelf-status-menu">
-          {READING_STATUS_OPTIONS.map((opt) => (
-            <button
-              key={opt}
-              type="button"
-              className={`shelf-status-option ${status === opt ? 'active' : ''}`}
-              onClick={(e) => {
-                e.stopPropagation()
-                onSelectStatus(book, opt)
-                setMenuOpen(false)
-              }}
-            >
-              <span>{opt}</span>
-              {status === opt && <span>✓</span>}
-            </button>
-          ))}
-          <div className="shelf-status-divider" />
-          <button
-            type="button"
-            className="shelf-status-option remove"
-            onClick={(e) => {
-              e.stopPropagation()
-              onToggle(book, e)
-              setMenuOpen(false)
-            }}
-          >
-            ✕ Remove from Shelf
-          </button>
-        </div>
-      )}
-    </div>
+    <button
+      type="button"
+      className={`btn-card-action btn-save-shelf ${saved ? 'saved' : ''}`}
+      onClick={(e) => {
+        e.stopPropagation()
+        onToggle(book, e)
+      }}
+    >
+      {saved ? '★ Saved to Your Shelf' : '☆ Save to My Shelf'}
+    </button>
   )
 }
 
@@ -4758,7 +4695,7 @@ function App() {
                       className={`shelf-subfilter-btn ${shelfFilter === 'finished' ? 'active' : ''}`}
                       onClick={() => setShelfFilter('finished')}
                     >
-                      Finished ({savedBooks.filter(b => shelfBooksStatus[b.title] === 'finished').length})
+                      Already Read ({savedBooks.filter(b => shelfBooksStatus[b.title] === 'finished').length})
                     </button>
                   </div>
 
@@ -4769,7 +4706,7 @@ function App() {
                       <p style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', color: 'var(--forest-deep)', marginBottom: '0.4rem' }}>
                         {shelfFilter === 'all'
                           ? 'Your reading shelf is currently empty.'
-                          : `No books marked as "${shelfFilter === 'saved' ? 'Want to Read' : shelfFilter === 'reading' ? 'Currently Reading' : 'Finished'}".`}
+                          : `No books marked as "${shelfFilter === 'saved' ? 'Want to Read' : shelfFilter === 'reading' ? 'Currently Reading' : 'Already Read'}".`}
                       </p>
                       <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1.4rem' }}>
                         Discover books that resonate with you, and bookmark the ones you want to pick up next.
@@ -4829,7 +4766,7 @@ function App() {
                                       {(shelfBooksStatus[book.title] || 'saved') === 'reading'
                                         ? 'Currently Reading'
                                         : (shelfBooksStatus[book.title] || 'saved') === 'finished'
-                                          ? 'Finished'
+                                          ? 'Already Read'
                                           : 'Want to Read'}
                                     </span>
                                     <span className="profile-status-trigger-arrow">
@@ -4875,7 +4812,7 @@ function App() {
                                           setOpenStatusMenuBook(null)
                                         }}
                                       >
-                                        <span>Finished</span>
+                                        <span>Already Read</span>
                                         {(shelfBooksStatus[book.title] || 'saved') === 'finished' && (
                                           <span className="profile-status-check">✓</span>
                                         )}
