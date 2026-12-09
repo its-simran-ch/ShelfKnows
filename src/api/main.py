@@ -196,6 +196,162 @@ def _get_shelf_recommendations(shelf_titles: List[str], df_ref: Optional[pd.Data
     _hydrate_books_from_df(picks, df_ref)
     return picks
 
+
+def _strip_query_prefix(query: str, prefixes: tuple) -> tuple:
+    low = str(query or "").strip().lower()
+    for p in prefixes:
+        if low.startswith(p):
+            return str(query).strip()[len(p):].strip().strip('"\''), True
+    return str(query or "").strip().strip('"\''), False
+
+
+def _meta_to_book_dict(bid_str, meta: dict, explanation: str) -> dict:
+    try:
+        bid = int(bid_str)
+    except Exception:
+        bid = meta.get("book_id")
+    return {
+        "book_id": bid,
+        "title": str(meta.get("title", "")).strip(),
+        "authors": meta.get("authors", "Unknown Author"),
+        "genres": meta.get("genres", "Fiction"),
+        "average_rating": float(meta.get("average_rating", 4.0) or 4.0),
+        "image_url": meta.get("image_url"),
+        "published_year": meta.get("published_year"),
+        "ratings_count": meta.get("ratings_count"),
+        "ai_explanation": explanation,
+    }
+
+
+def _find_seed_book_by_query(query: str, df_ref: Optional[pd.DataFrame]) -> tuple:
+    """Detect if query refers to a catalog book title (or 'books like <title>')."""
+    if df_ref is None or 'title' not in df_ref.columns:
+        return None, False
+    prefixes = ("books like ", "book like ", "similar to ", "books similar to ", "reads like ", "something like ")
+    candidate, is_like = _strip_query_prefix(query, prefixes)
+    c_low = candidate.lower().strip()
+    if len(c_low) < 3:
+        return None, False
+
+    import re
+    c_clean = re.sub(r'[^a-z0-9]+', ' ', c_low).strip()
+    titles = df_ref['title'].fillna('').astype(str)
+    exact = df_ref[titles.str.strip().str.lower() == c_low]
+    if exact.empty:
+        base_titles = titles.str.strip().str.lower().str.split(':').str[0].str.split(' \\(').str[0].str.strip()
+        base_clean = base_titles.apply(lambda s: re.sub(r'[^a-z0-9]+', ' ', s).strip())
+        exact = df_ref[base_clean == c_clean]
+    if exact.empty and len(c_clean.split()) >= 2:
+        full_clean = titles.apply(lambda s: re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip())
+        exact = df_ref[full_clean.str.startswith(c_clean + ' ')]
+    if exact.empty and is_like and len(c_low) >= 5:
+        exact = df_ref[titles.str.lower().str.contains(c_low, regex=False)]
+
+    if exact.empty:
+        return None, False
+    if 'ratings_count' in exact.columns:
+        exact = exact.sort_values(by='ratings_count', ascending=False, na_position='last')
+    return exact.iloc[0].to_dict(), is_like
+
+
+def _recommend_by_seed_book(seed_book: dict, exclude_seed: bool, df_ref: Optional[pd.DataFrame], vector_engine, top_k: int) -> List[dict]:
+    """Recommend books using the seed book's own ChromaDB content embedding."""
+    if vector_engine is None or pd.isna(seed_book.get('book_id')):
+        return []
+    seed_id = str(int(seed_book['book_id']))
+    seed_title = str(seed_book.get('title', '')).strip()
+    seed_author = str(seed_book.get('authors', 'Unknown Author')).strip()
+    seed_base = seed_title.lower().split(':')[0].split(' (')[0].strip()
+
+    res = vector_engine.collection.get(ids=[seed_id], include=["embeddings"])
+    embs = res.get("embeddings")
+    if embs is None or len(embs) == 0:
+        return []
+
+    q_res = vector_engine.collection.query(
+        query_embeddings=[list(embs[0])],
+        n_results=max(top_k * 5, 30),
+        include=["metadatas"],
+    )
+    ids = (q_res.get("ids") or [[]])[0]
+    metas = (q_res.get("metadatas") or [[]])[0]
+
+    results = []
+    seen = set()
+    if not exclude_seed:
+        seed_copy = dict(seed_book)
+        seed_copy["book_id"] = int(seed_book["book_id"])
+        seed_copy["ai_explanation"] = (
+            f"Exact match for '{seed_title}' by {seed_author} — followed by books with similar themes and content."
+        )
+        results.append(seed_copy)
+        seen.add(seed_title.lower())
+
+    for bid_str, meta in zip(ids, metas):
+        if len(results) >= top_k:
+            break
+        if not meta:
+            continue
+        t = str(meta.get("title", "")).strip()
+        if not t:
+            continue
+        t_low = t.lower()
+        t_base = t_low.split(':')[0].split(' (')[0].strip()
+        if t_low in seen or (exclude_seed and (t_low == seed_title.lower() or t_base == seed_base)):
+            continue
+        seen.add(t_low)
+        genres = str(meta.get("genres", "Fiction"))
+        explanation = f"Recommended because its themes, tone, and genres ({genres}) closely match '{seed_title}' by {seed_author}."
+        results.append(_meta_to_book_dict(bid_str, meta, explanation))
+
+    _hydrate_books_from_df(results, df_ref)
+    return results[:top_k]
+
+
+def _recommend_by_author(query: str, df_ref: Optional[pd.DataFrame], top_k: int) -> List[dict]:
+    """Detect if query is an author name (or 'books by <author>') and return their top books."""
+    if df_ref is None or 'authors' not in df_ref.columns:
+        return []
+    prefixes = ("books by ", "novels by ", "written by ", "author ")
+    candidate, _ = _strip_query_prefix(query, prefixes)
+    c_low = candidate.lower().strip()
+    if len(c_low) < 3:
+        return []
+
+    def _has_author(authors_val: str) -> bool:
+        parts = [a.strip().lower() for a in str(authors_val or "").split(",") if a.strip()]
+        return c_low in parts
+
+    matched = df_ref[df_ref['authors'].apply(_has_author)].copy()
+    if matched.empty:
+        return []
+
+    if 'ratings_count' in matched.columns:
+        matched = matched.sort_values(by=['average_rating', 'ratings_count'], ascending=[False, False], na_position='last')
+    matched = matched.drop_duplicates(subset=['title']).head(top_k)
+
+    results = []
+    for _, row in matched.iterrows():
+        b = row.to_dict()
+        b["ai_explanation"] = f"Written by {b.get('authors', candidate)} — matching your search for this author's work."
+        results.append(b)
+    return results
+
+
+def _smart_title_or_author_search(query: str, df_ref: Optional[pd.DataFrame], vector_engine, top_k: int) -> Optional[List[dict]]:
+    """Route book-title or author-name queries to content-based similarity before falling back to mood search."""
+    seed_book, is_like = _find_seed_book_by_query(query, df_ref)
+    if seed_book is not None:
+        picks = _recommend_by_seed_book(seed_book, exclude_seed=is_like, df_ref=df_ref, vector_engine=vector_engine, top_k=top_k)
+        if picks:
+            return picks
+
+    author_picks = _recommend_by_author(query, df_ref, top_k)
+    if author_picks:
+        return author_picks
+
+    return None
+
 # --- API Endpoints ---
 
 @app.get("/")
@@ -231,6 +387,33 @@ def get_recommendations(req: RecommendationRequest):
     start_time = time.time()
 
     try:
+        df_ref = hybrid_engine.bm25_engine.df if hybrid_engine.bm25_engine else None
+        smart_picks = _smart_title_or_author_search(req.query, df_ref, hybrid_engine.vector_engine, req.top_k)
+        if smart_picks is not None:
+            elapsed_ms = round((time.time() - start_time) * 1000, 2)
+            formatted_smart = [
+                BookResponse(
+                    book_id=int(b['book_id']) if b.get('book_id') is not None and pd.notna(b.get('book_id')) else None,
+                    title=b.get('title', 'Unknown Title'),
+                    authors=b.get('authors', 'Unknown Author'),
+                    published_year=int(float(b['published_year'])) if b.get('published_year') is not None and pd.notna(b.get('published_year')) and str(b.get('published_year')).strip() != '' else None,
+                    genres=b.get('genres', 'Fiction'),
+                    average_rating=float(b.get('average_rating', 4.0)),
+                    ratings_count=int(float(b['ratings_count'])) if b.get('ratings_count') is not None and pd.notna(b.get('ratings_count')) and str(b.get('ratings_count')).strip() != '' else None,
+                    description=synopsis_enricher.get_synopsis(b),
+                    image_url=b.get('image_url'),
+                    ai_explanation=b.get('ai_explanation')
+                )
+                for b in smart_picks
+            ]
+            return RecommendationResponse(
+                query=req.query,
+                total_results=len(formatted_smart),
+                latency_ms=elapsed_ms,
+                personalized=False,
+                recommendations=formatted_smart
+            )
+
         # Stage 1: Fast Hybrid Retrieval (skip random simulated CF for mood relevance)
         candidate_pool_size = max(req.top_k * 5, 25)
         candidates = hybrid_engine.search(req.query, top_k=candidate_pool_size, include_cf=False)
@@ -244,7 +427,6 @@ def get_recommendations(req: RecommendationRequest):
             )
 
         # Hydrate real descriptions, ratings_count, and published_year from books_cleaned.csv for vector-only candidates
-        df_ref = hybrid_engine.bm25_engine.df if hybrid_engine.bm25_engine else None
         _hydrate_books_from_df(candidates, df_ref)
 
         # Stage 2: Neural Cross-Encoder Reranking
