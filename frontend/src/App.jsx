@@ -2235,10 +2235,14 @@ function App() {
         {/* Body Content */}
         <div className="card-body-atelier">
           <h3 className="card-book-title">{book.title}</h3>
-          <div className="card-book-author">
+          <div className="card-book-author" style={book.published_year ? { marginBottom: '0.2rem' } : undefined}>
             By {book.authors || 'Unknown Author'}
-            {book.published_year ? ` · Published ${book.published_year}` : ''}
           </div>
+          {book.published_year && (
+            <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginBottom: '0.75rem', fontWeight: 500 }}>
+              Published {book.published_year}
+            </div>
+          )}
 
           {book.genres && (
             <div className="card-genres-row">
@@ -3602,10 +3606,14 @@ function App() {
                             {/* Right Body Content */}
                             <div className="card-body-atelier">
                               <h3 className="card-book-title">{book.title}</h3>
-                              <div className="card-book-author">
+                              <div className="card-book-author" style={book.published_year ? { marginBottom: '0.2rem' } : undefined}>
                                 By {book.authors || selectedAuthor}
-                                {book.published_year ? ` · Published ${book.published_year}` : ''}
                               </div>
+                              {book.published_year && (
+                                <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginBottom: '0.75rem', fontWeight: 500 }}>
+                                  Published {book.published_year}
+                                </div>
+                              )}
 
                               {book.genres && (
                                 <div className="card-genres-row">
