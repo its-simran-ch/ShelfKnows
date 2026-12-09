@@ -58,7 +58,10 @@ class RecommendationRequest(BaseModel):
     query: str = Field(..., example="books about space exploration and philosophical depth")
     top_k: int = Field(default=5, ge=1, le=20, example=5)
     rerank: bool = Field(default=True, example=True)
-    shelf_titles: Optional[List[str]] = None
+
+class ShelfRecommendationRequest(BaseModel):
+    shelf_titles: List[str] = Field(default_factory=list)
+    top_k: int = Field(default=5, ge=1, le=20, example=5)
 
 class BookResponse(BaseModel):
     book_id: Optional[int] = None
@@ -115,39 +118,83 @@ def _build_shelf_taste_vector(shelf_titles: Optional[List[str]], df_ref: pd.Data
         return None
 
 
-def _apply_shelf_personalization(candidates: List[dict], taste_vec: np.ndarray, shelf_titles: List[str], query: str, vector_engine, top_k: int) -> List[dict]:
-    """Softly boost candidates aligned with the reader's shelf taste vector and exclude already-saved titles."""
-    saved_set = {str(t).strip().lower() for t in shelf_titles if t}
-    q_low = str(query or '').strip().lower()
+def _hydrate_books_from_df(candidates: List[dict], df_ref: Optional[pd.DataFrame]) -> None:
+    """Hydrate missing description, ratings_count, published_year, and image_url from DataFrame."""
+    if df_ref is None or 'book_id' not in df_ref.columns:
+        return
+    desc_by_id = df_ref.set_index('book_id')['description'].to_dict() if 'description' in df_ref.columns else {}
+    ratings_by_id = df_ref.set_index('book_id')['ratings_count'].to_dict() if 'ratings_count' in df_ref.columns else {}
+    year_by_id = df_ref.set_index('book_id')['published_year'].to_dict() if 'published_year' in df_ref.columns else {}
+    for c in candidates:
+        bid = c.get('book_id')
+        if not c.get('description') and bid in desc_by_id:
+            val = desc_by_id[bid]
+            if pd.notna(val) and str(val).strip():
+                c['description'] = str(val).strip()
+        if c.get('ratings_count') is None and bid in ratings_by_id:
+            r_val = ratings_by_id[bid]
+            if pd.notna(r_val):
+                c['ratings_count'] = int(float(r_val))
+        if c.get('published_year') is None and bid in year_by_id:
+            y_val = year_by_id[bid]
+            if pd.notna(y_val):
+                c['published_year'] = int(float(y_val))
 
-    filtered = [
-        c for c in candidates
-        if str(c.get('title', '')).strip().lower() not in saved_set
-        or str(c.get('title', '')).strip().lower() in q_low
-    ]
-    pool = filtered if len(filtered) >= top_k else candidates
 
-    ids = [str(int(c['book_id'])) for c in pool if c.get('book_id') is not None]
-    emb_map = {}
-    if ids:
+def _get_shelf_recommendations(shelf_titles: List[str], df_ref: Optional[pd.DataFrame], vector_engine, top_k: int = 5) -> List[dict]:
+    """Return top_k new books matching the user's saved shelf taste vector, excluding already-saved titles."""
+    taste_vec = _build_shelf_taste_vector(shelf_titles, df_ref, vector_engine)
+    if taste_vec is None or vector_engine is None:
+        return []
+
+    saved_keys = set()
+    for t in shelf_titles:
+        low = str(t or "").strip().lower()
+        if low:
+            saved_keys.add(low)
+            saved_keys.add(low.split(":")[0].split(" (")[0].strip())
+
+    res = vector_engine.collection.query(
+        query_embeddings=[taste_vec.tolist()],
+        n_results=max(top_k * 6, 30),
+        include=["metadatas", "distances"],
+    )
+    ids = (res.get("ids") or [[]])[0]
+    metas = (res.get("metadatas") or [[]])[0]
+
+    picks = []
+    seen_titles = set()
+    for bid_str, meta in zip(ids, metas):
+        if not meta:
+            continue
+        title = str(meta.get("title", "")).strip()
+        if not title:
+            continue
+        low = title.lower()
+        base = low.split(":")[0].split(" (")[0].strip()
+        if low in saved_keys or base in saved_keys or low in seen_titles:
+            continue
+        seen_titles.add(low)
         try:
-            res = vector_engine.collection.get(ids=ids, include=["embeddings"])
-            for bid, emb in zip(res.get("ids") or [], res.get("embeddings") or []):
-                arr = np.array(emb, dtype=np.float32)
-                n = np.linalg.norm(arr)
-                if n > 0:
-                    emb_map[str(bid)] = arr / n
+            bid = int(bid_str)
         except Exception:
-            pass
+            bid = meta.get("book_id")
+        picks.append({
+            "book_id": bid,
+            "title": title,
+            "authors": meta.get("authors", "Unknown Author"),
+            "genres": meta.get("genres", "Fiction"),
+            "average_rating": float(meta.get("average_rating", 4.0) or 4.0),
+            "image_url": meta.get("image_url"),
+            "published_year": meta.get("published_year"),
+            "ratings_count": meta.get("ratings_count"),
+            "ai_explanation": "Picked for you based on the themes, tone, and genres of the books saved in Your Shelf.",
+        })
+        if len(picks) >= top_k:
+            break
 
-    for rank_idx, c in enumerate(pool):
-        base_score = float(c.get('rerank_score', 1.0 / (rank_idx + 1)))
-        bid = str(int(c['book_id'])) if c.get('book_id') is not None else None
-        taste_sim = float(np.dot(emb_map[bid], taste_vec)) if bid and bid in emb_map else 0.0
-        c['_personalized_score'] = base_score + (0.35 * taste_sim)
-
-    pool.sort(key=lambda x: x.get('_personalized_score', 0.0), reverse=True)
-    return pool[:top_k]
+    _hydrate_books_from_df(picks, df_ref)
+    return picks
 
 # --- API Endpoints ---
 
@@ -197,43 +244,14 @@ def get_recommendations(req: RecommendationRequest):
             )
 
         # Hydrate real descriptions, ratings_count, and published_year from books_cleaned.csv for vector-only candidates
-        if hybrid_engine.bm25_engine and hybrid_engine.bm25_engine.df is not None:
-            df_ref = hybrid_engine.bm25_engine.df
-            has_id = 'book_id' in df_ref.columns
-            desc_by_id = df_ref.set_index('book_id')['description'].to_dict() if has_id and 'description' in df_ref.columns else {}
-            ratings_by_id = df_ref.set_index('book_id')['ratings_count'].to_dict() if has_id and 'ratings_count' in df_ref.columns else {}
-            year_by_id = df_ref.set_index('book_id')['published_year'].to_dict() if has_id and 'published_year' in df_ref.columns else {}
-            for c in candidates:
-                bid = c.get('book_id')
-                if not c.get('description') and bid in desc_by_id:
-                    val = desc_by_id[bid]
-                    if pd.notna(val) and str(val).strip():
-                        c['description'] = str(val).strip()
-                if c.get('ratings_count') is None and bid in ratings_by_id:
-                    r_val = ratings_by_id[bid]
-                    if pd.notna(r_val):
-                        c['ratings_count'] = int(float(r_val))
-                if c.get('published_year') is None and bid in year_by_id:
-                    y_val = year_by_id[bid]
-                    if pd.notna(y_val):
-                        c['published_year'] = int(float(y_val))
-
-        # Stage 2: Neural Cross-Encoder Reranking + Optional My Shelf Personalization
         df_ref = hybrid_engine.bm25_engine.df if hybrid_engine.bm25_engine else None
-        taste_vec = _build_shelf_taste_vector(req.shelf_titles, df_ref, hybrid_engine.vector_engine)
+        _hydrate_books_from_df(candidates, df_ref)
 
+        # Stage 2: Neural Cross-Encoder Reranking
         if req.rerank:
-            rerank_k = min(len(candidates), max(req.top_k * 2, 12)) if taste_vec is not None else req.top_k
-            ranked_books = reranker.rerank(req.query, candidates, top_k=rerank_k)
+            final_books = reranker.rerank(req.query, candidates, top_k=req.top_k)
         else:
-            ranked_books = candidates[: max(req.top_k * 2, 12) if taste_vec is not None else req.top_k]
-
-        if taste_vec is not None and req.shelf_titles:
-            final_books = _apply_shelf_personalization(
-                ranked_books, taste_vec, req.shelf_titles, req.query, hybrid_engine.vector_engine, req.top_k
-            )
-        else:
-            final_books = ranked_books[:req.top_k]
+            final_books = candidates[:req.top_k]
 
         # Stage 3: Attach Explainable AI Rationale
         explained_books = explainer.attach_explanations(req.query, final_books)
@@ -261,7 +279,7 @@ def get_recommendations(req: RecommendationRequest):
             query=req.query,
             total_results=len(formatted_recommendations),
             latency_ms=elapsed_ms,
-            personalized=taste_vec is not None,
+            personalized=False,
             recommendations=formatted_recommendations
         )
     except Exception as e:
@@ -269,6 +287,53 @@ def get_recommendations(req: RecommendationRequest):
         print("❌ Error in recommendation pipeline:")
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Recommendation engine error: {str(e)}")
+
+
+@app.post("/api/recommend-for-shelf", response_model=RecommendationResponse)
+def get_shelf_recommendations(req: ShelfRecommendationRequest):
+    """
+    Return Top-K personalized book recommendations based on the user's saved shelf taste vector.
+    """
+    if not hybrid_engine or not synopsis_enricher:
+        raise HTTPException(status_code=503, detail="Models are still loading into memory.")
+
+    start_time = time.time()
+    try:
+        df_ref = hybrid_engine.bm25_engine.df if hybrid_engine.bm25_engine else None
+        picks = _get_shelf_recommendations(
+            req.shelf_titles,
+            df_ref,
+            hybrid_engine.vector_engine,
+            top_k=req.top_k,
+        )
+        elapsed_ms = round((time.time() - start_time) * 1000, 2)
+        formatted = [
+            BookResponse(
+                book_id=b.get('book_id'),
+                title=b.get('title', 'Unknown Title'),
+                authors=b.get('authors', 'Unknown Author'),
+                published_year=int(b['published_year']) if b.get('published_year') is not None and str(b.get('published_year')).strip() != '' else None,
+                genres=b.get('genres', 'Fiction'),
+                average_rating=float(b.get('average_rating', 4.0)),
+                ratings_count=int(float(b['ratings_count'])) if b.get('ratings_count') is not None and str(b.get('ratings_count')).strip() != '' else None,
+                description=synopsis_enricher.get_synopsis(b),
+                image_url=b.get('image_url'),
+                ai_explanation=b.get('ai_explanation')
+            )
+            for b in picks
+        ]
+        return RecommendationResponse(
+            query="Your Shelf",
+            total_results=len(formatted),
+            latency_ms=elapsed_ms,
+            personalized=len(formatted) > 0,
+            recommendations=formatted
+        )
+    except Exception as e:
+        import traceback
+        print("❌ Error in shelf recommendation pipeline:")
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Shelf recommendation error: {str(e)}")
 
 @app.get("/api/authors/popular")
 def get_popular_authors(q: Optional[str] = None, limit: int = 80):

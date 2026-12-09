@@ -467,7 +467,8 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [latency, setLatency] = useState(null)
-  const [isPersonalized, setIsPersonalized] = useState(false)
+  const [shelfTailoredBooks, setShelfTailoredBooks] = useState([])
+  const [shelfTailoredLoading, setShelfTailoredLoading] = useState(false)
   const [backendOnline, setBackendOnline] = useState(false)
 
   // 1. My Reading Shelf (LocalStorage Persistence)
@@ -2166,6 +2167,171 @@ function App() {
     return () => clearTimeout(timer)
   }, [authorSearchQuery, currentPage])
 
+  useEffect(() => {
+    const titles = savedBooks.map((b) => b.title).filter(Boolean)
+    if (titles.length === 0) {
+      setShelfTailoredBooks([])
+      return
+    }
+    let cancelled = false
+    const fetchShelfPicks = async () => {
+      setShelfTailoredLoading(true)
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/recommend-for-shelf`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ shelf_titles: titles, top_k: 5 })
+        })
+        if (!res.ok) return
+        const data = await res.json()
+        if (!cancelled) {
+          setShelfTailoredBooks(data.recommendations || [])
+        }
+      } catch (err) {
+        console.error('Failed to fetch shelf-tailored picks:', err)
+      } finally {
+        if (!cancelled) setShelfTailoredLoading(false)
+      }
+    }
+    fetchShelfPicks()
+    return () => { cancelled = true }
+  }, [savedBooks])
+
+  const renderEditorialBookCard = (book, idx, keyPrefix = 'rec') => {
+    const saved = isBookSaved(book)
+    const boxKey = `${keyPrefix}_${book.book_id || book.title}`
+    return (
+      <div
+        key={`${keyPrefix}_${book.book_id || idx}`}
+        className="book-card-atelier"
+      >
+        {/* Top Cover Image */}
+        <div className="card-top-cover-wrap">
+          {book.image_url ? (
+            <img
+              src={book.image_url}
+              alt={book.title}
+              className="card-cover-image"
+              onError={(e) => {
+                e.target.style.display = 'none';
+                e.target.nextSibling.style.display = 'flex';
+              }}
+            />
+          ) : null}
+          <div
+            className="card-cover-fallback"
+            style={{ display: book.image_url ? 'none' : 'flex' }}
+          >
+            {book.title}
+          </div>
+        </div>
+
+        {/* Body Content */}
+        <div className="card-body-atelier">
+          <h3 className="card-book-title">{book.title}</h3>
+          <div className="card-book-author">
+            By {book.authors || 'Unknown Author'}
+            {book.published_year ? ` · Published ${book.published_year}` : ''}
+          </div>
+
+          {book.genres && (
+            <div className="card-genres-row">
+              {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 3).map((g, gIdx) => (
+                <span
+                  key={gIdx}
+                  style={{
+                    fontSize: '0.74rem',
+                    fontWeight: 700,
+                    color: '#FFFFFF',
+                    background: 'var(--forest-deep)',
+                    padding: '0.26rem 0.78rem',
+                    borderRadius: '9999px',
+                    letterSpacing: '0.02em',
+                    boxShadow: '0 2px 8px rgba(18, 18, 18, 0.14)'
+                  }}
+                >
+                  {g}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <BookRatingBadge rating={book.average_rating} count={book.ratings_count} />
+
+          {/* Dual Side-by-Side Information Boxes with Inline More/Less */}
+          <div className="card-dual-boxes-row">
+            {book.description && (
+              <div className="curator-note-card synopsis-box">
+                <div className="curator-box-header">Book Synopsis</div>
+                <div className={`curator-note-text ${expandedBoxes[`${boxKey}_synopsis`] ? 'expanded' : ''}`}>
+                  {book.description}
+                </div>
+                {book.description.length > 170 && (
+                  <button
+                    className="btn-read-more-toggle"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      toggleBoxExpand(`${boxKey}_synopsis`)
+                    }}
+                  >
+                    {expandedBoxes[`${boxKey}_synopsis`] ? 'Show Less ▴' : 'Read More ▾'}
+                  </button>
+                )}
+              </div>
+            )}
+
+            {book.ai_explanation && (
+              <div className="curator-note-card rationale-box">
+                <div className="curator-box-header">Why This Was Picked For You</div>
+                <div className={`curator-note-text ${expandedBoxes[`${boxKey}_rationale`] ? 'expanded' : ''}`}>
+                  {book.ai_explanation}
+                </div>
+                {book.ai_explanation.length > 170 && (
+                  <button
+                    className="btn-read-more-toggle"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      toggleBoxExpand(`${boxKey}_rationale`)
+                    }}
+                  >
+                    {expandedBoxes[`${boxKey}_rationale`] ? 'Show Less ▴' : 'Read More ▾'}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Inline Card Action Buttons */}
+          <div className="card-actions-row">
+            <ShelfSaveButton
+              book={book}
+              saved={saved}
+              onToggle={toggleSaveBook}
+            />
+
+            <button
+              className="btn-card-action btn-discover-more"
+              onClick={(e) => {
+                e.stopPropagation()
+                const nextQ = `books like ${book.title}`
+                setQuery(nextQ)
+                handleSearch(nextQ)
+              }}
+            >
+              Discover More Like This
+            </button>
+          </div>
+
+          <BookCardFooter
+            book={book}
+            userRating={userBookRatings[getBookKey(book)] || 0}
+            onRate={handleRateBook}
+          />
+        </div>
+      </div>
+    )
+  }
+
   const handleSearch = async (searchQuery = query) => {
     const trimmed = searchQuery.trim()
     if (!trimmed) return
@@ -2192,8 +2358,7 @@ function App() {
         body: JSON.stringify({
           query: trimmed,
           top_k: Number(topK),
-          rerank: rerank,
-          shelf_titles: savedBooks.map((b) => b.title).filter(Boolean)
+          rerank: rerank
         })
       })
 
@@ -2202,13 +2367,9 @@ function App() {
       }
 
       const data = await response.json()
-      const recs = data.recommendations || []
-      const sortedRecommendations = data.personalized
-        ? recs
-        : recs.slice().sort((a, b) => (Number(b.average_rating) || 0) - (Number(a.average_rating) || 0))
+      const sortedRecommendations = (data.recommendations || []).slice().sort((a, b) => (Number(b.average_rating) || 0) - (Number(a.average_rating) || 0))
       setBooks(sortedRecommendations)
       setLatency(data.latency_ms)
-      setIsPersonalized(Boolean(data.personalized))
     } catch (err) {
       setError("Unable to connect to ShelfKnows AI Engine. Please check your connection or try again in a moment.")
       console.error(err)
@@ -2858,7 +3019,7 @@ function App() {
               <>
                 <div className="section-editorial-header">
                   <div className="section-kicker">
-                    {isPersonalized ? 'Curated for You · Tailored to Your Shelf' : 'Curated for You'}
+                    Curated for You
                   </div>
                   <h2 className="section-title-serif">
                     {query ? (
@@ -2911,141 +3072,7 @@ function App() {
 
                 {!loading && !error && books.length > 0 && (
                   <div className="books-editorial-grid">
-                    {books.map((book, idx) => {
-                      const saved = isBookSaved(book)
-                      return (
-                        <div
-                          key={book.book_id || idx}
-                          className="book-card-atelier"
-                        >
-                          {/* Top Cover Image */}
-                          <div className="card-top-cover-wrap">
-                            {book.image_url ? (
-                              <img
-                                src={book.image_url}
-                                alt={book.title}
-                                className="card-cover-image"
-                                onError={(e) => {
-                                  e.target.style.display = 'none';
-                                  e.target.nextSibling.style.display = 'flex';
-                                }}
-                              />
-                            ) : null}
-                            <div
-                              className="card-cover-fallback"
-                              style={{ display: book.image_url ? 'none' : 'flex' }}
-                            >
-                              {book.title}
-                            </div>
-                          </div>
-
-                          {/* Body Content */}
-                          <div className="card-body-atelier">
-                            <h3 className="card-book-title">{book.title}</h3>
-                            <div className="card-book-author">
-                              By {book.authors || 'Unknown Author'}
-                              {book.published_year ? ` · Published ${book.published_year}` : ''}
-                            </div>
-
-                            {book.genres && (
-                              <div className="card-genres-row">
-                                {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 3).map((g, idx) => (
-                                  <span
-                                    key={idx}
-                                    style={{
-                                      fontSize: '0.74rem',
-                                      fontWeight: 700,
-                                      color: '#FFFFFF',
-                                      background: 'var(--forest-deep)',
-                                      padding: '0.26rem 0.78rem',
-                                      borderRadius: '9999px',
-                                      letterSpacing: '0.02em',
-                                      boxShadow: '0 2px 8px rgba(18, 18, 18, 0.14)'
-                                    }}
-                                  >
-                                    {g}
-                                  </span>
-                                ))}
-                              </div>
-                            )}
-
-                            <BookRatingBadge rating={book.average_rating} count={book.ratings_count} />
-
-                            {/* Dual Side-by-Side Information Boxes with Inline More/Less */}
-                            <div className="card-dual-boxes-row">
-                              {book.description && (
-                                <div className="curator-note-card synopsis-box">
-                                  <div className="curator-box-header">Book Synopsis</div>
-                                  <div className={`curator-note-text ${expandedBoxes[`${book.book_id || book.title}_synopsis`] ? 'expanded' : ''}`}>
-                                    {book.description}
-                                  </div>
-                                  {book.description.length > 170 && (
-                                    <button
-                                      className="btn-read-more-toggle"
-                                      onClick={(e) => {
-                                        e.stopPropagation()
-                                        toggleBoxExpand(`${book.book_id || book.title}_synopsis`)
-                                      }}
-                                    >
-                                      {expandedBoxes[`${book.book_id || book.title}_synopsis`] ? 'Show Less ▴' : 'Read More ▾'}
-                                    </button>
-                                  )}
-                                </div>
-                              )}
-
-                              {book.ai_explanation && (
-                                <div className="curator-note-card rationale-box">
-                                  <div className="curator-box-header">Why This Was Picked For You</div>
-                                  <div className={`curator-note-text ${expandedBoxes[`${book.book_id || book.title}_rationale`] ? 'expanded' : ''}`}>
-                                    {book.ai_explanation}
-                                  </div>
-                                  {book.ai_explanation.length > 170 && (
-                                    <button
-                                      className="btn-read-more-toggle"
-                                      onClick={(e) => {
-                                        e.stopPropagation()
-                                        toggleBoxExpand(`${book.book_id || book.title}_rationale`)
-                                      }}
-                                    >
-                                      {expandedBoxes[`${book.book_id || book.title}_rationale`] ? 'Show Less ▴' : 'Read More ▾'}
-                                    </button>
-                                  )}
-                                </div>
-                              )}
-                            </div>
-
-                            {/* Inline Card Action Buttons */}
-                            <div className="card-actions-row">
-                              <ShelfSaveButton
-                                book={book}
-                                saved={saved}
-                                status={getBookReadingStatus(book)}
-                                onToggle={toggleSaveBook}
-                                onSelectStatus={handleSelectReadingStatus}
-                              />
-
-                              <button
-                                className="btn-card-action btn-discover-more"
-                                onClick={(e) => {
-                                  e.stopPropagation()
-                                  const nextQ = `books like ${book.title}`
-                                  setQuery(nextQ)
-                                  handleSearch(nextQ)
-                                }}
-                              >
-                                Discover More Like This
-                              </button>
-                            </div>
-
-                            <BookCardFooter
-                              book={book}
-                              userRating={userBookRatings[getBookKey(book)] || 0}
-                              onRate={handleRateBook}
-                            />
-                          </div>
-                        </div>
-                      )
-                    })}
+                    {books.map((book, idx) => renderEditorialBookCard(book, idx, 'rec'))}
                   </div>
                 )}
               </>
@@ -3108,6 +3135,33 @@ function App() {
             )}
 
           </section>
+
+          {/* 4.5. Curated for You · Tailored to Your Shelf */}
+          {savedBooks.length > 0 && (shelfTailoredLoading || shelfTailoredBooks.length > 0) && (
+            <section className="bestsellers-strip-container" id="shelf-tailored-picks" style={{ paddingBottom: '1rem' }}>
+              <div className="section-wrapper">
+                <div className="section-editorial-header">
+                  <div className="section-kicker">Curated for You · Tailored to Your Shelf</div>
+                  <h2 className="section-title-serif">Top 5 Picks for Your Reading Taste</h2>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.4rem' }}>
+                    Fresh recommendations matched to the themes, moods, and genres of the books saved in Your Shelf.
+                  </p>
+                </div>
+
+                {shelfTailoredLoading && shelfTailoredBooks.length === 0 ? (
+                  <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--text-muted)' }}>
+                    <p style={{ fontFamily: 'var(--font-heading)', fontStyle: 'italic', fontSize: '1.05rem' }}>
+                      Finding books tailored to Your Shelf...
+                    </p>
+                  </div>
+                ) : (
+                  <div className="books-editorial-grid">
+                    {shelfTailoredBooks.map((book, idx) => renderEditorialBookCard(book, idx, 'shelf_tailored'))}
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
 
           {/* 5. Top Rated Recommended Books from Community */}
           <section className="bestsellers-strip-container" id="community-picks-shelf">
