@@ -1592,9 +1592,14 @@ function App() {
     "looking for clarity, purpose, and quiet wisdom"
   ]
 
-  // Top 10 Most Liked Recommendations from The Community
+  // Top 10 Top-Rated Recommendations from The Community
   const mostLikedCommunityBooks = [...communityPosts]
-    .sort((a, b) => (b.likes || 0) - (a.likes || 0))
+    .sort((a, b) => {
+      const rA = userBookRatings[(a.book_title || '').trim().toLowerCase()] || a.average_rating || 0
+      const rB = userBookRatings[(b.book_title || '').trim().toLowerCase()] || b.average_rating || 0
+      if (rB !== rA) return rB - rA
+      return (b.likes || 0) - (a.likes || 0)
+    })
     .slice(0, 10)
 
   // Curated Literary Thoughts for Book Lovers
@@ -2990,13 +2995,13 @@ function App() {
 
           </section>
 
-          {/* 5. Most Liked Recommended Books from Community */}
+          {/* 5. Top Rated Recommended Books from Community */}
           <section className="bestsellers-strip-container" id="community-picks-shelf">
             <div className="section-wrapper">
               <div className="section-editorial-header">
-                <h2 className="section-title-serif">Most Liked Recommended Books from the ShelfKnows Community</h2>
+                <h2 className="section-title-serif">Top Rated Books from the ShelfKnows Community</h2>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.4rem' }}>
-                  The top stories liked and recommended by your fellow readers. Tap 'Discover More Like This' on any book to find similar reads.
+                  The top-rated stories recommended by your fellow readers. Tap 'Discover More Like This' on any book to find similar reads.
                 </p>
               </div>
 
@@ -3131,29 +3136,8 @@ function App() {
                           </div>
                         )}
 
-                        {/* Bottom Action Bar: Likes + Save to My Shelf (Dark Forest) + Discover More Like This */}
+                        {/* Bottom Action Bar: Save to My Shelf + Discover More Like This */}
                         <div className="community-actions-bar" style={{ justifyContent: 'center', gap: '0.8rem', flexWrap: 'wrap' }}>
-                          <span
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.35rem',
-                              background: 'rgba(225, 29, 72, 0.08)',
-                              color: '#E11D48',
-                              padding: '0.52rem 1.05rem',
-                              borderRadius: '9999px',
-                              fontSize: '0.84rem',
-                              fontWeight: 700,
-                              letterSpacing: '0.02em',
-                              whiteSpace: 'nowrap',
-                              cursor: 'default',
-                              userSelect: 'none'
-                            }}
-                          >
-                            <span>❤️</span>
-                            <span>{item.likes || 0} {(item.likes === 1) ? 'Like' : 'Likes'}</span>
-                          </span>
-
                           <button
                             type="button"
                             className={`btn-card-action btn-save-shelf ${saved ? 'saved' : ''}`}
@@ -5314,51 +5298,6 @@ function App() {
 
                     {/* Action Bar */}
                     <div className="community-actions-bar">
-                      <div
-                        className={`community-action-btn ${post.user_liked ? 'liked' : ''}`}
-                        style={{ padding: 0, display: 'inline-flex', alignItems: 'center', userSelect: 'none' }}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => handleToggleLike(post.id)}
-                          title={post.user_liked ? 'Unlike' : 'Like'}
-                          style={{
-                            background: 'none',
-                            border: 'none',
-                            padding: '0.55rem 0.15rem 0.55rem 1.05rem',
-                            cursor: 'pointer',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            color: 'inherit',
-                            fontFamily: 'inherit'
-                          }}
-                        >
-                          <span style={{ fontSize: '0.96rem' }}>{post.user_liked ? '❤️' : '🤍'}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            setShowLikesModal(post)
-                          }}
-                          title="See who liked this"
-                          style={{
-                            background: 'none',
-                            border: 'none',
-                            padding: '0.55rem 1.05rem 0.55rem 0.25rem',
-                            cursor: 'pointer',
-                            color: 'inherit',
-                            fontFamily: 'inherit',
-                            fontSize: '0.86rem',
-                            fontWeight: 600,
-                            display: 'inline-flex',
-                            alignItems: 'center'
-                          }}
-                        >
-                          {post.likes} {post.likes === 1 ? 'Like' : 'Likes'}
-                        </button>
-                      </div>
-
                       <button
                         className="community-action-btn"
                         onClick={() => handleToggleComments(post.id)}
