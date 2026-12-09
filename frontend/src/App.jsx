@@ -530,6 +530,7 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [latency, setLatency] = useState(null)
+  const [isPersonalized, setIsPersonalized] = useState(false)
   const [backendOnline, setBackendOnline] = useState(false)
 
   // 1. My Reading Shelf (LocalStorage Persistence)
@@ -2254,7 +2255,8 @@ function App() {
         body: JSON.stringify({
           query: trimmed,
           top_k: Number(topK),
-          rerank: rerank
+          rerank: rerank,
+          shelf_titles: savedBooks.map((b) => b.title).filter(Boolean)
         })
       })
 
@@ -2263,11 +2265,13 @@ function App() {
       }
 
       const data = await response.json()
-      const sortedRecommendations = (data.recommendations || []).slice().sort((a, b) => {
-        return (Number(b.average_rating) || 0) - (Number(a.average_rating) || 0)
-      })
+      const recs = data.recommendations || []
+      const sortedRecommendations = data.personalized
+        ? recs
+        : recs.slice().sort((a, b) => (Number(b.average_rating) || 0) - (Number(a.average_rating) || 0))
       setBooks(sortedRecommendations)
       setLatency(data.latency_ms)
+      setIsPersonalized(Boolean(data.personalized))
     } catch (err) {
       setError("Unable to connect to ShelfKnows AI Engine. Please check your connection or try again in a moment.")
       console.error(err)
@@ -2916,7 +2920,9 @@ function App() {
             {(books.length > 0 || loading || error || query) && (
               <>
                 <div className="section-editorial-header">
-                  <div className="section-kicker">Curated for You</div>
+                  <div className="section-kicker">
+                    {isPersonalized ? 'Curated for You · Tailored to Your Shelf' : 'Curated for You'}
+                  </div>
                   <h2 className="section-title-serif">
                     {query ? (
                       <>

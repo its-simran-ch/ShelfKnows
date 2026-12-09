@@ -6,6 +6,7 @@ import re
 import html
 import pandas as pd
 from typing import List, Optional
+import numpy as np
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -57,6 +58,7 @@ class RecommendationRequest(BaseModel):
     query: str = Field(..., example="books about space exploration and philosophical depth")
     top_k: int = Field(default=5, ge=1, le=20, example=5)
     rerank: bool = Field(default=True, example=True)
+    shelf_titles: Optional[List[str]] = None
 
 class BookResponse(BaseModel):
     book_id: Optional[int] = None
@@ -74,7 +76,78 @@ class RecommendationResponse(BaseModel):
     query: str
     total_results: int
     latency_ms: float
+    personalized: bool = False
     recommendations: List[BookResponse]
+
+
+def _build_shelf_taste_vector(shelf_titles: Optional[List[str]], df_ref: pd.DataFrame, vector_engine) -> Optional[np.ndarray]:
+    """Compute a normalized mean 384D embedding from the user's saved shelf books."""
+    if not shelf_titles or df_ref is None or vector_engine is None or 'title' not in df_ref.columns:
+        return None
+    wanted = {str(t).strip().lower() for t in shelf_titles if t and str(t).strip()}
+    if not wanted:
+        return None
+
+    def _title_matches(db_title: str) -> bool:
+        t = str(db_title or "").strip().lower()
+        if t in wanted:
+            return True
+        base = t.split(":")[0].split(" (")[0].strip()
+        return base in wanted
+
+    matched_ids = [
+        str(int(row['book_id']))
+        for _, row in df_ref[df_ref['title'].apply(_title_matches)].iterrows()
+        if pd.notna(row.get('book_id'))
+    ]
+    if not matched_ids:
+        return None
+
+    try:
+        res = vector_engine.collection.get(ids=matched_ids[:30], include=["embeddings"])
+        embs = res.get("embeddings")
+        if embs is None or len(embs) == 0:
+            return None
+        vec = np.mean(np.array(embs, dtype=np.float32), axis=0)
+        norm = np.linalg.norm(vec)
+        return vec / norm if norm > 0 else None
+    except Exception:
+        return None
+
+
+def _apply_shelf_personalization(candidates: List[dict], taste_vec: np.ndarray, shelf_titles: List[str], query: str, vector_engine, top_k: int) -> List[dict]:
+    """Softly boost candidates aligned with the reader's shelf taste vector and exclude already-saved titles."""
+    saved_set = {str(t).strip().lower() for t in shelf_titles if t}
+    q_low = str(query or '').strip().lower()
+
+    filtered = [
+        c for c in candidates
+        if str(c.get('title', '')).strip().lower() not in saved_set
+        or str(c.get('title', '')).strip().lower() in q_low
+    ]
+    pool = filtered if len(filtered) >= top_k else candidates
+
+    ids = [str(int(c['book_id'])) for c in pool if c.get('book_id') is not None]
+    emb_map = {}
+    if ids:
+        try:
+            res = vector_engine.collection.get(ids=ids, include=["embeddings"])
+            for bid, emb in zip(res.get("ids") or [], res.get("embeddings") or []):
+                arr = np.array(emb, dtype=np.float32)
+                n = np.linalg.norm(arr)
+                if n > 0:
+                    emb_map[str(bid)] = arr / n
+        except Exception:
+            pass
+
+    for rank_idx, c in enumerate(pool):
+        base_score = float(c.get('rerank_score', 1.0 / (rank_idx + 1)))
+        bid = str(int(c['book_id'])) if c.get('book_id') is not None else None
+        taste_sim = float(np.dot(emb_map[bid], taste_vec)) if bid and bid in emb_map else 0.0
+        c['_personalized_score'] = base_score + (0.35 * taste_sim)
+
+    pool.sort(key=lambda x: x.get('_personalized_score', 0.0), reverse=True)
+    return pool[:top_k]
 
 # --- API Endpoints ---
 
@@ -145,11 +218,22 @@ def get_recommendations(req: RecommendationRequest):
                     if pd.notna(y_val):
                         c['published_year'] = int(float(y_val))
 
-        # Stage 2: Neural Cross-Encoder Reranking (preserve relevance order)
+        # Stage 2: Neural Cross-Encoder Reranking + Optional My Shelf Personalization
+        df_ref = hybrid_engine.bm25_engine.df if hybrid_engine.bm25_engine else None
+        taste_vec = _build_shelf_taste_vector(req.shelf_titles, df_ref, hybrid_engine.vector_engine)
+
         if req.rerank:
-            final_books = reranker.rerank(req.query, candidates, top_k=req.top_k)
+            rerank_k = min(len(candidates), max(req.top_k * 2, 12)) if taste_vec is not None else req.top_k
+            ranked_books = reranker.rerank(req.query, candidates, top_k=rerank_k)
         else:
-            final_books = candidates[:req.top_k]
+            ranked_books = candidates[: max(req.top_k * 2, 12) if taste_vec is not None else req.top_k]
+
+        if taste_vec is not None and req.shelf_titles:
+            final_books = _apply_shelf_personalization(
+                ranked_books, taste_vec, req.shelf_titles, req.query, hybrid_engine.vector_engine, req.top_k
+            )
+        else:
+            final_books = ranked_books[:req.top_k]
 
         # Stage 3: Attach Explainable AI Rationale
         explained_books = explainer.attach_explanations(req.query, final_books)
@@ -177,6 +261,7 @@ def get_recommendations(req: RecommendationRequest):
             query=req.query,
             total_results=len(formatted_recommendations),
             latency_ms=elapsed_ms,
+            personalized=taste_vec is not None,
             recommendations=formatted_recommendations
         )
     except Exception as e:
