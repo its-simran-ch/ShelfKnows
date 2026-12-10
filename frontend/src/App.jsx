@@ -1390,6 +1390,23 @@ function App() {
 
   const [currentPage, setCurrentPage] = useState(getPageFromHash)
   const [selectedArticleId, setSelectedArticleId] = useState(getInitialArticleId)
+  const [detailBook, setDetailBook] = useState(null)
+  const [detailReturnPage, setDetailReturnPage] = useState('home')
+
+  const openBookDetailPage = (book, returnTo) => {
+    if (!book) return
+    setDetailBook(book)
+    setDetailReturnPage(returnTo || (currentPage === 'book-detail' ? detailReturnPage : currentPage))
+    setCurrentPage('book-detail')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const closeBookDetailPage = () => {
+    const target = detailReturnPage && detailReturnPage !== 'book-detail' ? detailReturnPage : 'home'
+    setCurrentPage(target)
+    setDetailBook(null)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   // Derives from readingRoomArticles and articlesData
   const selectedArticle = selectedArticleId
@@ -2205,14 +2222,18 @@ function App() {
 
   const renderEditorialBookCard = (book, idx, keyPrefix = 'rec') => {
     const saved = isBookSaved(book)
-    const boxKey = `${keyPrefix}_${book.book_id || book.title}`
     return (
       <div
         key={`${keyPrefix}_${book.book_id || idx}`}
         className="book-card-atelier"
       >
         {/* Top Cover Image */}
-        <div className="card-top-cover-wrap">
+        <div
+          className="card-top-cover-wrap"
+          onClick={() => openBookDetailPage(book, 'home')}
+          style={{ cursor: 'pointer' }}
+          title={`View details for ${book.title}`}
+        >
           {book.image_url ? (
             <img
               src={book.image_url}
@@ -2234,7 +2255,13 @@ function App() {
 
         {/* Body Content */}
         <div className="card-body-atelier">
-          <h3 className="card-book-title">{book.title}</h3>
+          <h3
+            className="card-book-title card-book-title-link"
+            onClick={() => openBookDetailPage(book, 'home')}
+            title={`View details for ${book.title}`}
+          >
+            {book.title}
+          </h3>
           <div className="card-book-author">
             <div>By {book.authors || 'Unknown Author'}</div>
             {book.published_year && (
@@ -2244,72 +2271,7 @@ function App() {
             )}
           </div>
 
-          {book.genres && (
-            <div className="card-genres-row">
-              {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 3).map((g, gIdx) => (
-                <span
-                  key={gIdx}
-                  style={{
-                    fontSize: '0.74rem',
-                    fontWeight: 700,
-                    color: '#FFFFFF',
-                    background: 'var(--forest-deep)',
-                    padding: '0.26rem 0.78rem',
-                    borderRadius: '9999px',
-                    letterSpacing: '0.02em',
-                    boxShadow: '0 2px 8px rgba(18, 18, 18, 0.14)'
-                  }}
-                >
-                  {g}
-                </span>
-              ))}
-            </div>
-          )}
-
           <BookRatingBadge rating={book.average_rating} count={book.ratings_count} />
-
-          {/* Dual Side-by-Side Information Boxes with Inline More/Less */}
-          <div className="card-dual-boxes-row">
-            {book.description && (
-              <div className="curator-note-card synopsis-box">
-                <div className="curator-box-header">Book Synopsis</div>
-                <div className={`curator-note-text ${expandedBoxes[`${boxKey}_synopsis`] ? 'expanded' : ''}`}>
-                  {book.description}
-                </div>
-                {book.description.length > 170 && (
-                  <button
-                    className="btn-read-more-toggle"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      toggleBoxExpand(`${boxKey}_synopsis`)
-                    }}
-                  >
-                    {expandedBoxes[`${boxKey}_synopsis`] ? 'Show Less ▴' : 'Read More ▾'}
-                  </button>
-                )}
-              </div>
-            )}
-
-            {book.ai_explanation && (
-              <div className="curator-note-card rationale-box">
-                <div className="curator-box-header">Why This Was Picked For You</div>
-                <div className={`curator-note-text ${expandedBoxes[`${boxKey}_rationale`] ? 'expanded' : ''}`}>
-                  {book.ai_explanation}
-                </div>
-                {book.ai_explanation.length > 170 && (
-                  <button
-                    className="btn-read-more-toggle"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      toggleBoxExpand(`${boxKey}_rationale`)
-                    }}
-                  >
-                    {expandedBoxes[`${boxKey}_rationale`] ? 'Show Less ▴' : 'Read More ▾'}
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
 
           {/* Inline Card Action Buttons */}
           <div className="card-actions-row">
@@ -3373,6 +3335,183 @@ function App() {
           </section>
         </>
       )}
+
+      {/* ================= PAGE: BOOK DETAIL VIEW ================= */}
+      {currentPage === 'book-detail' && detailBook && (() => {
+        const saved = isBookSaved(detailBook)
+        const links = getBookExternalLinks(detailBook.title, detailBook.authors)
+        const ratingNum = detailBook.average_rating ? Number(detailBook.average_rating) : 4.0
+        const filledStars = Math.round(ratingNum)
+        const userRating = userBookRatings[getBookKey(detailBook)] || 0
+        const genreList = detailBook.genres
+          ? String(detailBook.genres).split(',').map((g) => g.trim()).filter(Boolean)
+          : []
+        const synopsisText = detailBook.description || 'Detailed synopsis available in the catalog edition.'
+        const isSynopsisExpanded = expandedBoxes['detail_page_synopsis']
+
+        return (
+          <main className="book-detail-page-shell">
+            <div className="book-detail-page-inner">
+              <button
+                type="button"
+                className="book-detail-back-btn"
+                onClick={closeBookDetailPage}
+              >
+                ← Back
+              </button>
+
+              <div className="book-detail-layout">
+                {/* Left Column: Cover + Primary Actions + Rate This Book */}
+                <aside className="book-detail-left-col">
+                  <div className="book-detail-cover-frame">
+                    {detailBook.image_url ? (
+                      <img
+                        src={detailBook.image_url}
+                        alt={detailBook.title}
+                        className="book-detail-cover-img"
+                        onError={(e) => {
+                          e.target.style.display = 'none';
+                          e.target.nextSibling.style.display = 'flex';
+                        }}
+                      />
+                    ) : null}
+                    <div
+                      className="book-detail-cover-fallback"
+                      style={{ display: detailBook.image_url ? 'none' : 'flex' }}
+                    >
+                      {detailBook.title}
+                    </div>
+                  </div>
+
+                  <div className="book-detail-left-actions">
+                    <button
+                      type="button"
+                      className={`book-detail-primary-btn ${saved ? 'saved' : ''}`}
+                      onClick={(e) => toggleSaveBook(detailBook, e)}
+                    >
+                      {saved ? '★ Saved to Your Shelf' : '☆ Save to My Shelf'}
+                    </button>
+
+                    <a
+                      href={links.amazon}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="book-detail-secondary-btn"
+                    >
+                      Get This Book: Amazon ↗
+                    </a>
+
+                    <button
+                      type="button"
+                      className="book-detail-secondary-btn"
+                      onClick={() => {
+                        const nextQ = `books like ${detailBook.title}`
+                        setQuery(nextQ)
+                        setDetailBook(null)
+                        navigateTo('home')
+                        handleSearch(nextQ)
+                      }}
+                    >
+                      Discover More Like This
+                    </button>
+                  </div>
+
+                  <div className="book-detail-rate-box">
+                    <div className="book-detail-rate-stars">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          className={`book-rate-star-btn ${star <= userRating ? 'filled' : ''}`}
+                          style={{ fontSize: '1.35rem' }}
+                          onClick={() => handleRateBook(detailBook, star)}
+                          title={`Rate ${star} out of 5`}
+                          aria-label={`Rate ${star} out of 5`}
+                        >
+                          {star <= userRating ? '★' : '☆'}
+                        </button>
+                      ))}
+                    </div>
+                    <span className="book-detail-rate-label">
+                      {userRating ? `Your rating: ${userRating}/5` : 'Rate this book'}
+                    </span>
+                  </div>
+                </aside>
+
+                {/* Right Column: Title, Author, Ratings, Synopsis, Why Picked, Genres, Published Year */}
+                <section className="book-detail-right-col">
+                  <h1 className="book-detail-title">{detailBook.title}</h1>
+                  <div className="book-detail-author">
+                    By {detailBook.authors || 'Unknown Author'}
+                  </div>
+
+                  <div className="book-detail-rating-row">
+                    <div className="book-detail-stars-visual" aria-label={`Rated ${ratingNum.toFixed(2)} out of 5`}>
+                      {[1, 2, 3, 4, 5].map((idx) => (
+                        <span
+                          key={idx}
+                          className={idx <= filledStars ? 'book-detail-star-filled' : 'book-detail-star-empty'}
+                        >
+                          ★
+                        </span>
+                      ))}
+                    </div>
+                    <span className="book-detail-rating-score">{ratingNum.toFixed(2)}</span>
+                    {detailBook.ratings_count ? (
+                      <span className="book-detail-rating-count">
+                        ({Number(detailBook.ratings_count).toLocaleString()} ratings)
+                      </span>
+                    ) : null}
+                  </div>
+
+                  {detailBook.published_year && (
+                    <div className="book-detail-published">
+                      Published in {detailBook.published_year}
+                    </div>
+                  )}
+
+                  {genreList.length > 0 && (
+                    <div className="book-detail-genres-wrap">
+                      <span className="book-detail-genres-label">Genres</span>
+                      <div className="book-detail-genres-list">
+                        {genreList.map((g, gIdx) => (
+                          <span key={gIdx} className="book-detail-genre-tag">
+                            {g}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="book-detail-section-block">
+                    <h2 className="book-detail-section-heading">Book Synopsis</h2>
+                    <p className={`book-detail-synopsis-text ${isSynopsisExpanded ? 'expanded' : ''}`}>
+                      {synopsisText}
+                    </p>
+                    {synopsisText.length > 360 && (
+                      <button
+                        type="button"
+                        className="btn-read-more-toggle"
+                        style={{ marginTop: '0.45rem' }}
+                        onClick={() => toggleBoxExpand('detail_page_synopsis')}
+                      >
+                        {isSynopsisExpanded ? 'Show Less ▴' : 'Show more ▾'}
+                      </button>
+                    )}
+                  </div>
+
+                  {detailBook.ai_explanation && (
+                    <div className="book-detail-why-card">
+                      <h2 className="book-detail-section-heading">Why This Was Picked For You</h2>
+                      <p className="book-detail-why-text">{detailBook.ai_explanation}</p>
+                    </div>
+                  )}
+                </section>
+              </div>
+            </div>
+          </main>
+        )
+      })()}
 
       {/* ================= PAGE: AUTHORS DIRECTORY & BOOKS ================= */}
       {currentPage === 'authors' && (
