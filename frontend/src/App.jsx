@@ -3422,6 +3422,13 @@ function App() {
                       {userRating ? `Your rating: ${userRating}/5` : 'Rate this book'}
                     </span>
                   </div>
+
+                  <div className="book-external-links-row" style={{ justifyContent: 'center', marginTop: '0.35rem' }}>
+                    <span className="book-external-label">Get this book:</span>
+                    <a href={links.amazon} target="_blank" rel="noopener noreferrer" className="book-ext-link">
+                      Amazon ↗
+                    </a>
+                  </div>
                 </aside>
 
                 {/* Right Column: Title, Author, Ratings, Synopsis, Why Picked, Genres, Published Year */}
@@ -3513,15 +3520,6 @@ function App() {
                     >
                       Discover More Like This
                     </button>
-                  </div>
-
-                  <div className="book-card-footer-meta" style={{ justifyContent: 'flex-end' }}>
-                    <div className="book-external-links-row">
-                      <span className="book-external-label">Get this book:</span>
-                      <a href={links.amazon} target="_blank" rel="noopener noreferrer" className="book-ext-link">
-                        Amazon ↗
-                      </a>
-                    </div>
                   </div>
                 </section>
               </div>
