@@ -2235,14 +2235,14 @@ function App() {
         {/* Body Content */}
         <div className="card-body-atelier">
           <h3 className="card-book-title">{book.title}</h3>
-          <div className="card-book-author" style={book.published_year ? { marginBottom: '0.2rem' } : undefined}>
-            By {book.authors || 'Unknown Author'}
+          <div className="card-book-author">
+            <div>By {book.authors || 'Unknown Author'}</div>
+            {book.published_year && (
+              <div style={{ fontSize: '0.84rem', fontWeight: 500, marginTop: '0.22rem' }}>
+                Published in {book.published_year}
+              </div>
+            )}
           </div>
-          {book.published_year && (
-            <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginBottom: '0.75rem', fontWeight: 500 }}>
-              Published {book.published_year}
-            </div>
-          )}
 
           {book.genres && (
             <div className="card-genres-row">
@@ -3606,14 +3606,14 @@ function App() {
                             {/* Right Body Content */}
                             <div className="card-body-atelier">
                               <h3 className="card-book-title">{book.title}</h3>
-                              <div className="card-book-author" style={book.published_year ? { marginBottom: '0.2rem' } : undefined}>
-                                By {book.authors || selectedAuthor}
+                              <div className="card-book-author">
+                                <div>By {book.authors || selectedAuthor}</div>
+                                {book.published_year && (
+                                  <div style={{ fontSize: '0.84rem', fontWeight: 500, marginTop: '0.22rem' }}>
+                                    Published in {book.published_year}
+                                  </div>
+                                )}
                               </div>
-                              {book.published_year && (
-                                <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginBottom: '0.75rem', fontWeight: 500 }}>
-                                  Published {book.published_year}
-                                </div>
-                              )}
 
                               {book.genres && (
                                 <div className="card-genres-row">
