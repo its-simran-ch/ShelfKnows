@@ -2269,9 +2269,28 @@ function App() {
                 Published in {book.published_year}
               </div>
             )}
+            {(() => {
+              const ratingNum = book.average_rating ? Number(book.average_rating) : 4.0
+              const filled = Math.round(ratingNum)
+              return (
+                <div className="book-inline-rating-row">
+                  <span className="book-inline-stars" aria-label={`Rated ${ratingNum.toFixed(2)} out of 5`}>
+                    {[1, 2, 3, 4, 5].map((i) => (
+                      <span key={i} className={i <= filled ? 'book-detail-star-filled' : 'book-detail-star-empty'}>
+                        ★
+                      </span>
+                    ))}
+                  </span>
+                  <span className="book-inline-rating-score">{ratingNum.toFixed(2)}</span>
+                  {book.ratings_count ? (
+                    <span className="book-inline-rating-count">
+                      ({Number(book.ratings_count).toLocaleString()} ratings)
+                    </span>
+                  ) : null}
+                </div>
+              )
+            })()}
           </div>
-
-          <BookRatingBadge rating={book.average_rating} count={book.ratings_count} />
 
           {/* Inline Card Action Buttons */}
           <div className="card-actions-row">

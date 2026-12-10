@@ -5767,3 +5767,38 @@ select.recommend-input:focus {
     font-size: 1.55rem;
   }
 }
+
+
+/* Inline Rating Row on Home Book Cards (Search & Shelf Tailored) */
+#curated-results-shelf .card-book-title,
+.bestsellers-strip-container .card-book-title {
+  padding-right: 0;
+}
+
+.book-inline-rating-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+
+.book-inline-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.book-inline-rating-score {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.book-inline-rating-count {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
