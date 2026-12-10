@@ -9,3 +9,4 @@ chromadb==0.5.3
 rank-bm25==0.2.2
 gradio>=4.40.0
 spaces
+requests>=2.31.0

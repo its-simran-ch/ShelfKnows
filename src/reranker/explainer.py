@@ -1,13 +1,35 @@
 import sys
 import os
 import re
+import json
+import requests
 
 # Ensure project root is in path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 
 class RecommendationExplainer:
     def __init__(self):
+        self.api_key = self._load_api_key()
         print("Recommendation Explainer initialized with Dynamic Book-Specific Intelligence.")
+
+    def _load_api_key(self):
+        key = os.getenv("GEMINI_API_KEY")
+        if key:
+            return key.strip()
+        env_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.env"))
+        if os.path.exists(env_path):
+            with open(env_path, "r", encoding="utf-8") as f:
+                for line in f:
+                    if line.strip().startswith("GEMINI_API_KEY="):
+                        return line.strip().split("=", 1)[1].strip().strip('"\'')
+        return None
+
+
+
+
+
+
+
 
     def _extract_motifs(self, text):
         t = str(text).lower()
@@ -209,12 +231,64 @@ class RecommendationExplainer:
 
         return templates[index % len(templates)]
 
+    def _generate_with_gemini(self, query, books):
+        if not self.api_key or not books:
+            return None
+
+        book_items = [
+            {
+                "index": idx,
+                "title": b.get("title", ""),
+                "authors": b.get("authors", "Unknown Author"),
+                "genres": b.get("genres", ""),
+                "synopsis": str(b.get("description") or "")[:400],
+            }
+            for idx, b in enumerate(books)
+        ]
+
+        prompt = (
+            f"You are a warm, helpful book curator for ShelfKnows.\n"
+            f"User searched for: \"{query}\"\n\n"
+            f"Books:\n{json.dumps(book_items, ensure_ascii=False)}\n\n"
+            "For each book in order, write 2-3 short, natural, easy-English sentences explaining "
+            "specifically WHY this book fits the user's query based on its synopsis and themes. "
+            "Do NOT use robotic template openers like 'A natural match for your query' or 'Connects to your search'. "
+            "Do NOT mention star ratings. "
+            "Return ONLY a JSON array of strings, one string per book in the exact same order."
+        )
+
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={self.api_key}"
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "temperature": 0.6,
+            },
+        }
+
+        try:
+            resp = requests.post(url, json=payload, timeout=12)
+            resp.raise_for_status()
+            data = resp.json()
+            raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+            reasons = json.loads(raw_text)
+            if isinstance(reasons, list) and len(reasons) == len(books):
+                return [str(r).strip() for r in reasons]
+        except Exception as e:
+            print(f"Gemini explanation fallback triggered: {e}")
+        return None
+
+
     def attach_explanations(self, query, books):
         """
         Attaches personalized explanation strings to a list of recommended books.
         """
+        gemini_reasons = self._generate_with_gemini(query, books)
         for idx, book in enumerate(books):
-            book['ai_explanation'] = self.explain(query, book, index=idx)
+            if gemini_reasons and gemini_reasons[idx]:
+                book['ai_explanation'] = gemini_reasons[idx]
+            else:
+                book['ai_explanation'] = self.explain(query, book, index=idx)
         return books
 
     def attach_genre_explanations(self, books, genre_name="All Genres"):
