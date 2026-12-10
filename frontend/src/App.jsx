@@ -3402,39 +3402,6 @@ function App() {
                     </div>
                   </div>
 
-                  <div className="book-detail-left-actions">
-                    <button
-                      type="button"
-                      className={`book-detail-primary-btn ${saved ? 'saved' : ''}`}
-                      onClick={(e) => toggleSaveBook(detailBook, e)}
-                    >
-                      {saved ? '★ Saved to Your Shelf' : '☆ Save to My Shelf'}
-                    </button>
-
-                    <a
-                      href={links.amazon}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="book-detail-secondary-btn"
-                    >
-                      Get This Book: Amazon ↗
-                    </a>
-
-                    <button
-                      type="button"
-                      className="book-detail-secondary-btn"
-                      onClick={() => {
-                        const nextQ = `books like ${detailBook.title}`
-                        setQuery(nextQ)
-                        setDetailBook(null)
-                        navigateTo('home')
-                        handleSearch(nextQ)
-                      }}
-                    >
-                      Discover More Like This
-                    </button>
-                  </div>
-
                   <div className="book-detail-rate-box">
                     <div className="book-detail-rate-stars">
                       {[1, 2, 3, 4, 5].map((star) => (
@@ -3525,6 +3492,37 @@ function App() {
                       <p className="book-detail-why-text">{detailBook.ai_explanation}</p>
                     </div>
                   )}
+
+                  <div className="card-actions-row" style={{ marginTop: '1.6rem' }}>
+                    <ShelfSaveButton
+                      book={detailBook}
+                      saved={saved}
+                      onToggle={toggleSaveBook}
+                    />
+
+                    <button
+                      type="button"
+                      className="btn-card-action btn-discover-more"
+                      onClick={() => {
+                        const nextQ = `books like ${detailBook.title}`
+                        setQuery(nextQ)
+                        setDetailBook(null)
+                        navigateTo('home')
+                        handleSearch(nextQ)
+                      }}
+                    >
+                      Discover More Like This
+                    </button>
+                  </div>
+
+                  <div className="book-card-footer-meta" style={{ justifyContent: 'flex-end' }}>
+                    <div className="book-external-links-row">
+                      <span className="book-external-label">Get this book:</span>
+                      <a href={links.amazon} target="_blank" rel="noopener noreferrer" className="book-ext-link">
+                        Amazon ↗
+                      </a>
+                    </div>
+                  </div>
                 </section>
               </div>
             </div>
