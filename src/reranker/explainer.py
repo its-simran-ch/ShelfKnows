@@ -59,48 +59,48 @@ class RecommendationExplainer:
 
         if is_comic:
             angle = "delivers an imaginative and playful perspective with heartwarming whimsy and gentle existential humor"
-            highlight = f"a beloved creative masterpiece holding a rare {rating:.2f}★ rating"
+            highlight = "a beloved creative favorite among readers"
         elif "academy" in b_motifs or ("academy" in shared):
             angle = "explores the perils of forbidden lore and institutional rivalries within an immersive scholarly backdrop"
-            highlight = f"praised by {genre.lower()} readers for intense pacing ({rating:.2f}★)"
+            highlight = f"praised by {genre.lower()} readers for intense pacing"
         elif "darkness" in b_motifs or ("darkness" in shared):
             angle = "delves into shadowy supernatural tensions and secretive forces, matching your craving for dark atmospheric suspense"
-            highlight = f"celebrated for its brooding ambiance and {rating:.2f}★ community rating"
+            highlight = "celebrated for its brooding ambiance and depth"
         elif "secrets" in b_motifs or ("secrets" in shared) or ("secrets" in q_motifs and genre == "Mystery & Crime Thriller"):
             angle = "unravels complex layers of deception, hidden motives, and psychological intrigue that keep readers guessing"
-            highlight = f"a masterful puzzle backed by a solid {rating:.2f}★ reader rating"
+            highlight = "a masterful puzzle praised by mystery readers"
         elif "survival" in b_motifs or "rebellion" in b_motifs or ("survival" in shared or "rebellion" in shared):
             angle = "plunges straight into brutal survival dilemmas and fierce resistance against oppressive authority"
-            highlight = f"a gripping page-turner with an impressive {rating:.2f}★ community rating"
+            highlight = "a gripping page-turner loved by readers"
         elif "cosmic" in b_motifs or ("cosmic" in shared) or ("cosmic" in q_motifs and genre == "Sci-Fi & Dystopian"):
             angle = "expands on speculative futurism and technological marvels, exploring the far reaches of human and cosmic horizons"
-            highlight = f"acclaimed for imaginative scope and compelling world-building ({rating:.2f}★)"
+            highlight = "acclaimed for imaginative scope and compelling world-building"
         elif "growth" in b_motifs or ("growth" in shared) or genre == "Business & Self-Help":
             angle = "provides transformative cognitive frameworks and practical principles to re-engineer habits and decision-making"
-            highlight = f"widely recommended across reading circles with a {rating:.2f}★ rating"
+            highlight = "widely recommended across reading circles"
         elif "romance" in b_motifs or ("romance" in shared) or genre == "Romance & Drama":
             angle = "captures poignant emotional vulnerability and the complex friction of heartfelt interpersonal bonds"
-            highlight = f"cherished for its memorable character chemistry ({rating:.2f}★)"
+            highlight = "cherished for its memorable character chemistry"
         elif "history" in b_motifs or ("history" in shared) or genre == "History & Biography":
             angle = "brings defining historical eras alive through rigorous narrative detail, cultural depth, and intimate character portraits"
-            highlight = f"celebrated for historical authenticity and a {rating:.2f}★ reader score"
+            highlight = "celebrated for historical authenticity and storytelling"
         elif "technology" in b_motifs or ("technology" in shared) or genre == "Technology & AI Science":
             angle = "illuminates computational frontiers, algorithmic breakthroughs, and the evolving relationship between mind and machine"
-            highlight = f"a highly influential technical work with a {rating:.2f}★ rating"
+            highlight = "a highly influential technical read"
         elif "philosophy" in b_motifs or ("philosophy" in shared) or genre == "Classics & Philosophy":
             angle = "invites contemplative meditation on morality, human nature, and timeless questions of meaning"
-            highlight = f"an enduring classic with deep thematic resonance ({rating:.2f}★)"
+            highlight = "an enduring classic with deep thematic resonance"
         elif "magic" in b_motifs or ("magic" in shared) or genre == "Fantasy & Magic":
             angle = "immerses readers in vivid mystical lore, ancient enchantments, and epic fantasy storytelling"
-            highlight = f"a standout high-fantasy journey backed by a {rating:.2f}★ reader score"
+            highlight = "a standout high-fantasy journey"
         else:
             angle = f"stands out in {genre.lower()} for its rich narrative textures, compelling pacing, and distinct authorial voice"
-            highlight = f"supported by an exceptional {rating:.2f}★ community score"
+            highlight = "a compelling favorite among readers"
 
         # Varied sentence structures so adjacent cards never repeat opening patterns
         templates = [
             f"Selected for your interest in '{query}': '{title}' by {authors} {angle} — {highlight}.",
-            f"Connects to your search through {authors}'s distinct {genre.lower()} vision, where '{title}' {angle} ({rating:.2f}★).",
+            f"Connects to your search through {authors}'s distinct {genre.lower()} vision, where '{title}' {angle}.",
             f"A natural match for your query: '{title}' {angle}, earning distinction as {highlight}."
         ]
 
@@ -176,13 +176,13 @@ class RecommendationExplainer:
 
         # Formulate reader acclaim highlight
         if ratings_count >= 1_000_000:
-            acclaim = f"backed by over {round(ratings_count / 1_000_000, 1)}M Goodreads readers with an exceptional {rating:.2f}★ rating"
+            acclaim = f"backed by over {round(ratings_count / 1_000_000, 1)}M readers worldwide"
         elif ratings_count >= 100_000:
-            acclaim = f"cherished across {round(ratings_count / 1_000):,}K+ reader reviews with an impressive {rating:.2f}★ rating"
+            acclaim = f"cherished across {round(ratings_count / 1_000):,}K+ reader reviews"
         elif ratings_count >= 10_000:
-            acclaim = f"praised by {round(ratings_count / 1_000):,}K+ community readers with a distinguished {rating:.2f}★ rating"
+            acclaim = f"praised by {round(ratings_count / 1_000):,}K+ community readers"
         else:
-            acclaim = f"holding an outstanding {rating:.2f}★ rating on Goodreads"
+            acclaim = "loved by readers across reading circles"
 
         # Author string formatting
         author_clean = authors.strip() if authors else ""
@@ -193,17 +193,17 @@ class RecommendationExplainer:
         if is_all:
             templates = [
                 f"Curated as a premier masterwork in {genre_label}: {author_possessive + ' ' if has_author else ''}'{title}' {angle} — {acclaim}.",
-                f"A standout literary landmark: '{title}'{(' by ' + author_clean) if has_author else ''} {angle}. Highly celebrated across Goodreads ({rating:.2f}★).",
+                f"A standout literary landmark: '{title}'{(' by ' + author_clean) if has_author else ''} {angle}. Widely celebrated by readers.",
                 f"Selected for its remarkable storytelling: {author_clean if has_author else 'This work'} {angle}, making '{title}' a defining classic ({acclaim}).",
-                f"Representing the finest storytelling in {genre_label}: '{title}' {angle} ({rating:.2f}★ on Goodreads).",
+                f"Representing the finest storytelling in {genre_label}: '{title}' {angle}.",
                 f"'{title}'{(' by ' + author_clean) if has_author else ''} {angle}. It remains a reader favorite across generations, {acclaim}."
             ]
         else:
             templates = [
                 f"Curated for {genre_label}: {author_possessive + ' ' if has_author else ''}'{title}' {angle} — {acclaim}.",
-                f"A standout selection in {genre_label}: '{title}'{(' by ' + author_clean) if has_author else ''} {angle}. Highly celebrated across Goodreads ({rating:.2f}★).",
+                f"A standout selection in {genre_label}: '{title}'{(' by ' + author_clean) if has_author else ''} {angle}. Widely celebrated by readers.",
                 f"Selected for its narrative brilliance: {author_clean if has_author else 'This work'} {angle}, making '{title}' an indispensable pillar of {genre_label} ({acclaim}).",
-                f"Representing the finest in {genre_label}: '{title}' {angle} ({rating:.2f}★ on Goodreads).",
+                f"Representing the finest in {genre_label}: '{title}' {angle}.",
                 f"'{title}'{(' by ' + author_clean) if has_author else ''} {angle}. It remains a definitive benchmark in {genre_label}, {acclaim}."
             ]
 
