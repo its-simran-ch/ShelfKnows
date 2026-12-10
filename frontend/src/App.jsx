@@ -3494,9 +3494,9 @@ function App() {
                   </div>
 
                   {detailBook.ai_explanation && (
-                    <div className="book-detail-why-card">
+                    <div className="book-detail-section-block">
                       <h2 className="book-detail-section-heading">Why This Was Picked For You</h2>
-                      <p className="book-detail-why-text">{detailBook.ai_explanation}</p>
+                      <p className="book-detail-synopsis-text expanded">{detailBook.ai_explanation}</p>
                     </div>
                   )}
 
