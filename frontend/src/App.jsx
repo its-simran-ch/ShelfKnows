@@ -470,6 +470,9 @@ function App() {
   const [shelfTailoredBooks, setShelfTailoredBooks] = useState([])
   const [shelfTailoredLoading, setShelfTailoredLoading] = useState(false)
   const hasFetchedShelfPicksRef = useRef(false)
+  const [askAiResults, setAskAiResults] = useState({})
+  const [askAiLoadingKey, setAskAiLoadingKey] = useState(null)
+  const [askAiOpenKeys, setAskAiOpenKeys] = useState({})
   const [backendOnline, setBackendOnline] = useState(false)
 
   // 1. My Reading Shelf (LocalStorage Persistence)
@@ -2220,8 +2223,55 @@ function App() {
     return () => { cancelled = true }
   }, [savedBooks])
 
+  const handleAskAiAboutBook = async (book, contextQuery = '') => {
+    const key = getBookKey(book)
+    if (!key) return
+    if (askAiResults[key]) {
+      setAskAiOpenKeys((prev) => ({ ...prev, [key]: !prev[key] }))
+      return
+    }
+    setAskAiLoadingKey(key)
+    setAskAiOpenKeys((prev) => ({ ...prev, [key]: true }))
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/ask-ai`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: book.title || '',
+          authors: book.authors || '',
+          genres: book.genres || '',
+          description: book.description || '',
+          query: contextQuery || query || '',
+          shelf_titles: savedBooks.map((b) => b.title).filter(Boolean)
+        })
+      })
+      if (!res.ok) throw new Error(`Server returned ${res.status}`)
+      const data = await res.json()
+      setAskAiResults((prev) => ({
+        ...prev,
+        [key]: { answer: data.answer, powered_by: data.powered_by }
+      }))
+    } catch (err) {
+      console.error('Ask AI error:', err)
+      setAskAiResults((prev) => ({
+        ...prev,
+        [key]: {
+          answer: `If you enjoy ${(book.genres || 'thoughtful').split(',')[0].trim().toLowerCase()} reads, '${book.title}' is a rewarding pick worth exploring.`,
+          powered_by: 'fallback'
+        }
+      }))
+    } finally {
+      setAskAiLoadingKey((curr) => (curr === key ? null : curr))
+    }
+  }
+
   const renderEditorialBookCard = (book, idx, keyPrefix = 'rec') => {
     const saved = isBookSaved(book)
+    const bookKey = getBookKey(book)
+    const aiState = askAiResults[bookKey]
+    const isAiLoading = askAiLoadingKey === bookKey
+    const isAiOpen = Boolean(askAiOpenKeys[bookKey])
+    const contextHint = keyPrefix === 'shelf_tailored' ? '' : query
     return (
       <div
         key={`${keyPrefix}_${book.book_id || idx}`}
@@ -2311,7 +2361,36 @@ function App() {
             >
               Discover More Like This
             </button>
+
+            <button
+              type="button"
+              className={`btn-card-action btn-ask-ai-pill ${isAiOpen && aiState ? 'active' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                handleAskAiAboutBook(book, contextHint)
+              }}
+              disabled={isAiLoading}
+            >
+              {isAiLoading ? '✨ Thinking...' : '✨ Ask AI: Should I Read This?'}
+            </button>
           </div>
+
+          {isAiOpen && aiState?.answer && (
+            <div className="ask-ai-answer-box" onClick={(e) => e.stopPropagation()}>
+              <div className="ask-ai-answer-header">
+                <span>✨ ShelfKnows AI</span>
+                <button
+                  type="button"
+                  className="ask-ai-close-btn"
+                  onClick={() => setAskAiOpenKeys((prev) => ({ ...prev, [bookKey]: false }))}
+                  aria-label="Close AI answer"
+                >
+                  ✕
+                </button>
+              </div>
+              <p className="ask-ai-answer-text">{aiState.answer}</p>
+            </div>
+          )}
 
           <BookCardFooter
             book={book}
@@ -3493,34 +3572,63 @@ function App() {
                     )}
                   </div>
 
-                  {detailBook.ai_explanation && (
-                    <div className="book-detail-section-block">
-                      <h2 className="book-detail-section-heading">Why This Was Picked For You</h2>
-                      <p className="book-detail-synopsis-text expanded">{detailBook.ai_explanation}</p>
-                    </div>
-                  )}
+                  {(() => {
+                    const dKey = getBookKey(detailBook)
+                    const dAi = askAiResults[dKey]
+                    const isDetailAiLoading = askAiLoadingKey === dKey
+                    const isDetailAiOpen = Boolean(askAiOpenKeys[dKey])
+                    return (
+                      <>
+                        <div className="card-actions-row" style={{ marginTop: '1.6rem' }}>
+                          <ShelfSaveButton
+                            book={detailBook}
+                            saved={saved}
+                            onToggle={toggleSaveBook}
+                          />
 
-                  <div className="card-actions-row" style={{ marginTop: '1.6rem' }}>
-                    <ShelfSaveButton
-                      book={detailBook}
-                      saved={saved}
-                      onToggle={toggleSaveBook}
-                    />
+                          <button
+                            type="button"
+                            className="btn-card-action btn-discover-more"
+                            onClick={() => {
+                              const nextQ = `books like ${detailBook.title}`
+                              setQuery(nextQ)
+                              setDetailBook(null)
+                              navigateTo('home')
+                              handleSearch(nextQ)
+                            }}
+                          >
+                            Discover More Like This
+                          </button>
 
-                    <button
-                      type="button"
-                      className="btn-card-action btn-discover-more"
-                      onClick={() => {
-                        const nextQ = `books like ${detailBook.title}`
-                        setQuery(nextQ)
-                        setDetailBook(null)
-                        navigateTo('home')
-                        handleSearch(nextQ)
-                      }}
-                    >
-                      Discover More Like This
-                    </button>
-                  </div>
+                          <button
+                            type="button"
+                            className={`btn-card-action btn-ask-ai-pill ${isDetailAiOpen && dAi ? 'active' : ''}`}
+                            onClick={() => handleAskAiAboutBook(detailBook, query)}
+                            disabled={isDetailAiLoading}
+                          >
+                            {isDetailAiLoading ? '✨ Thinking...' : '✨ Ask AI: Should I Read This?'}
+                          </button>
+                        </div>
+
+                        {isDetailAiOpen && dAi?.answer && (
+                          <div className="ask-ai-answer-box" style={{ marginTop: '1rem' }}>
+                            <div className="ask-ai-answer-header">
+                              <span>✨ ShelfKnows AI</span>
+                              <button
+                                type="button"
+                                className="ask-ai-close-btn"
+                                onClick={() => setAskAiOpenKeys((prev) => ({ ...prev, [dKey]: false }))}
+                                aria-label="Close AI answer"
+                              >
+                                ✕
+                              </button>
+                            </div>
+                            <p className="ask-ai-answer-text">{dAi.answer}</p>
+                          </div>
+                        )}
+                      </>
+                    )
+                  })()}
                 </section>
               </div>
             </div>

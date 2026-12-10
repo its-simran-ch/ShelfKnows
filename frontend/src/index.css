@@ -5802,3 +5802,70 @@ select.recommend-input:focus {
   font-weight: 500;
   color: var(--text-muted);
 }
+
+
+/* Ask AI: Should I Read This? Button & Response Box */
+.btn-ask-ai-pill {
+  background: linear-gradient(135deg, #1b3b2b 0%, #2b5440 100%);
+  color: #FFFFFF;
+  border: 1.5px solid #1b3b2b;
+}
+
+.btn-ask-ai-pill:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-ask-ai-pill.active {
+  background: var(--gold-ribbon);
+  border-color: var(--gold-ribbon);
+  color: #FFFFFF;
+}
+
+.btn-ask-ai-pill:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.ask-ai-answer-box {
+  order: 5;
+  margin-top: 0.85rem;
+  margin-bottom: 0.35rem;
+  padding: 0.95rem 1.15rem;
+  background: #F6F3EC;
+  border: 1px solid #DFD7C8;
+  border-left: 3.5px solid var(--forest-deep);
+  border-radius: 12px;
+}
+
+.ask-ai-answer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--forest-deep);
+  margin-bottom: 0.35rem;
+}
+
+.ask-ai-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0.1rem 0.3rem;
+}
+
+.ask-ai-close-btn:hover {
+  color: var(--text-dark);
+}
+
+.ask-ai-answer-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-dark);
+}

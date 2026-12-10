@@ -63,6 +63,20 @@ class ShelfRecommendationRequest(BaseModel):
     shelf_titles: List[str] = Field(default_factory=list)
     top_k: int = Field(default=5, ge=1, le=20, example=5)
 
+class AskBookRequest(BaseModel):
+    title: str
+    authors: Optional[str] = ""
+    genres: Optional[str] = ""
+    description: Optional[str] = ""
+    query: Optional[str] = ""
+    shelf_titles: Optional[List[str]] = None
+
+class AskBookResponse(BaseModel):
+    title: str
+    answer: str
+    powered_by: str
+    latency_ms: float
+
 class BookResponse(BaseModel):
     book_id: Optional[int] = None
     title: str
@@ -516,6 +530,32 @@ def get_shelf_recommendations(req: ShelfRecommendationRequest):
         print("❌ Error in shelf recommendation pipeline:")
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Shelf recommendation error: {str(e)}")
+
+
+@app.post("/api/ask-ai", response_model=AskBookResponse)
+def ask_ai_about_book(req: AskBookRequest):
+    """
+    On-demand Gemini LLM endpoint answering 'Should I read this book?' for a specific book.
+    """
+    if not explainer:
+        raise HTTPException(status_code=503, detail="Explainer is still loading into memory.")
+
+    start_time = time.time()
+    answer, powered_by = explainer.ask_about_book(
+        title=req.title,
+        authors=req.authors or "",
+        genres=req.genres or "",
+        description=req.description or "",
+        query=req.query or "",
+        shelf_titles=req.shelf_titles or [],
+    )
+    elapsed_ms = round((time.time() - start_time) * 1000, 2)
+    return AskBookResponse(
+        title=req.title,
+        answer=answer,
+        powered_by=powered_by,
+        latency_ms=elapsed_ms,
+    )
 
 @app.get("/api/authors/popular")
 def get_popular_authors(q: Optional[str] = None, limit: int = 80):

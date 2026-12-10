@@ -247,17 +247,19 @@ class RecommendationExplainer:
         ]
 
         prompt = (
-            f"You are a warm, helpful book curator for ShelfKnows.\n"
-            f"User searched for: \"{query}\"\n\n"
+            f"You are a warm, perceptive book friend at ShelfKnows.\n"
+            f"The reader just searched: \"{query}\"\n\n"
             f"Books:\n{json.dumps(book_items, ensure_ascii=False)}\n\n"
-            "For each book in order, write 2-3 short, natural, easy-English sentences explaining "
-            "specifically WHY this book fits the user's query based on its synopsis and themes. "
-            "Do NOT use robotic template openers like 'A natural match for your query' or 'Connects to your search'. "
-            "Do NOT mention star ratings. "
+            "For each book in order, write 2-3 short, natural, easy-English sentences directly addressing the reader ('you') "
+            "to explain WHY you picked this specific book for what they are feeling or looking for right now.\n"
+            "Rules:\n"
+            "- Explicitly connect the reader's search/mood to the specific perspective, comfort, or insight inside this book.\n"
+            "- Do NOT just summarize the book — explain the personal fit (why this helps or speaks to what they searched).\n"
+            "- Vary how you start each book's explanation; never repeat robotic openers like 'A natural match for your query' or 'Connects to your search'.\n"
+            "- Do NOT mention star ratings.\n"
             "Return ONLY a JSON array of strings, one string per book in the exact same order."
         )
 
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={self.api_key}"
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {
@@ -266,29 +268,80 @@ class RecommendationExplainer:
             },
         }
 
-        try:
-            resp = requests.post(url, json=payload, timeout=12)
-            resp.raise_for_status()
-            data = resp.json()
-            raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
-            reasons = json.loads(raw_text)
-            if isinstance(reasons, list) and len(reasons) == len(books):
-                return [str(r).strip() for r in reasons]
-        except Exception as e:
-            print(f"Gemini explanation fallback triggered: {e}")
+        for model_name in ("gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.1-flash-lite"):
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={self.api_key}"
+            try:
+                resp = requests.post(url, json=payload, timeout=12)
+                resp.raise_for_status()
+                data = resp.json()
+                raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+                reasons = json.loads(raw_text)
+                if isinstance(reasons, list) and len(reasons) == len(books):
+                    return [str(r).strip() for r in reasons]
+            except Exception as e:
+                print(f"Gemini ({model_name}) fallback triggered: {e}")
         return None
 
+
+    def ask_about_book(self, title, authors="", genres="", description="", query="", shelf_titles=None):
+        """
+        On-demand Gemini LLM answer for 'Ask AI: Should I Read This?'.
+        """
+        synopsis = str(description or "").strip()[:700]
+        context_parts = []
+        if query and str(query).strip():
+            context_parts.append(f'The reader searched for: "{str(query).strip()}"')
+        if shelf_titles:
+            titles_str = ", ".join([str(t).strip() for t in shelf_titles[:5] if t])
+            if titles_str:
+                context_parts.append(f"Books already saved in their shelf: {titles_str}")
+        reader_context = "\n".join(context_parts) if context_parts else "The reader is browsing for their next great read."
+
+        prompt = (
+            "You are a warm, honest, perceptive book friend at ShelfKnows.\n"
+            f"{reader_context}\n\n"
+            f"Book: '{title}' by {authors or 'Unknown Author'}\n"
+            f"Genres: {genres or 'General'}\n"
+            f"Synopsis: {synopsis or 'No synopsis provided.'}\n\n"
+            "Answer the reader's question: 'Should I read this book?' in 2-3 short, natural, easy-English sentences.\n"
+            "Rules:\n"
+            "- Speak directly to 'you'.\n"
+            "- Mention what kind of mood, mindset, or reader this book is genuinely best for, based on its content.\n"
+            "- If the reader's search query or saved shelf is provided, connect it naturally.\n"
+            "- Do NOT mention star ratings or use robotic template openers."
+        )
+
+        if self.api_key:
+            payload = {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.65},
+            }
+            for model_name in ("gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.1-flash-lite"):
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={self.api_key}"
+                try:
+                    resp = requests.post(url, json=payload, timeout=12)
+                    resp.raise_for_status()
+                    data = resp.json()
+                    text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    if text:
+                        return text, "gemini"
+                except Exception as e:
+                    print(f"Gemini ({model_name}) ask-ai fallback triggered: {e}")
+
+        # Clean fallback if API key is missing or Gemini is temporarily unavailable
+        genre_hint = str(genres or "thoughtful").split(",")[0].strip().lower()
+        fallback = (
+            f"If you're in the mood for {genre_hint} storytelling, '{title}' by {authors or 'this author'} "
+            "is worth picking up for its engaging perspective and memorable takeaways."
+        )
+        return fallback, "fallback"
 
     def attach_explanations(self, query, books):
         """
         Attaches personalized explanation strings to a list of recommended books.
         """
-        gemini_reasons = self._generate_with_gemini(query, books)
         for idx, book in enumerate(books):
-            if gemini_reasons and gemini_reasons[idx]:
-                book['ai_explanation'] = gemini_reasons[idx]
-            else:
-                book['ai_explanation'] = self.explain(query, book, index=idx)
+            book['ai_explanation'] = self.explain(query, book, index=idx)
         return books
 
     def attach_genre_explanations(self, books, genre_name="All Genres"):
