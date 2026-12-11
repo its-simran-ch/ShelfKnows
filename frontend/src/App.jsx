@@ -3097,10 +3097,10 @@ function App() {
             {(books.length > 0 || loading || error || query) && (
               <>
                 <div className="section-editorial-header">
-                  <div className="section-kicker">
-                    Curated for You
-                  </div>
-                  <h2 className="section-title-serif">
+                  <h2
+                    className="section-title-serif"
+                    style={query ? { fontSize: 'clamp(1.3rem, 2.2vw, 1.8rem)', lineHeight: 1.32 } : undefined}
+                  >
                     {query ? (() => {
                       const rawName = profile?.full_name || user?.user_metadata?.full_name || ''
                       const firstName = rawName.trim().split(/\s+/)[0] || 'there'
