@@ -2433,8 +2433,9 @@ function App() {
     )
   }
 
-  const handleSearch = async (searchQuery = query) => {
+  const handleSearch = async (searchQuery = query, customTopK = topK) => {
     const trimmed = searchQuery.trim()
+    const targetTopK = Number(customTopK) || 5
     if (!trimmed) return
 
     if (currentPage !== 'home') {
@@ -2458,7 +2459,7 @@ function App() {
         },
         body: JSON.stringify({
           query: trimmed,
-          top_k: Number(topK),
+          top_k: targetTopK,
           rerank: rerank
         })
       })
@@ -2472,7 +2473,7 @@ function App() {
       setBooks(sortedRecommendations)
       setLatency(data.latency_ms)
       setLastSearchedQuery(trimmed)
-      setLastSearchedTopK(Number(topK))
+      setLastSearchedTopK(targetTopK)
     } catch (err) {
       setError("Unable to connect to ShelfKnows AI Engine. Please check your connection or try again in a moment.")
       console.error(err)
@@ -3084,7 +3085,13 @@ function App() {
                 <select
                   className="curator-select-dropdown"
                   value={topK}
-                  onChange={(e) => setTopK(e.target.value)}
+                  onChange={(e) => {
+                    const nextTopK = Number(e.target.value)
+                    setTopK(nextTopK)
+                    if (books.length > 0 && lastSearchedQuery) {
+                      handleSearch(lastSearchedQuery, nextTopK)
+                    }
+                  }}
                 >
                   <option value={3}>Top 3</option>
                   <option value={5}>Top 5</option>
