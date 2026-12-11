@@ -3058,7 +3058,7 @@ function App() {
                   justifyContent: 'center',
                   flexWrap: 'wrap',
                   gap: '0.6rem',
-                  margin: '1.1rem auto 1.15rem auto',
+                  margin: '1.1rem auto 1.85rem auto',
                   fontSize: '0.88rem'
                 }}
               >
@@ -3077,7 +3077,7 @@ function App() {
 
               {/* Prompt Inspiration Pills */}
               <div className="prompt-chips-group">
-                <span className="chip-label-subtle">No fancy words needed, you can search something as simple as:</span>
+                <span className="chip-label-subtle" style={{ fontSize: '0.96rem' }}>No fancy words needed, you can search something as simple as:</span>
                 {samplePrompts.map((sample, idx) => (
                   <button
                     key={idx}
