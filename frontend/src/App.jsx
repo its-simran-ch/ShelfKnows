@@ -2213,18 +2213,36 @@ function App() {
     }
     hasFetchedShelfPicksRef.current = true
     let cancelled = false
-    const fetchShelfPicks = async () => {
-      setShelfTailoredLoading(true)
+    try {
+      const cached = localStorage.getItem('shelfknows_shelf_picks_cache_v1')
+      if (cached) {
+        const parsed = JSON.parse(cached)
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setShelfTailoredBooks(parsed)
+        }
+      }
+    } catch { }
+
+    const fetchShelfPicks = async (attempt = 0) => {
+      if (attempt === 0) setShelfTailoredLoading(true)
       try {
         const res = await fetch(`${API_BASE_URL}/api/recommend-for-shelf`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ shelf_titles: titles, top_k: 5 })
         })
+        if ((res.status === 502 || res.status === 503) && attempt < 3 && !cancelled) {
+          setTimeout(() => fetchShelfPicks(attempt + 1), 3500)
+          return
+        }
         if (!res.ok) return
         const data = await res.json()
         if (!cancelled) {
-          setShelfTailoredBooks(data.recommendations || [])
+          const recs = data.recommendations || []
+          setShelfTailoredBooks(recs)
+          try {
+            localStorage.setItem('shelfknows_shelf_picks_cache_v1', JSON.stringify(recs))
+          } catch { }
         }
       } catch (err) {
         console.error('Failed to fetch shelf-tailored picks:', err)
@@ -3237,7 +3255,6 @@ function App() {
             <section className="bestsellers-strip-container" id="shelf-tailored-picks" style={{ paddingBottom: '1rem' }}>
               <div className="section-wrapper">
                 <div className="section-editorial-header">
-                  <div className="section-kicker">Curated for You · Tailored to Your Shelf</div>
                   <h2 className="section-title-serif">Books Your Shelf Thinks You'll Love</h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.4rem' }}>
                     Based on the stories you've saved, here are 5 reads that quietly match your vibe.
