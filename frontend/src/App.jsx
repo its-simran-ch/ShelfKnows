@@ -2296,13 +2296,13 @@ function App() {
     }
   }
 
-  const renderEditorialBookCard = (book, idx, keyPrefix = 'rec') => {
+  const renderEditorialBookCard = (book, idx, keyPrefix = 'rec', returnPage = 'home') => {
     const saved = isBookSaved(book)
     const bookKey = getBookKey(book)
     const aiState = askAiResults[bookKey]
     const isAiLoading = askAiLoadingKey === bookKey
     const isAiOpen = Boolean(askAiOpenKeys[bookKey])
-    const contextHint = keyPrefix === 'shelf_tailored' ? '' : query
+    const contextHint = keyPrefix === 'rec' ? query : ''
     return (
       <div
         key={`${keyPrefix}_${book.book_id || idx}`}
@@ -2311,7 +2311,7 @@ function App() {
         {/* Top Cover Image */}
         <div
           className="card-top-cover-wrap"
-          onClick={() => openBookDetailPage(book, 'home')}
+          onClick={() => openBookDetailPage(book, returnPage)}
           style={{ cursor: 'pointer' }}
           title={`View details for ${book.title}`}
         >
@@ -2338,7 +2338,7 @@ function App() {
         <div className="card-body-atelier">
           <h3
             className="card-book-title card-book-title-link"
-            onClick={() => openBookDetailPage(book, 'home')}
+            onClick={() => openBookDetailPage(book, returnPage)}
             title={`View details for ${book.title}`}
           >
             {book.title}
@@ -3889,109 +3889,7 @@ function App() {
                   <div className="books-editorial-grid">
                     {authorBooks
                       .slice((authorCurrentPage - 1) * AUTHOR_BOOKS_PER_PAGE, authorCurrentPage * AUTHOR_BOOKS_PER_PAGE)
-                      .map((book, idx) => {
-                        const saved = isBookSaved(book)
-                        return (
-                          <div
-                            key={book.book_id || idx}
-                            className="book-card-atelier"
-                          >
-                            {/* Left Cover */}
-                            <div className="card-top-cover-wrap">
-                              {book.image_url ? (
-                                <img
-                                  src={book.image_url}
-                                  alt={book.title}
-                                  className="card-cover-image"
-                                  onError={(e) => {
-                                    e.target.style.display = 'none';
-                                    e.target.nextSibling.style.display = 'flex';
-                                  }}
-                                />
-                              ) : null}
-                              <div
-                                className="card-cover-fallback"
-                                style={{ display: book.image_url ? 'none' : 'flex' }}
-                              >
-                                {book.title}
-                              </div>
-                            </div>
-
-                            {/* Right Body Content */}
-                            <div className="card-body-atelier">
-                              <h3 className="card-book-title">{book.title}</h3>
-                              <div className="card-book-author">
-                                <div>By {book.authors || selectedAuthor}</div>
-                                {formatBookMetaLine(book) && (
-                                  <div style={{ fontSize: '0.84rem', fontWeight: 500, marginTop: '0.22rem' }}>
-                                    {formatBookMetaLine(book)}
-                                  </div>
-                                )}
-                              </div>
-
-                              {book.genres && (
-                                <div className="card-genres-row">
-                                  {String(book.genres).split(',').map((g) => g.trim()).filter(Boolean).slice(0, 3).map((g, idx) => (
-                                    <span
-                                      key={idx}
-                                      style={{
-                                        fontSize: '0.74rem',
-                                        fontWeight: 700,
-                                        color: '#FFFFFF',
-                                        background: 'var(--forest-deep)',
-                                        padding: '0.26rem 0.78rem',
-                                        borderRadius: '9999px',
-                                        letterSpacing: '0.02em',
-                                        boxShadow: '0 2px 8px rgba(18, 18, 18, 0.14)'
-                                      }}
-                                    >
-                                      {g}
-                                    </span>
-                                  ))}
-                                </div>
-                              )}
-
-                              <BookRatingBadge rating={book.average_rating} count={book.ratings_count} />
-
-                              {/* Book Synopsis Box with Expand/Collapse */}
-                              <div className="curator-note-card">
-                                <div className="curator-box-header">BOOK SYNOPSIS</div>
-                                <p className={`curator-note-text ${expandedBoxes[`${book.book_id || book.title}_author_syn`] ? 'expanded' : ''}`}>
-                                  {book.description || "Detailed synopsis available in the catalog edition."}
-                                </p>
-                                {(book.description || '').length > 170 && (
-                                  <button
-                                    className="btn-read-more-toggle"
-                                    onClick={(e) => {
-                                      e.stopPropagation()
-                                      toggleBoxExpand(`${book.book_id || book.title}_author_syn`)
-                                    }}
-                                  >
-                                    {expandedBoxes[`${book.book_id || book.title}_author_syn`] ? 'Show Less ▴' : 'Read More ▾'}
-                                  </button>
-                                )}
-                              </div>
-
-                              {/* Interactive Bottom Actions */}
-                              <div className="card-actions-row" onClick={(e) => e.stopPropagation()}>
-                                <ShelfSaveButton
-                                  book={book}
-                                  saved={saved}
-                                  status={getBookReadingStatus(book)}
-                                  onToggle={toggleSaveBook}
-                                  onSelectStatus={handleSelectReadingStatus}
-                                />
-                              </div>
-
-                              <BookCardFooter
-                                book={book}
-                                userRating={userBookRatings[getBookKey(book)] || 0}
-                                onRate={handleRateBook}
-                              />
-                            </div>
-                          </div>
-                        )
-                      })}
+                      .map((book, idx) => renderEditorialBookCard(book, idx, 'author', 'authors'))}
                   </div>
 
                   {/* E-Commerce Pagination Bar for Author Books (5 books per page) */}

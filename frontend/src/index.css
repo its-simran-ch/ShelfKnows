@@ -5771,6 +5771,7 @@ select.recommend-input:focus {
 
 /* Inline Rating Row on Home Book Cards (Search & Shelf Tailored) */
 #curated-results-shelf .card-book-title,
+.author-books-container .card-book-title,
 .bestsellers-strip-container .card-book-title {
   padding-right: 0;
 }
