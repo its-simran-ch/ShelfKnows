@@ -3077,7 +3077,7 @@ function App() {
 
               {/* Prompt Inspiration Pills */}
               <div className="prompt-chips-group">
-                <span className="chip-label-subtle">Try exploring:</span>
+                <span className="chip-label-subtle">No fancy words needed, you can search something as simple as:</span>
                 {samplePrompts.map((sample, idx) => (
                   <button
                     key={idx}
