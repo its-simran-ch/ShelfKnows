@@ -3062,7 +3062,7 @@ function App() {
                   fontSize: '0.88rem'
                 }}
               >
-                <span className="chip-label-subtle">You can select how many books you want ShelfKnows to recommend:</span>
+                <span className="chip-label-subtle">Select how many books you want ShelfKnows to recommend:</span>
                 <select
                   className="curator-select-dropdown"
                   value={topK}
