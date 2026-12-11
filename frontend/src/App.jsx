@@ -3692,7 +3692,7 @@ function App() {
               </div>
 
               {/* Author Search Bar */}
-              <div className="author-search-bar" style={{ maxWidth: '720px', margin: '0 auto 1.8rem auto' }}>
+              <div className="author-search-bar" style={{ maxWidth: '720px', margin: '0 auto 0.65rem auto' }}>
                 <span className="author-search-icon">🔍</span>
                 <input
                   type="text"
@@ -3711,6 +3711,10 @@ function App() {
                   </button>
                 )}
               </div>
+
+              <p style={{ textAlign: 'center', fontSize: '0.88rem', color: 'var(--text-muted)', margin: '0 auto 1.65rem auto' }}>
+                Don't see your favorite author below? Just search above to explore thousands more authors.
+              </p>
 
               {/* Authors Grid */}
               {loadingAuthors ? (
