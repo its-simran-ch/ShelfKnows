@@ -5806,6 +5806,13 @@ select.recommend-input:focus {
 
 
 /* Ask AI: Should I Read This? Button & Response Box */
+.card-picky-row {
+  order: 7;
+  display: flex;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
 .btn-ask-ai-pill {
   background: linear-gradient(135deg, #1b3b2b 0%, #2b5440 100%);
   color: #FFFFFF;
@@ -5829,7 +5836,7 @@ select.recommend-input:focus {
 }
 
 .ask-ai-answer-box {
-  order: 5;
+  order: 8;
   margin-top: 0.85rem;
   margin-bottom: 0.35rem;
   padding: 0.95rem 1.15rem;

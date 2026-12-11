@@ -2392,7 +2392,9 @@ function App() {
             >
               Discover More Like This
             </button>
+          </div>
 
+          <div className="card-picky-row">
             <button
               type="button"
               className={`btn-card-action btn-ask-ai-pill ${isAiOpen && aiState ? 'active' : ''}`}
