@@ -251,7 +251,7 @@ const CommunityBookCover = ({ cover, title, author, genre }) => {
         if (gbRes.ok) {
           const gbData = await gbRes.json()
           const thumb = gbData?.items?.[0]?.volumeInfo?.imageLinks?.thumbnail ||
-                        gbData?.items?.[0]?.volumeInfo?.imageLinks?.smallThumbnail || null
+            gbData?.items?.[0]?.volumeInfo?.imageLinks?.smallThumbnail || null
           if (thumb && active) {
             setResolvedCover(thumb.replace(/^http:\/\//i, 'https://'))
             setImgError(false)
@@ -868,8 +868,8 @@ function App() {
           date: newArticle.date,
           author_id: newArticle.author_id
         }])
-        .then(() => {})
-        .catch(() => {})
+        .then(() => { })
+        .catch(() => { })
     }
 
     // Sync to user profile articles
@@ -905,8 +905,8 @@ function App() {
         .from('reading_room_articles')
         .delete()
         .eq('id', id)
-        .then(() => {})
-        .catch(() => {})
+        .then(() => { })
+        .catch(() => { })
     }
   }
 
@@ -1134,7 +1134,7 @@ function App() {
         if (res.ok) {
           const data = await res.json()
           const thumb = data?.items?.[0]?.volumeInfo?.imageLinks?.thumbnail ||
-                        data?.items?.[0]?.volumeInfo?.imageLinks?.smallThumbnail || null
+            data?.items?.[0]?.volumeInfo?.imageLinks?.smallThumbnail || null
           if (thumb) {
             coverUrl = thumb.replace(/^http:\/\//i, 'https://')
           }
@@ -1427,8 +1427,8 @@ function App() {
   // Derives from readingRoomArticles and articlesData
   const selectedArticle = selectedArticleId
     ? (readingRoomArticles.find((a) => a.id === selectedArticleId || (selectedArticleId === 'ghost-on-your-bookshelf' && a.id === 'unread-bookshelf'))
-       || articlesData.find((a) => a.id === selectedArticleId || (selectedArticleId === 'ghost-on-your-bookshelf' && a.id === 'unread-bookshelf'))
-       || null)
+      || articlesData.find((a) => a.id === selectedArticleId || (selectedArticleId === 'ghost-on-your-bookshelf' && a.id === 'unread-bookshelf'))
+      || null)
     : null
 
   const handleOpenArticle = (article) => {
@@ -3050,6 +3050,32 @@ function App() {
                 </button>
               </div>
 
+              {/* Results Count Control (Just below Search Bar, above Try Exploring) */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexWrap: 'wrap',
+                  gap: '0.6rem',
+                  margin: '1rem auto 0.35rem auto',
+                  fontSize: '0.88rem',
+                  color: 'var(--text-muted)'
+                }}
+              >
+                <span>Tell us how many books you want ShelfKnows to recommend</span>
+                <select
+                  className="curator-select-dropdown"
+                  value={topK}
+                  onChange={(e) => setTopK(e.target.value)}
+                >
+                  <option value={3}>Top 3</option>
+                  <option value={5}>Top 5</option>
+                  <option value={8}>Top 8</option>
+                  <option value={10}>Top 10</option>
+                </select>
+              </div>
+
               {/* Prompt Inspiration Pills */}
               <div className="prompt-chips-group">
                 <span className="chip-label-subtle">Try exploring:</span>
@@ -3062,34 +3088,6 @@ function App() {
                     {sample}
                   </button>
                 ))}
-              </div>
-            </div>
-
-            {/* Compact Results Count Bar */}
-            <div
-              className="curator-controls-bar"
-              style={{
-                justifyContent: 'center',
-                width: 'fit-content',
-                margin: '0 auto 2rem auto',
-                padding: '0.65rem 1.35rem',
-                gap: '1rem'
-              }}
-            >
-              <div className="curator-meta-right">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem' }}>
-                  <span style={{ color: 'var(--text-muted)' }}>Show:</span>
-                  <select
-                    className="curator-select-dropdown"
-                    value={topK}
-                    onChange={(e) => setTopK(e.target.value)}
-                  >
-                    <option value={3}>Top 3</option>
-                    <option value={5}>Top 5</option>
-                    <option value={8}>Top 8</option>
-                    <option value={10}>Top 10</option>
-                  </select>
-                </div>
               </div>
             </div>
 
@@ -4470,104 +4468,104 @@ function App() {
               <div className="article-reader-body">
                 {Array.isArray(selectedArticle.content) && selectedArticle.content.length > 0 ? (
                   selectedArticle.content.map((block, idx) => {
-                  if (block.type === 'lead') {
-                    return <p key={idx} className="article-body-lead">{renderFormattedText(block.text)}</p>
-                  }
-                  if (block.type === 'heading') {
-                    return <h2 key={idx} className="article-body-heading">{renderFormattedText(block.text)}</h2>
-                  }
-                  if (block.type === 'subheading') {
-                    return <h3 key={idx} className="article-body-subheading">{renderFormattedText(block.text)}</h3>
-                  }
-                  if (block.type === 'quote') {
-                    return (
-                      <blockquote key={idx} className="article-body-pullquote">
-                        “{renderFormattedText(block.text)}”
-                      </blockquote>
-                    )
-                  }
-                  if (block.type === 'center-quote') {
-                    const extraSpacingClass = block.endOfSection || block.spacing === 'large' ? 'quote-end-of-section' : ''
-                    return (
-                      <div key={idx} className={`article-body-center-quote ${extraSpacingClass}`}>
-                        <p className="center-quote-text">“{renderFormattedText(block.text)}”</p>
-                        {block.author && <span className="center-quote-author">— {block.author}</span>}
-                      </div>
-                    )
-                  }
-                  if (block.type === 'box' || block.type === 'callout') {
-                    return (
-                      <div key={idx} className="article-body-box">
-                        {renderFormattedText(block.text)}
-                      </div>
-                    )
-                  }
-                  if (block.type === 'note') {
-                    return (
-                      <div key={idx} className="article-body-note">
-                        <div className="article-note-badge">
-                          {block.title || 'From Simran To You'}
+                    if (block.type === 'lead') {
+                      return <p key={idx} className="article-body-lead">{renderFormattedText(block.text)}</p>
+                    }
+                    if (block.type === 'heading') {
+                      return <h2 key={idx} className="article-body-heading">{renderFormattedText(block.text)}</h2>
+                    }
+                    if (block.type === 'subheading') {
+                      return <h3 key={idx} className="article-body-subheading">{renderFormattedText(block.text)}</h3>
+                    }
+                    if (block.type === 'quote') {
+                      return (
+                        <blockquote key={idx} className="article-body-pullquote">
+                          “{renderFormattedText(block.text)}”
+                        </blockquote>
+                      )
+                    }
+                    if (block.type === 'center-quote') {
+                      const extraSpacingClass = block.endOfSection || block.spacing === 'large' ? 'quote-end-of-section' : ''
+                      return (
+                        <div key={idx} className={`article-body-center-quote ${extraSpacingClass}`}>
+                          <p className="center-quote-text">“{renderFormattedText(block.text)}”</p>
+                          {block.author && <span className="center-quote-author">— {block.author}</span>}
                         </div>
-                        <p className="article-note-text">{renderFormattedText(block.text)}</p>
-                      </div>
-                    )
-                  }
-                  if (block.type === 'stat') {
-                    return (
-                      <div key={idx} className="article-body-stat">
-                        <div className="article-stat-number">{block.number || block.stat}</div>
-                        <div className="article-stat-label">{renderFormattedText(block.label || block.text)}</div>
-                      </div>
-                    )
-                  }
-                  if (block.type === 'versus') {
-                    return (
-                      <div key={idx} className="article-body-versus">
-                        <div className="versus-col versus-left">
-                          <span className="versus-pill">{block.leftLabel || '🧠 My Brain'}</span>
-                          <p>{renderFormattedText(block.leftText || block.left)}</p>
+                      )
+                    }
+                    if (block.type === 'box' || block.type === 'callout') {
+                      return (
+                        <div key={idx} className="article-body-box">
+                          {renderFormattedText(block.text)}
                         </div>
-                        <div className="versus-divider">VS</div>
-                        <div className="versus-col versus-right">
-                          <span className="versus-pill reality">{block.rightLabel || '🥱 Reality'}</span>
-                          <p>{renderFormattedText(block.rightText || block.right)}</p>
+                      )
+                    }
+                    if (block.type === 'note') {
+                      return (
+                        <div key={idx} className="article-body-note">
+                          <div className="article-note-badge">
+                            {block.title || 'From Simran To You'}
+                          </div>
+                          <p className="article-note-text">{renderFormattedText(block.text)}</p>
                         </div>
-                      </div>
-                    )
-                  }
-                  if (block.type === 'step') {
-                    return (
-                      <div key={idx} className="article-body-step">
-                        <div className="article-step-number">{block.step || idx + 1}</div>
-                        <div className="article-step-content">
-                          {block.title && <h4 className="article-step-title">{renderFormattedText(block.title)}</h4>}
-                          <p className="article-step-text">{renderFormattedText(block.text)}</p>
+                      )
+                    }
+                    if (block.type === 'stat') {
+                      return (
+                        <div key={idx} className="article-body-stat">
+                          <div className="article-stat-number">{block.number || block.stat}</div>
+                          <div className="article-stat-label">{renderFormattedText(block.label || block.text)}</div>
                         </div>
-                      </div>
-                    )
-                  }
-                  if (block.type === 'definition') {
-                    return (
-                      <div key={idx} className="article-body-definition">
-                        <div className="definition-header">
-                          <span className="definition-term">{block.term}</span>
-                          {block.pronunciation && <span className="definition-phonetic">/{block.pronunciation}/</span>}
+                      )
+                    }
+                    if (block.type === 'versus') {
+                      return (
+                        <div key={idx} className="article-body-versus">
+                          <div className="versus-col versus-left">
+                            <span className="versus-pill">{block.leftLabel || '🧠 My Brain'}</span>
+                            <p>{renderFormattedText(block.leftText || block.left)}</p>
+                          </div>
+                          <div className="versus-divider">VS</div>
+                          <div className="versus-col versus-right">
+                            <span className="versus-pill reality">{block.rightLabel || '🥱 Reality'}</span>
+                            <p>{renderFormattedText(block.rightText || block.right)}</p>
+                          </div>
                         </div>
-                        <p className="definition-meaning">{renderFormattedText(block.meaning || block.text)}</p>
-                      </div>
-                    )
-                  }
-                  if (block.type === 'divider') {
-                    return (
-                      <div key={idx} className="article-body-divider">
-                        <span>✦</span>
-                        <span>✦</span>
-                        <span>✦</span>
-                      </div>
-                    )
-                  }
-                  return <p key={idx} className="article-body-p">{renderFormattedText(block.text)}</p>
-                })
+                      )
+                    }
+                    if (block.type === 'step') {
+                      return (
+                        <div key={idx} className="article-body-step">
+                          <div className="article-step-number">{block.step || idx + 1}</div>
+                          <div className="article-step-content">
+                            {block.title && <h4 className="article-step-title">{renderFormattedText(block.title)}</h4>}
+                            <p className="article-step-text">{renderFormattedText(block.text)}</p>
+                          </div>
+                        </div>
+                      )
+                    }
+                    if (block.type === 'definition') {
+                      return (
+                        <div key={idx} className="article-body-definition">
+                          <div className="definition-header">
+                            <span className="definition-term">{block.term}</span>
+                            {block.pronunciation && <span className="definition-phonetic">/{block.pronunciation}/</span>}
+                          </div>
+                          <p className="definition-meaning">{renderFormattedText(block.meaning || block.text)}</p>
+                        </div>
+                      )
+                    }
+                    if (block.type === 'divider') {
+                      return (
+                        <div key={idx} className="article-body-divider">
+                          <span>✦</span>
+                          <span>✦</span>
+                          <span>✦</span>
+                        </div>
+                      )
+                    }
+                    return <p key={idx} className="article-body-p">{renderFormattedText(block.text)}</p>
+                  })
                 ) : (
                   <div style={{ textAlign: 'center', padding: '3.5rem 1.5rem', background: 'var(--bg-surface-soft)', borderRadius: '24px', border: '1.5px solid var(--border-warm)', margin: '2rem 0' }}>
                     <p style={{ fontSize: '1.15rem', lineHeight: 1.7, color: 'var(--text-dark)', maxWidth: '680px', margin: '0 auto 2rem auto', fontStyle: 'italic' }}>
@@ -5887,7 +5885,7 @@ function App() {
               aria-label="LinkedIn"
             >
               <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
               </svg>
             </a>
             <a
@@ -5899,7 +5897,7 @@ function App() {
               aria-label="GitHub"
             >
               <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
-                <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
               </svg>
             </a>
           </div>
@@ -6088,8 +6086,8 @@ function App() {
                   {authMode === 'signin'
                     ? 'Sign in to access your synced reading shelf.'
                     : authMode === 'signup'
-                    ? 'Create your personal corner for thoughtful reading.'
-                    : 'Enter your registered email address to receive a password reset link.'}
+                      ? 'Create your personal corner for thoughtful reading.'
+                      : 'Enter your registered email address to receive a password reset link.'}
                 </p>
               </div>
               <button
@@ -6847,8 +6845,8 @@ function App() {
                         }}
                       >
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                          <circle cx="12" cy="13" r="4"/>
+                          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                          <circle cx="12" cy="13" r="4" />
                         </svg>
                         <span>{editPhoto ? 'Change Photo' : 'Upload Photo'}</span>
                       </label>
