@@ -587,16 +587,32 @@ def get_popular_authors(q: Optional[str] = None, limit: int = 80):
 
     if q and q.strip():
         search_term = q.strip()
-        matched = df_exploded[df_exploded['single_author'].str.contains(search_term, case=False, na=False, regex=False)]
-        matched_authors = matched['single_author'].value_counts()
+        target_df = df_exploded[df_exploded['single_author'].str.contains(search_term, case=False, na=False, regex=False)]
     else:
-        matched_authors = df_exploded['single_author'].value_counts()
+        target_df = df_exploded
+
+    target_df = target_df.copy()
+    target_df['_rc'] = pd.to_numeric(target_df['ratings_count'], errors='coerce').fillna(0.0) if 'ratings_count' in target_df.columns else 0.0
+    target_df['_ar'] = pd.to_numeric(target_df['average_rating'], errors='coerce').fillna(4.0) if 'average_rating' in target_df.columns else 4.0
+    target_df['_yr'] = pd.to_numeric(target_df['published_year'], errors='coerce').fillna(0.0) if 'published_year' in target_df.columns else 0.0
+
+    grouped = target_df.groupby('single_author', as_index=False).agg(
+        book_count=('title', 'count'),
+        total_ratings=('_rc', 'sum'),
+        avg_rating=('_ar', 'mean'),
+        latest_year=('_yr', 'max'),
+    )
+    grouped['popularity_score'] = (
+        grouped['total_ratings'] * grouped['avg_rating'] * grouped['latest_year'].apply(lambda y: 1.5 if y >= 2021 else 1.0)
+    ) + grouped['book_count']
+    grouped = grouped.sort_values(by=['popularity_score', 'book_count'], ascending=[False, False])
 
     popular_list = []
-    for author, count in matched_authors.head(limit).items():
-        if not author or pd.isna(author) or str(author).strip() == "":
+    for _, g_row in grouped.head(limit).iterrows():
+        author = str(g_row['single_author']).strip()
+        if not author:
             continue
-        sub = df_exploded[df_exploded['single_author'] == author]
+        sub = target_df[target_df['single_author'] == author]
         mode_genre = "Literary Fiction"
         if not sub['genres'].empty:
             genre_modes = sub['genres'].mode()
@@ -604,8 +620,8 @@ def get_popular_authors(q: Optional[str] = None, limit: int = 80):
                 mode_genre = str(genre_modes.iloc[0])
 
         popular_list.append({
-            "name": str(author),
-            "book_count": int(count),
+            "name": author,
+            "book_count": int(g_row['book_count']),
             "genre": mode_genre
         })
 
@@ -664,6 +680,7 @@ def get_books_by_author(author: str, limit: int = 25):
             "title": title,
             "authors": authors_val,
             "published_year": int(row['published_year']) if pd.notna(row.get('published_year')) else None,
+            "pages": int(float(row['pages'])) if pd.notna(row.get('pages')) else None,
             "genres": genres_val,
             "average_rating": round(rating_val, 2),
             "ratings_count": int(float(row['ratings_count'])) if pd.notna(row.get('ratings_count')) else None,
