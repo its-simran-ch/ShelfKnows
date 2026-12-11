@@ -76,6 +76,17 @@ const getCommentThreads = (comments = []) => {
   return { topLevel, repliesByParent }
 }
 
+const formatBookMetaLine = (book) => {
+  const parts = []
+  if (book?.pages && Number(book.pages) > 0) {
+    parts.push(`${Number(book.pages)} pages`)
+  }
+  if (book?.published_year) {
+    parts.push(`Published in ${book.published_year}`)
+  }
+  return parts.join(' • ')
+}
+
 const getBookExternalLinks = (title, authors) => {
   const cleanTitle = String(title || '')
     .replace(/\s*\([^)]*#\d+[^)]*\)\s*$/g, '')
@@ -2314,9 +2325,9 @@ function App() {
           </h3>
           <div className="card-book-author">
             <div>By {book.authors || 'Unknown Author'}</div>
-            {book.published_year && (
+            {formatBookMetaLine(book) && (
               <div style={{ fontSize: '0.84rem', fontWeight: 500, marginTop: '0.22rem' }}>
-                Published in {book.published_year}
+                {formatBookMetaLine(book)}
               </div>
             )}
             {(() => {
@@ -3050,7 +3061,7 @@ function App() {
               </div>
             </div>
 
-            {/* Compact Results Count & Latency Bar */}
+            {/* Compact Results Count Bar */}
             <div
               className="curator-controls-bar"
               style={{
@@ -3075,12 +3086,6 @@ function App() {
                     <option value={10}>Top 10</option>
                   </select>
                 </div>
-
-                {latency !== null && (
-                  <span className="speed-badge-atelier">
-                    ⚡ Curated in {latency} ms
-                  </span>
-                )}
               </div>
             </div>
 
@@ -3536,9 +3541,9 @@ function App() {
                     ) : null}
                   </div>
 
-                  {detailBook.published_year && (
+                  {formatBookMetaLine(detailBook) && (
                     <div className="book-detail-published">
-                      Published in {detailBook.published_year}
+                      {formatBookMetaLine(detailBook)}
                     </div>
                   )}
 
@@ -3870,9 +3875,9 @@ function App() {
                               <h3 className="card-book-title">{book.title}</h3>
                               <div className="card-book-author">
                                 <div>By {book.authors || selectedAuthor}</div>
-                                {book.published_year && (
+                                {formatBookMetaLine(book) && (
                                   <div style={{ fontSize: '0.84rem', fontWeight: 500, marginTop: '0.22rem' }}>
-                                    Published in {book.published_year}
+                                    {formatBookMetaLine(book)}
                                   </div>
                                 )}
                               </div>

@@ -82,6 +82,7 @@ class BookResponse(BaseModel):
     title: str
     authors: str
     published_year: Optional[int] = None
+    pages: Optional[int] = None
     genres: str
     average_rating: float
     ratings_count: Optional[int] = None
@@ -139,6 +140,7 @@ def _hydrate_books_from_df(candidates: List[dict], df_ref: Optional[pd.DataFrame
     desc_by_id = df_ref.set_index('book_id')['description'].to_dict() if 'description' in df_ref.columns else {}
     ratings_by_id = df_ref.set_index('book_id')['ratings_count'].to_dict() if 'ratings_count' in df_ref.columns else {}
     year_by_id = df_ref.set_index('book_id')['published_year'].to_dict() if 'published_year' in df_ref.columns else {}
+    pages_by_id = df_ref.set_index('book_id')['pages'].to_dict() if 'pages' in df_ref.columns else {}
     for c in candidates:
         bid = c.get('book_id')
         if not c.get('description') and bid in desc_by_id:
@@ -153,6 +155,10 @@ def _hydrate_books_from_df(candidates: List[dict], df_ref: Optional[pd.DataFrame
             y_val = year_by_id[bid]
             if pd.notna(y_val):
                 c['published_year'] = int(float(y_val))
+        if c.get('pages') is None and bid in pages_by_id:
+            p_val = pages_by_id[bid]
+            if pd.notna(p_val):
+                c['pages'] = int(float(p_val))
 
 
 def _get_shelf_recommendations(shelf_titles: List[str], df_ref: Optional[pd.DataFrame], vector_engine, top_k: int = 5) -> List[dict]:
@@ -411,6 +417,7 @@ def get_recommendations(req: RecommendationRequest):
                     title=b.get('title', 'Unknown Title'),
                     authors=b.get('authors', 'Unknown Author'),
                     published_year=int(float(b['published_year'])) if b.get('published_year') is not None and pd.notna(b.get('published_year')) and str(b.get('published_year')).strip() != '' else None,
+                    pages=int(float(b['pages'])) if b.get('pages') is not None and pd.notna(b.get('pages')) and str(b.get('pages')).strip() != '' else None,
                     genres=b.get('genres', 'Fiction'),
                     average_rating=float(b.get('average_rating', 4.0)),
                     ratings_count=int(float(b['ratings_count'])) if b.get('ratings_count') is not None and pd.notna(b.get('ratings_count')) and str(b.get('ratings_count')).strip() != '' else None,
@@ -461,6 +468,7 @@ def get_recommendations(req: RecommendationRequest):
                 title=b.get('title', 'Unknown Title'),
                 authors=b.get('authors', 'Unknown Author'),
                 published_year=int(b['published_year']) if b.get('published_year') is not None and str(b.get('published_year')).strip() != '' else None,
+                pages=int(float(b['pages'])) if b.get('pages') is not None and pd.notna(b.get('pages')) and str(b.get('pages')).strip() != '' else None,
                 genres=b.get('genres', 'Fiction'),
                 average_rating=float(b.get('average_rating', 4.0)),
                 ratings_count=int(float(b['ratings_count'])) if b.get('ratings_count') is not None and str(b.get('ratings_count')).strip() != '' else None,
@@ -509,6 +517,7 @@ def get_shelf_recommendations(req: ShelfRecommendationRequest):
                 title=b.get('title', 'Unknown Title'),
                 authors=b.get('authors', 'Unknown Author'),
                 published_year=int(b['published_year']) if b.get('published_year') is not None and str(b.get('published_year')).strip() != '' else None,
+                pages=int(float(b['pages'])) if b.get('pages') is not None and pd.notna(b.get('pages')) and str(b.get('pages')).strip() != '' else None,
                 genres=b.get('genres', 'Fiction'),
                 average_rating=float(b.get('average_rating', 4.0)),
                 ratings_count=int(float(b['ratings_count'])) if b.get('ratings_count') is not None and str(b.get('ratings_count')).strip() != '' else None,
