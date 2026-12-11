@@ -2371,7 +2371,7 @@ function App() {
               }}
               disabled={isAiLoading}
             >
-              {isAiLoading ? '✨ Picky is thinking...' : '✨ Ask Picky: Why you should read this?'}
+              {isAiLoading ? '✨ Picky is thinking...' : '✨ Ask Picky: Why You Should Read This'}
             </button>
           </div>
 
@@ -3606,7 +3606,7 @@ function App() {
                             onClick={() => handleAskAiAboutBook(detailBook, query)}
                             disabled={isDetailAiLoading}
                           >
-                            {isDetailAiLoading ? '✨ Picky is thinking...' : '✨ Ask Picky: Why you should read this?'}
+                            {isDetailAiLoading ? '✨ Picky is thinking...' : '✨ Ask Picky: Why You Should Read This'}
                           </button>
                         </div>
 
