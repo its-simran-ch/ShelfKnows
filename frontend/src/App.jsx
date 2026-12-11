@@ -3077,7 +3077,20 @@ function App() {
 
               {/* Prompt Inspiration Pills */}
               <div className="prompt-chips-group">
-                <span className="chip-label-subtle" style={{ fontSize: '0.96rem' }}>No fancy words needed, you can search something as simple as:</span>
+                <span
+                  className="chip-label-subtle"
+                  style={{
+                    fontFamily: 'var(--font-heading)',
+                    fontVariationSettings: "'SOFT' 100, 'WONK' 0",
+                    fontStyle: 'italic',
+                    fontWeight: 700,
+                    fontSize: '1.15rem',
+                    color: 'var(--forest-deep)',
+                    letterSpacing: '-0.015em'
+                  }}
+                >
+                  No fancy words needed, you can search something as simple as:
+                </span>
                 {samplePrompts.map((sample, idx) => (
                   <button
                     key={idx}
