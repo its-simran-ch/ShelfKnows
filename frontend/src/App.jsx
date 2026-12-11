@@ -2148,7 +2148,7 @@ function App() {
     setAuthorBooks([])
     setAuthorTotalAvailable(0)
     try {
-      const res = await fetch(`${API_BASE_URL}/api/authors/books?author=${encodeURIComponent(authorName)}&limit=25`)
+      const res = await fetch(`${API_BASE_URL}/api/authors/books?author=${encodeURIComponent(authorName)}&limit=500`)
       if (res.ok) {
         const data = await res.json()
         const sortedAuthorBooks = (data.books || []).slice().sort((a, b) => {
@@ -3851,9 +3851,7 @@ function App() {
               <div className="author-selected-header">
                 <div>
                   <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2.4rem', color: 'var(--forest-deep)', margin: 0 }}>
-                    {authorBooks.length >= 25
-                      ? `The ${selectedAuthor} Top 25 Books Collection`
-                      : `The ${selectedAuthor} Collection`}
+                    {`The ${selectedAuthor} Collection`}
                   </h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.35rem' }}>
                     Explore celebrated books, reader favorites, and hidden gems curated for your shelf.

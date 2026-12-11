@@ -631,7 +631,7 @@ def get_popular_authors(q: Optional[str] = None, limit: int = 80):
     }
 
 @app.get("/api/authors/books")
-def get_books_by_author(author: str, limit: int = 25):
+def get_books_by_author(author: str, limit: int = 500):
     """
     Returns top unique books by the specified author from the dataset,
     sorted by rating and popularity (ratings count).
