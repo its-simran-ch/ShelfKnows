@@ -3080,7 +3080,7 @@ function App() {
                   fontSize: '0.88rem'
                 }}
               >
-                <span className="chip-label-subtle">Select how many books you want ShelfKnows to recommend:</span>
+                <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>Select how many books you want ShelfKnows to recommend:</span>
                 <select
                   className="curator-select-dropdown"
                   value={topK}
@@ -3194,7 +3194,7 @@ function App() {
 
             {/* Literary Thought Carousel (Permanently visible below recommended books or toggle bar) */}
             {!loading && (
-              <div className="literary-quote-atelier">
+              <div className="literary-quote-atelier" style={{ marginTop: '3.2rem' }}>
                 <div className="quote-badge-pill">
                   <span>Whispers from the Shelf</span>
                 </div>
