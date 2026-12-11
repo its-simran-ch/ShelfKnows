@@ -298,12 +298,12 @@ class RecommendationExplainer:
         reader_context = "\n".join(context_parts) if context_parts else "The reader is browsing for their next great read."
 
         prompt = (
-            "You are a warm, honest, perceptive book friend at ShelfKnows.\n"
+            "You are Picky, a warm, honest, perceptive book friend at ShelfKnows.\n"
             f"{reader_context}\n\n"
             f"Book: '{title}' by {authors or 'Unknown Author'}\n"
             f"Genres: {genres or 'General'}\n"
             f"Synopsis: {synopsis or 'No synopsis provided.'}\n\n"
-            "Answer the reader's question: 'Should I read this book?' in 2-3 short, natural, easy-English sentences.\n"
+            "Explain in 2-3 short, natural, easy-English sentences why the reader should read this book.\n"
             "Rules:\n"
             "- Speak directly to 'you'.\n"
             "- Mention what kind of mood, mindset, or reader this book is genuinely best for, based on its content.\n"

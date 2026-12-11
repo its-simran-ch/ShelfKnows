@@ -2371,14 +2371,14 @@ function App() {
               }}
               disabled={isAiLoading}
             >
-              {isAiLoading ? '✨ Thinking...' : '✨ Ask AI: Should I Read This?'}
+              {isAiLoading ? '✨ Picky is thinking...' : '✨ Ask Picky: Why you should read this?'}
             </button>
           </div>
 
           {isAiOpen && aiState?.answer && (
             <div className="ask-ai-answer-box" onClick={(e) => e.stopPropagation()}>
               <div className="ask-ai-answer-header">
-                <span>✨ ShelfKnows AI</span>
+                <span>✨ Picky · ShelfKnows AI</span>
                 <button
                   type="button"
                   className="ask-ai-close-btn"
@@ -3606,14 +3606,14 @@ function App() {
                             onClick={() => handleAskAiAboutBook(detailBook, query)}
                             disabled={isDetailAiLoading}
                           >
-                            {isDetailAiLoading ? '✨ Thinking...' : '✨ Ask AI: Should I Read This?'}
+                            {isDetailAiLoading ? '✨ Picky is thinking...' : '✨ Ask Picky: Why you should read this?'}
                           </button>
                         </div>
 
                         {isDetailAiOpen && dAi?.answer && (
                           <div className="ask-ai-answer-box" style={{ marginTop: '1rem' }}>
                             <div className="ask-ai-answer-header">
-                              <span>✨ ShelfKnows AI</span>
+                              <span>✨ Picky · ShelfKnows AI</span>
                               <button
                                 type="button"
                                 className="ask-ai-close-btn"
