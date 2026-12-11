@@ -3058,12 +3058,11 @@ function App() {
                   justifyContent: 'center',
                   flexWrap: 'wrap',
                   gap: '0.6rem',
-                  margin: '1rem auto 0.35rem auto',
-                  fontSize: '0.88rem',
-                  color: 'var(--text-muted)'
+                  margin: '1.1rem auto 1.15rem auto',
+                  fontSize: '0.88rem'
                 }}
               >
-                <span>Tell us how many books you want ShelfKnows to recommend</span>
+                <span className="chip-label-subtle">Tell us how many books you want ShelfKnows to recommend:</span>
                 <select
                   className="curator-select-dropdown"
                   value={topK}
