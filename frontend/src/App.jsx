@@ -3101,12 +3101,19 @@ function App() {
                     Curated for You
                   </div>
                   <h2 className="section-title-serif">
-                    {query ? (
-                      <>
-                        <span className="title-prefix-italic">Recommendations for</span>{' '}
-                        <span className="title-query-cream">"{query}"</span>
-                      </>
-                    ) : (
+                    {query ? (() => {
+                      const rawName = profile?.full_name || user?.user_metadata?.full_name || ''
+                      const firstName = rawName.trim().split(/\s+/)[0] || 'there'
+                      const count = books.length > 0 ? books.length : Number(topK)
+                      return (
+                        <>
+                          <span className="title-prefix-italic">
+                            Hey {firstName}, here are my top {count} book {count === 1 ? 'recommendation' : 'recommendations'} for
+                          </span>{' '}
+                          <span className="title-query-cream">"{query}"</span>
+                        </>
+                      )
+                    })() : (
                       <>
                         <span className="title-prefix-italic">Handpicked</span>{' '}
                         <span className="title-query-cream">Literary Gems</span>
@@ -3161,7 +3168,7 @@ function App() {
             {!loading && (
               <div className="literary-quote-atelier">
                 <div className="quote-badge-pill">
-                  <span>Words For Book Lovers</span>
+                  <span>Whispers from the Shelf</span>
                 </div>
 
                 <div className={`quote-content-wrapper ${quoteFading ? 'fading' : ''}`}>
