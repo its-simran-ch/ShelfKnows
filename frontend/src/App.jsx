@@ -478,6 +478,8 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [latency, setLatency] = useState(null)
+  const [lastSearchedQuery, setLastSearchedQuery] = useState('')
+  const [lastSearchedTopK, setLastSearchedTopK] = useState(5)
   const [shelfTailoredBooks, setShelfTailoredBooks] = useState([])
   const [shelfTailoredLoading, setShelfTailoredLoading] = useState(false)
   const hasFetchedShelfPicksRef = useRef(false)
@@ -2451,6 +2453,8 @@ function App() {
       const sortedRecommendations = (data.recommendations || []).slice().sort((a, b) => (Number(b.average_rating) || 0) - (Number(a.average_rating) || 0))
       setBooks(sortedRecommendations)
       setLatency(data.latency_ms)
+      setLastSearchedQuery(trimmed)
+      setLastSearchedTopK(Number(topK))
     } catch (err) {
       setError("Unable to connect to ShelfKnows AI Engine. Please check your connection or try again in a moment.")
       console.error(err)
@@ -3040,7 +3044,7 @@ function App() {
                 <button
                   className="btn-search-atelier"
                   onClick={() => handleSearch()}
-                  disabled={loading || !query.trim()}
+                  disabled={loading || !query.trim() || (books.length > 0 && query.trim() === lastSearchedQuery && Number(topK) === lastSearchedTopK)}
                 >
                   {loading ? 'Curating...' : 'Discover Books'}
                 </button>
