@@ -1225,6 +1225,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1.8rem;
+  width: 100%;
   max-width: 1050px;
   margin: 0 auto;
 }
@@ -1233,6 +1234,7 @@ body {
 .author-books-container .book-card-atelier,
 .genre-books-container .book-card-atelier,
 .bestsellers-strip-container .book-card-atelier {
+  width: 100%;
   background: var(--bg-surface);
   border: 2px solid var(--border-warm);
   border-radius: 20px;
@@ -5814,9 +5816,9 @@ select.recommend-input:focus {
 }
 
 .btn-ask-ai-pill {
-  background: linear-gradient(135deg, #1b3b2b 0%, #2b5440 100%);
+  background: var(--forest-deep);
   color: #FFFFFF;
-  border: 1.5px solid #1b3b2b;
+  border: 1.5px solid var(--forest-deep);
 }
 
 .btn-ask-ai-pill:hover:not(:disabled) {
