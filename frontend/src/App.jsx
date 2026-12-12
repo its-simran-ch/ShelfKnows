@@ -3773,13 +3773,29 @@ function App() {
                           title={`Click to view all books by ${author.name}`}
                         >
                           <div className="author-avatar-badge">
-                            {getAuthorInitials(author.name)}
+                            {author.photo_url ? (
+                              <img
+                                src={author.photo_url}
+                                alt={author.name}
+                                className="author-avatar-img"
+                                onError={(e) => {
+                                  e.target.style.display = 'none';
+                                  if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex';
+                                }}
+                              />
+                            ) : null}
+                            <span style={{ display: author.photo_url ? 'none' : 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}>
+                              {getAuthorInitials(author.name)}
+                            </span>
                           </div>
                           <div className="author-info-content">
                             <div className="author-info-name">{author.name}</div>
                             <div className="author-books-count-row">
                               {author.book_count} {author.book_count === 1 ? 'book' : 'books'}
                             </div>
+                            {author.bio && (
+                              <p className="author-bio-snippet">{author.bio}</p>
+                            )}
                           </div>
                           <span style={{ color: 'var(--forest-deep)', fontWeight: 'bold', fontSize: '1.05rem', marginLeft: 'auto', paddingLeft: '0.4rem', flexShrink: 0 }}>→</span>
                         </div>

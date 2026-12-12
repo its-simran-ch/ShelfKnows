@@ -4,6 +4,7 @@ import time
 import urllib.request
 import re
 import html
+import json
 import pandas as pd
 from typing import List, Optional
 import numpy as np
@@ -568,6 +569,13 @@ def ask_ai_about_book(req: AskBookRequest):
 
 @app.get("/api/authors/popular")
 def get_popular_authors(q: Optional[str] = None, limit: int = 80):
+    authors_meta = {}
+    meta_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../data/authors_meta.json"))
+    if os.path.exists(meta_path):
+        with open(meta_path, "r", encoding="utf-8") as f:
+            authors_meta = json.load(f)
+    
+    
     """
     Returns popular authors in the Goodreads dataset with book counts and top genre.
     Supports query parameter 'q' to search authors by name.
@@ -619,10 +627,13 @@ def get_popular_authors(q: Optional[str] = None, limit: int = 80):
             if not genre_modes.empty and pd.notna(genre_modes.iloc[0]):
                 mode_genre = str(genre_modes.iloc[0])
 
+        meta = authors_meta.get(author, {})
         popular_list.append({
             "name": author,
             "book_count": int(g_row['book_count']),
-            "genre": mode_genre
+            "genre": mode_genre,
+            "photo_url": meta.get("photo_url"),
+            "bio": meta.get("bio", "")
         })
 
     return {

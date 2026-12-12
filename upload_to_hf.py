@@ -25,6 +25,7 @@ def main():
         "requirements.txt",
         "src/**",
         "data/books_cleaned.csv",
+        "data/authors_meta.json",
         "data/chroma_db/**"
     ]
 

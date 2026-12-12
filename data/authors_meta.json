@@ -1,0 +1,482 @@
+{
+  "J.K. Rowling": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/J._K._Rowling_2010.jpg/330px-J._K._Rowling_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Joanne Rowling, better known by her pen name J. K."
+  },
+  "Mary GrandPré": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Mary_GrandPr%C3%A9%2C_2011.jpg/330px-Mary_GrandPr%C3%A9%2C_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Mary GrandPré is an American illustrator best known for her cover and chapter illustrations of the Harry Potter books in their U.S."
+  },
+  "Suzanne Collins": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Suzanne_Collins_David_Shankbone_2010.jpg/330px-Suzanne_Collins_David_Shankbone_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Suzanne Collins is an American author and television writer who is best known as the author of the young adult dystopian fiction book series The Hunger Games."
+  },
+  "Rick Riordan": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Rick_Riordan_%28cropped%29.jpg/330px-Rick_Riordan_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Richard Russell Riordan Jr. is an American author, best known for his Camp Half-Blood Chronicles, which includes the Percy Jackson & the Olympians series, The..."
+  },
+  "Stephen King": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Stephen_King_at_the_2024_Toronto_International_Film_Festival_2_%28cropped%29.jpg/330px-Stephen_King_at_the_2024_Toronto_International_Film_Festival_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Stephen Edwin King is an American author. Dubbed the \"King of Horror\", he is widely known for his horror fiction and has also explored other genres, among them..."
+  },
+  "J.R.R. Tolkien": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/J._R._R._Tolkien%2C_ca._1925.jpg/330px-J._R._R._Tolkien%2C_ca._1925.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "John Ronald Reuel Tolkien was an English writer and academic philologist. He was the author of the high fantasy works The Hobbit (1937) and The Lord of the Rings..."
+  },
+  "Dan Brown": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/N%C3%A1v%C5%A1t%C4%9Bva_Dana_Browna_v_NK_%C4%8CR_17._-_18._2025_03_%28cropped%29.jpg/330px-N%C3%A1v%C5%A1t%C4%9Bva_Dana_Browna_v_NK_%C4%8CR_17._-_18._2025_03_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Daniel Gerhard Brown is an American writer best known for his thriller novels, particularly the Robert Langdon series Angels & Demons (2000), The Da Vinci Code..."
+  },
+  "John Green": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Let%27s_Talk_about_Money_-_Vlogbrothers_YouTube_at_0009_%28cropped%29.png/330px-Let%27s_Talk_about_Money_-_Vlogbrothers_YouTube_at_0009_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "John Michael Green is an American author and YouTuber. His books have more than 50 million copies in print worldwide, including The Fault in Our Stars (2012)..."
+  },
+  "Stephenie Meyer": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Stephenie_Meyer_by_Gage_Skidmore.jpg/330px-Stephenie_Meyer_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Stephenie Meyer is an American novelist and film producer. She wrote the vampire romance series Twilight, which has sold over 160 million copies, with..."
+  },
+  "William Shakespeare": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/William_Shakespeare_by_John_Taylor%2C_edited.jpg/330px-William_Shakespeare_by_John_Taylor%2C_edited.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "William Shakespeare was an English playwright, poet and actor. He is widely regarded as the greatest writer in the English language and the world's pre-eminent..."
+  },
+  "Cassandra Clare": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Cassandra_Clare_by_Gage_Skidmore%2C_2013_b.jpg/330px-Cassandra_Clare_by_Gage_Skidmore%2C_2013_b.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Judith Lewis, better known by her pen name Cassandra Clare, is an American author of young adult fiction, best known for her bestselling series The Mortal..."
+  },
+  "George Orwell": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/George_Orwell_press_photo.jpg/330px-George_Orwell_press_photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Eric Arthur Blair was an English novelist, poet, essayist, journalist, and critic who wrote under the pen name of George Orwell."
+  },
+  "F. Scott Fitzgerald": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/F._Scott_Fitzgerald_%281921_portrait_-_crop%29_Retouched.jpg/330px-F._Scott_Fitzgerald_%281921_portrait_-_crop%29_Retouched.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Francis Scott Key Fitzgerald, widely known as F. Scott Fitzgerald or simply Scott Fitzgerald, was an American novelist, essayist, and short story writer."
+  },
+  "Jane Austen": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/CassandraAusten-JaneAusten%28c.1810%29_hires.jpg/330px-CassandraAusten-JaneAusten%28c.1810%29_hires.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jane Austen was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end..."
+  },
+  "Sarah J. Maas": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL7115219A-M.jpg?default=false",
+    "bio": "Sarah Janet Maas is an American fantasy writer known for her series Throne of Glass, A Court of Thorns and Roses, and Crescent City."
+  },
+  "Francis Scott Fitzgerald": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/F._Scott_Fitzgerald_%281921_portrait_-_crop%29_Retouched.jpg/330px-F._Scott_Fitzgerald_%281921_portrait_-_crop%29_Retouched.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Francis Scott Key Fitzgerald, widely known as F. Scott Fitzgerald or simply Scott Fitzgerald, was an American novelist, essayist, and short story writer."
+  },
+  "Neil Gaiman": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Kyle-cassidy-neil-gaiman-April-2013.jpg/330px-Kyle-cassidy-neil-gaiman-April-2013.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Neil Richard MacKinnon Gaiman is an English author of short fiction, novels, comic books, audio theatre, and screenplays."
+  },
+  "George R.R. Martin": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/George_R._R._Martin_%2854743316729%29_%28cropped%29.jpg/330px-George_R._R._Martin_%2854743316729%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "George Raymond Richard Martin, also known by the initials GRRM, is an American author, screenwriter, and television producer."
+  },
+  "Nicholas Sparks": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Nicholas_Sparks_2011_%28cropped%29.jpg/330px-Nicholas_Sparks_2011_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Nicholas Charles Sparks is an American novelist, screenwriter, and film producer. He has published 24 novels, 16 of which are New York Times bestsellers, and two..."
+  },
+  "Veronica Roth": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Veronica_Roth_March_18%2C_2014_%28cropped%29.jpg/330px-Veronica_Roth_March_18%2C_2014_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Veronica Anne Roth is an American novelist and short story writer, known for her bestselling Divergent trilogy which has sold more than 35 million copies worldwide."
+  },
+  "Agatha Christie": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Agatha_Christie_in_Nederland_%28detectiveschrijfster%29%2C_bij_aankomst_op_Schiphol_me%2C_Bestanddeelnr_916-8898_%28cropped%29.jpg/330px-Agatha_Christie_in_Nederland_%28detectiveschrijfster%29%2C_bij_aankomst_op_Schiphol_me%2C_Bestanddeelnr_916-8898_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Dame Agatha Mary Clarissa Mallowan, Lady Mallowan, usually known by her first married name, Agatha Christie, was an English author known for her 66 detective..."
+  },
+  "C.S. Lewis": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/CS_Lewis_photo_on_dust_jacket.jpg/330px-CS_Lewis_photo_on_dust_jacket.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Clive Staples Lewis was a British author, literary scholar and Anglican lay theologian. He held academic positions in English literature at both Magdalen..."
+  },
+  "Brandon Sanderson": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Brandon_Sanderson_by_Gage_Skidmore.jpg/330px-Brandon_Sanderson_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Brandon Winn Sanderson is an American author of high fantasy, science fiction, and young adult books."
+  },
+  "Barbara A. Mowat": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL2004605A-M.jpg?default=false",
+    "bio": "Barbara Adams Mowat was an American literary scholar who served as director of research at the Folger Shakespeare Library, editor of Shakespeare Quarterly, and..."
+  },
+  "Paul Werstine": {
+    "photo_url": null,
+    "bio": ""
+  },
+  "Harper Lee": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Photo_portrait_of_Harper_Lee_%28To_Kill_a_Mockingbird_dust_jacket%2C_1960%29.jpg/330px-Photo_portrait_of_Harper_Lee_%28To_Kill_a_Mockingbird_dust_jacket%2C_1960%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Nelle Harper Lee was an American novelist whose 1960 novel To Kill a Mockingbird won the 1961 Pulitzer Prize and became a classic of modern American literature."
+  },
+  "John Grisham": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/JohnGrisham-byPhilipRomano.jpg/330px-JohnGrisham-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "John Ray Grisham Jr. is an American writer, lawyer, and former politician, known for his best-selling legal thrillers."
+  },
+  "Reg Keeland": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL8201781A-M.jpg?default=false",
+    "bio": "Steven T. Murray (1943–2018) was an American translator from Swedish, German, Danish, and Norwegian."
+  },
+  "Stieg Larsson": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/en/1/1b/Stieg_Larsson.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Karl Stig-Erland \"Stieg\" Larsson was a Swedish writer, journalist, and far-left activist. He is best known for writing the first trilogy in the Millennium series..."
+  },
+  "Khaled Hosseini": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Khaled_Hosseini%2C_2013_%28cropped%29.jpg/330px-Khaled_Hosseini%2C_2013_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Khaled Hosseini or Khalid Husseini is an Afghan and American novelist, UNHCR goodwill ambassador, and former physician."
+  },
+  "James Patterson": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/James_Patterson_at_the_Library_of_Congress_National_Book_Festival_on_August_24%2C_2024_%28cropped%29.jpg/330px-James_Patterson_at_the_Library_of_Congress_National_Book_Festival_on_August_24%2C_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "James Brendan Patterson is an American author. Among his works are the Alex Cross, Michael Bennett, Women's Murder Club, Maximum Ride, Daniel X, NYPD Red, Witch..."
+  },
+  "Terry Pratchett": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/10.12.12TerryPratchettByLuigiNovi1.jpg/330px-10.12.12TerryPratchettByLuigiNovi1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Sir Terence David John Pratchett was an English author, humorist, and satirist, best known for the Discworld series of 41 comic fantasy novels published between..."
+  },
+  "Gillian Flynn": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Gillian_Flynn_2014_%28cropped%29.jpg/330px-Gillian_Flynn_2014_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Gillian Schieber Flynn is an American author, screenwriter, and producer, best known for her thriller and mystery novels Sharp Objects (2006), Dark Places..."
+  },
+  "John Steinbeck": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/John_Steinbeck_1939_%28cropped%29.jpg/330px-John_Steinbeck_1939_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "John Ernst Steinbeck was an American writer and novelist. He was awarded the 1962 Nobel Prize in Literature \"for his realistic and imaginative writings..."
+  },
+  "E.L. James": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/E._L._James_-_2019_%28cropped%29.jpg/330px-E._L._James_-_2019_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Erika Mitchell, known by her pen name E. L."
+  },
+  "Jodi Picoult": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Jodi_Picoult%2C_San_Diego_Writers_Festival_2026.jpg/330px-Jodi_Picoult%2C_San_Diego_Writers_Festival_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jodi Lynn Picoult is an American writer. As of 2026, Picoult has published 30 novels, several short stories, and has also written several issues of Wonder Woman."
+  },
+  "Colleen Hoover": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Colleen_Hoover_Video_Call.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Margaret Colleen Hoover is an American author who primarily writes novels in the romance and young adult fiction genres."
+  },
+  "Anna Quindlen": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Anna_Quindlen.jpg/330px-Anna_Quindlen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Anna Marie Quindlen is an American author, journalist, and opinion columnist."
+  },
+  "J.D. Salinger": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/J._D._Salinger_%28Catcher_in_the_Rye_portrait%29.jpg/330px-J._D._Salinger_%28Catcher_in_the_Rye_portrait%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jerome David Salinger was an American writer best known for his 1951 novel The Catcher in the Rye."
+  },
+  "Richelle Mead": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Richelle_Mead_2018.jpg/330px-Richelle_Mead_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Richelle Mead is an American fantasy author best known for Georgina Kincaid, Vampire Academy, Bloodlines and the Dark Swan."
+  },
+  "Roald Dahl": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Roald_Dahl_%281982%29.jpg/330px-Roald_Dahl_%281982%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Roald Dahl was a British author of popular children's literature and short stories, a poet, screenwriter, and wartime fighter ace."
+  },
+  "Charles Dickens": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Dickens_Gurney_head.jpg/330px-Dickens_Gurney_head.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Charles John Huffam Dickens was an English writer and journalist. He created some of literature's best-known fictional characters, and is regarded by many as the..."
+  },
+  "Anne Frank": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Anne_Frank_passport_photo%2C_May_1942_%28cropped%29.jpg/330px-Anne_Frank_passport_photo%2C_May_1942_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Annelies Marie Frank was a German-born Jewish diarist and Holocaust victim. She gained worldwide notability posthumously for keeping a diary documenting her life..."
+  },
+  "Dr. Seuss": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Theodor_Seuss_Geisel_%2801037v%29.jpg/330px-Theodor_Seuss_Geisel_%2801037v%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Theodor Seuss Geisel was an American children's author, illustrator, animator, and cartoonist."
+  },
+  "Ernest Hemingway": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/ErnestHemingway.jpg/330px-ErnestHemingway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Ernest Miller Hemingway was an American novelist, short-story writer, and journalist. Known for an economical, understated style that influenced later..."
+  },
+  "Barbara Mooyaart-Doubleday": {
+    "photo_url": null,
+    "bio": ""
+  },
+  "Eleanor Roosevelt": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Eleanor_Roosevelt_at_the_United_Nations%2C_circa_1946-1947_%283x4_cropped%29.jpg/330px-Eleanor_Roosevelt_at_the_United_Nations%2C_circa_1946-1947_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Anna Eleanor Roosevelt was an American political figure, diplomat, and activist. She is the longest-serving first lady of the United States, during her husband..."
+  },
+  "郭清玲": {
+    "photo_url": null,
+    "bio": ""
+  },
+  "Shel Silverstein": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Portrait_of_Shel_Silverstein_in_c._1964_by_Jerry_Yulsman.jpg/330px-Portrait_of_Shel_Silverstein_in_c._1964_by_Jerry_Yulsman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Sheldon Allan Silverstein was an American writer, cartoonist, songwriter, and musician. Born and raised in Chicago, Illinois, Silverstein briefly attended..."
+  },
+  "Charlaine Harris": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Charlaine_Harris.JPG/330px-Charlaine_Harris.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jean Charlaine Harris Schulz is an American author who specializes in mysteries. She is best known for her book series The Southern Vampire Mysteries, which was..."
+  },
+  "Garth Williams": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/en/0/0a/TC-GarthWilliams5.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Garth Montgomery Williams was an American artist who came to prominence in the American postwar era as an illustrator of children's books."
+  },
+  "Douglas Adams": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Douglas_adams_portrait_cropped.jpg/330px-Douglas_adams_portrait_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Douglas Noël Adams was an English author, humourist, and screenwriter. He wrote The Hitchhiker's Guide to the Galaxy, which originated in 1978 as a BBC radio..."
+  },
+  "Janet Evanovich": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Janet_Evanovich_20100914.jpg/330px-Janet_Evanovich_20100914.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Janet Evanovich is an American writer. She began her career writing short contemporary romance novels under the pen name Steffie Hall, but gained fame authoring..."
+  },
+  "Nora Roberts": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/NoraRoberts.jpg/330px-NoraRoberts.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Nora Roberts is an American author of over 225 novels, known for romance published under her own name."
+  },
+  "C.M. Woodhouse": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/en/7/79/Christopher-Montague-Monty-Woodhouse-5th-Baron-Terrington.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Christopher Montague Woodhouse, 5th Baron Terrington, known as C. M."
+  },
+  "Russell Baker (Preface)": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Book_Beat_PBS_Baker_1972_%28cropped%29.jpg/330px-Book_Beat_PBS_Baker_1972_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Russell Wayne Baker was an American journalist, narrator, writer of Pulitzer Prize-winning satirical commentary and self-critical prose, and author of the..."
+  },
+  "Paulo Coelho": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Paulo_Coelho%2C_June_2024.jpg/330px-Paulo_Coelho%2C_June_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Paulo Coelho de Souza is a Brazilian lyricist and novelist. He has been a member of the Brazilian Academy of Letters since 2002."
+  },
+  "Berliani M. Nugrahani": {
+    "photo_url": null,
+    "bio": ""
+  },
+  "Lois Lowry": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Lois_Lowry_2016.jpg/330px-Lois_Lowry_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Lois Ann Lowry is an American writer. She is the author of many books for children and young adults, including The Giver Quartet, Number the Stars, the Anastasia..."
+  },
+  "Jim Butcher": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Jim_Butcher_by_Gage_Skidmore.jpg/330px-Jim_Butcher_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jim Butcher is an American author. He has written the contemporary fantasy The Dresden Files, Codex Alera, and Cinder Spires book series."
+  },
+  "Margaret Atwood": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Margaret_Atwood_%283x4_cropped%29.jpg/330px-Margaret_Atwood_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Margaret Eleanor Atwood is a Canadian novelist, poet, literary critic, and inventor. Since 1961, she has published 18 books of poetry, 18 novels, 11 books of..."
+  },
+  "Christopher Paolini": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Christopher_Paolini_2019.jpg/330px-Christopher_Paolini_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Christopher James Paolini is an American and Italian author. He is best known for The Inheritance Cycle, which consists of the books Eragon (2002), Eldest..."
+  },
+  "Sophie Kinsella": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Sophie_Kinsella.jpg/330px-Sophie_Kinsella.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Madeleine Sophie Wickham, known by her pen name Sophie Kinsella, was an English author. She is especially known for her best-selling Shopaholic series of novels."
+  },
+  "Kathryn Stockett": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Kathryn_Stockett_at_University_of_Alabama.jpg/330px-Kathryn_Stockett_at_University_of_Alabama.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Kathryn Stockett is an American novelist. She is known for her 2009 debut novel, The Help, which is about African-American maids working in white households in..."
+  },
+  "L.M. Montgomery": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/LMM_signed_photo.jpg/330px-LMM_signed_photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Lucy Maud Montgomery Macdonald was a Canadian author best known for a collection of novels, essays, short stories, and poetry beginning in 1908 with Anne of..."
+  },
+  "Robert Jordan": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Robert_Jordan.jpg/330px-Robert_Jordan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "James Oliver Rigney Jr., known by his pen name Robert Jordan, was an American author of epic fantasy."
+  },
+  "Philip Pullman": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Philip_Pullman_2005-04-16.png/330px-Philip_Pullman_2005-04-16.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Sir Philip Nicholas Outram Pullman is an English writer. He is best known for the fantasy trilogy His Dark Materials."
+  },
+  "Kurt Vonnegut Jr.": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Kurt_Vonnegut_by_Bernard_Gotfryd_%281965%29.jpg/330px-Kurt_Vonnegut_by_Bernard_Gotfryd_%281965%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Kurt Vonnegut was an American author known for his satirical and darkly humorous novels. His published work includes fourteen novels, three short-story..."
+  },
+  "Orson Scott Card": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Orson_Scott_Card_at_BYU_Symposium_20080216_closeup.jpg/330px-Orson_Scott_Card_at_BYU_Symposium_20080216_closeup.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Orson Scott Card is an American writer known best for his science fiction works. As of 2024, he is the only person to have won a Hugo Award and a Nebula Award in..."
+  },
+  "Quentin Blake": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL236943A-M.jpg?default=false",
+    "bio": "Sir Quentin Saxby Blake is an English cartoonist, caricaturist, illustrator and children's writer."
+  },
+  "Diana Gabaldon": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Diana_Gabaldon_by_Gage_Skidmore.jpg/330px-Diana_Gabaldon_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Diana J. Gabaldon is an American author and television writer."
+  },
+  "Liane Moriarty": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Liane_Moriarty_on_GBH.jpg/330px-Liane_Moriarty_on_GBH.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Liane Moriarty is an Australian author. She began her career in advertising and marketing before publishing her first novel, Three Wishes, in 2003."
+  },
+  "Kiera Cass": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Kiera_Cass.jpg/330px-Kiera_Cass.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Kiera Cass is an American writer of young adult fiction, best known for The Selection series."
+  },
+  "Paula Hawkins": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Paula_Hawkins_G%C3%B6teborg_Book_Fair_2015.jpg/330px-Paula_Hawkins_G%C3%B6teborg_Book_Fair_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Paula Hawkins is a Rhodesian/Zimbabwean-British author best known for her top-selling psychological thriller novel The Girl on the Train (2015), which deals with..."
+  },
+  "Ray Bradbury": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Ray_Bradbury_%281975%29_-cropped-.jpg/330px-Ray_Bradbury_%281975%29_-cropped-.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Ray Douglas Bradbury was an American author and screenwriter. One of the most celebrated 20th-century American writers, he worked in a variety of genres..."
+  },
+  "Michael Crichton": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/MichaelCrichton_2.jpg/330px-MichaelCrichton_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "John Michael Crichton was an American author and filmmaker. His books have sold over 200 million copies worldwide, and over a dozen have been adapted into films."
+  },
+  "Mark Twain": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Mark_Twain_by_AF_Bradley_%28cropped_2%29.jpg/330px-Mark_Twain_by_AF_Bradley_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Samuel Langhorne Clemens, known by the pen name Mark Twain, was an American writer, humorist, and essayist."
+  },
+  "Jojo Moyes": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Paris_-_Salon_du_livre_de_Paris_2017_-_Jojo_Moyes_-_001_%28cropped%29.jpg/330px-Paris_-_Salon_du_livre_de_Paris_2017_-_Jojo_Moyes_-_001_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Pauline Sara Jo Moyes, known professionally as Jojo Moyes, is an English journalist and, since 2002, an award-winning romance novelist, number-one New York Times..."
+  },
+  "James Noel Smith": {
+    "photo_url": null,
+    "bio": ""
+  },
+  "Malcolm Gladwell": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Malcolm_Gladwell%2C_author%2C_at_SXSW_2025_02_%28cropped%29.jpg/330px-Malcolm_Gladwell%2C_author%2C_at_SXSW_2025_02_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Malcolm Timothy Gladwell is a British-Canadian journalist, author, and public speaker. He has been a staff writer for The New Yorker since 1996."
+  },
+  "William Golding": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/William_Golding_1983.jpg/330px-William_Golding_1983.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Sir William Gerald Golding was a British novelist, playwright, and poet. Best known for his debut novel Lord of the Flies (1954), Golding published another 12..."
+  },
+  "Markus Zusak": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Markus_Zusak_2019_%28cropped%29.jpg/330px-Markus_Zusak_2019_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Markus Zusak is an Australian-German writer. He is best known for The Book Thief and The Messenger, two novels that became international bestsellers."
+  },
+  "James Dashner": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/James_Dashner_%2814595088277%29.jpg/330px-James_Dashner_%2814595088277%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "James Smith Dashner is an American writer known for speculative fiction. Many of his books are primarily aimed at children or young adults."
+  },
+  "Rainbow Rowell": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Rainbow_Rowell_2019_Texas_Book_Festival.jpg/330px-Rainbow_Rowell_2019_Texas_Book_Festival.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Rainbow Rowell is an American author known for young adult and adult contemporary novels. Her young adult novels Eleanor & Park (2012), Fangirl (2013), and Carry..."
+  },
+  "Alan R. Clarke": {
+    "photo_url": null,
+    "bio": ""
+  },
+  "Haruki Murakami": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Conversatorio_Haruki_Murakami_%2812_de_12%29_%2845747009452%29_%28cropped%29.jpg/330px-Conversatorio_Haruki_Murakami_%2812_de_12%29_%2845747009452%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Haruki Murakami is a Japanese writer. Novels, essays, and short stories have been best-sellers in Japan and internationally, with his work translated into 50..."
+  },
+  "Marissa Meyer": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Marissa_Meyer_by_Gage_Skidmore.jpg/330px-Marissa_Meyer_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Marissa Meyer is an American novelist. A large portion of her bibliography is centered on retellings of fairy tales."
+  },
+  "Lee Child": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Lee_Child%2C_Bouchercon_2010.jpg/330px-Lee_Child%2C_Bouchercon_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "James Dover Grant, primarily known by his pen name Lee Child, is a British author who writes thriller novels and is best known for his Jack Reacher novel series."
+  },
+  "Lemony Snicket": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/en/1/1a/Patrick_Warburton_as_Lemony_Snicket.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Lemony Snicket is the pen name of American author Daniel Handler and a fictional character of his creation."
+  },
+  "Paavo Emil Cajander": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Paavo_Cajander_%28Tietosanakirja%29.jpg/330px-Paavo_Cajander_%28Tietosanakirja%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Paavo Emil Cajander was a Finnish poet and translator."
+  },
+  "P.C. Cast": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL12264006A-M.jpg?default=false",
+    "bio": "Phyllis Christine Cast is an American romance/fantasy author, known for the House of Night series she writes and her daughter Kristin Cast edits, as well as her..."
+  },
+  "John Seelye": {
+    "photo_url": null,
+    "bio": ""
+  },
+  "Kristin Cast": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL4135199A-M.jpg?default=false",
+    "bio": "Kristin F. Cast is an American author of young adult books and graphic novels, best known for the House of Night series and Sisters of Salem series, written with..."
+  },
+  "Louisa May Alcott": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Louisa_May_Alcott%2C_c._1870_-_Warren%27s_Portraits%2C_Boston.jpg/330px-Louisa_May_Alcott%2C_c._1870_-_Warren%27s_Portraits%2C_Boston.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Louisa May Alcott was an American novelist, short story writer, and poet best known for writing the novel Little Women (1868) and its sequels Good Wives (1869)..."
+  },
+  "Kristin Hannah": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL30522A-M.jpg?default=false",
+    "bio": "Kristin Hannah is an American writer. Her most notable works include Winter Garden, The Nightingale, Firefly Lane, The Great Alone, and The Four Winds."
+  },
+  "Alice Sebold": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Alice_Sebold_1_by_David_Shankbone.jpg/330px-Alice_Sebold_1_by_David_Shankbone.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Alice Sebold is an American author. She is known for her novels The Lovely Bones and The Almost Moon, and a memoir, Lucky."
+  },
+  "Elizabeth Gilbert": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Elizabeth_Gilbert_at_TED.jpg/330px-Elizabeth_Gilbert_at_TED.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Elizabeth Gilbert is an American journalist and author. Her 2006 memoir, Eat, Pray, Love, has sold over 12 million copies and has been translated into over 30..."
+  },
+  "Jeffrey Eugenides": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Nick_Cave_and_Jeffrey_Eugenides_%28cropped%29.jpg/330px-Nick_Cave_and_Jeffrey_Eugenides_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jeffrey Kent Eugenides is an American author. He has written numerous short stories and essays, as well as three novels: The Virgin Suicides (1993), Middlesex..."
+  },
+  "Arthur Conan Doyle": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Arthur_Conan_Doyle_by_Walter_Benington%2C_1914.png/330px-Arthur_Conan_Doyle_by_Walter_Benington%2C_1914.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Sir Arthur Ignatius Conan Doyle was a British writer and physician. He is best known for his four novels and fifty-six short stories about the fictional..."
+  },
+  "Ken Follett": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Ken_Follett_official.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Kenneth Martin Follett is a Welsh author of thrillers and historical novels who has sold nearly 200 million copies of his works."
+  },
+  "Brett Helquist": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL1514640A-M.jpg?default=false",
+    "bio": "Brett L. Helquist is an American illustrator best known for his work in the children's book series A Series of Unfortunate Events."
+  },
+  "Arthur Golden": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL2645460A-M.jpg?default=false",
+    "bio": "Arthur Sulzberger Golden is an American writer. He is the author of the bestselling novel Memoirs of a Geisha (1997)."
+  },
+  "Mitch Albom": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Mitch_Albom%27s_book_signing_2010-09-02.jpg/330px-Mitch_Albom%27s_book_signing_2010-09-02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Mitchell David Albom is an American author, sports journalist, talk show host, and philanthropist."
+  },
+  "E.B. White": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/EB_White_and_his_dog_Minnie.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Elwyn Brooks White was an American writer, essayist, and a contributing editor for The New Yorker magazine."
+  },
+  "Dean Koontz": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Dean_Koontz_%28coleci%C3%B3n_de_libros%29.jpg/330px-Dean_Koontz_%28coleci%C3%B3n_de_libros%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Dean Ray Koontz is an American author. His novels are billed as suspense thrillers, but frequently incorporate elements of horror, fantasy, science fiction..."
+  },
+  "J.R. Ward": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL14054541A-M.jpg?default=false",
+    "bio": "Jessica Bird is an American novelist. She writes contemporary romance novels under the name Jessica Bird and paranormal romance under the pen name J."
+  },
+  "Isaac Asimov": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Isaac.Asimov01.jpg/330px-Isaac.Asimov01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Isaac Asimov was an American writer and professor of biochemistry at Boston University. During his lifetime, Asimov was considered one of the \"Big Three\" science..."
+  },
+  "Barnett Freedman": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL4407035A-M.jpg?default=false",
+    "bio": "Barnett Freedman was a British painter, commercial designer, book illustrator, typographer, and lithographer."
+  },
+  "Michael Mason": {
+    "photo_url": null,
+    "bio": "Michael Paul Mason, sometimes credited as Michael Mason, is an American writer, author, editor, and journalist."
+  },
+  "Charlotte Brontë": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Charlotte_Bront%C3%AB_by_Patrick_Branwell_Bront%C3%AB_restored.jpg/330px-Charlotte_Bront%C3%AB_by_Patrick_Branwell_Bront%C3%AB_restored.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Charlotte Nicholls, commonly known by her maiden name Charlotte Brontë, was an English novelist and poet, and was the elder sister of Emily, Anne and Branwell..."
+  },
+  "Aldous Huxley": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/ALDOUS_LEONARD_HUXLEY_1894_-_1963_NOVELISTA_ENSAYISTA_Y_POETA_INGLES_%2813451350533%29.jpg/330px-ALDOUS_LEONARD_HUXLEY_1894_-_1963_NOVELISTA_ENSAYISTA_Y_POETA_INGLES_%2813451350533%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Aldous Leonard Huxley was an English writer and philosopher. His bibliography spans nearly 50 books, including non-fiction works, as well as essays, narratives..."
+  },
+  "Jon Krakauer": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Author_Jon_Krakauer_Highlights_Governor_Wolf%E2%80%99s_%E2%80%9CIt%E2%80%99s_On_Us_PA%E2%80%9D_Campaign%2C_Need_to_Address_Campus_Sexual_Assault_%28cropped%29.jpg/330px-Author_Jon_Krakauer_Highlights_Governor_Wolf%E2%80%99s_%E2%80%9CIt%E2%80%99s_On_Us_PA%E2%80%9D_Campaign%2C_Need_to_Address_Campus_Sexual_Assault_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jon Krakauer is an American writer and mountaineer. He is the author of bestselling nonfiction books—Into the Wild; Into Thin Air; Under the Banner of Heaven..."
+  },
+  "Anne Rice": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Anne_Rice.jpg/330px-Anne_Rice.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Anne Rice was an American author of Gothic fiction, erotic literature, and Bible fiction. She is best known for writing The Vampire Chronicles."
+  },
+  "Andy Weir": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Andy_Weir_by_Gage_Skidmore.jpg/330px-Andy_Weir_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Andy Weir is an American novelist. His 2011 novel The Martian was adapted into the 2015 film of the same name."
+  },
+  "David Sedaris": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/David_Sedaris-4724.jpg/330px-David_Sedaris-4724.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "David Raymond Sedaris is an American humorist, comedian, author, and radio contributor. He was publicly recognized in 1992 when National Public Radio broadcast..."
+  },
+  "Richard Howard": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL910384A-M.jpg?default=false",
+    "bio": "Richard Joseph Howard, adopted as Richard Joseph Orwitz, was an American poet, literary critic, essayist, teacher, and translator."
+  },
+  "Maggie Stiefvater": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Maggie_Stiefvater_Blue_Tile_.jpg/330px-Maggie_Stiefvater_Blue_Tile_.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Margaret Stiefvater is an American author who is best known for her young adult fantasy series The Wolves of Mercy Falls and The Raven Cycle."
+  },
+  "Franz Kafka": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Franz_Kafka%2C_1923.jpg/330px-Franz_Kafka%2C_1923.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Franz Kafka was a German-language Jewish writer from Prague. Widely regarded as a major figure of 20th-century literature, his works fuse elements of realism and..."
+  },
+  "Audrey Niffenegger": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/AudreyNiffenegger.jpg/330px-AudreyNiffenegger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Audrey Niffenegger is an American writer, artist, and academic. Her debut novel, The Time Traveler's Wife, published in 2003, was a bestseller."
+  },
+  "Oscar Wilde": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Oscar_Wilde_by_Napoleon_Sarony._Three-quarter-length_photograph%2C_seated_%28cropped%29.jpg/330px-Oscar_Wilde_by_Napoleon_Sarony._Three-quarter-length_photograph%2C_seated_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Oscar Fingal O'Fflahertie Wills Wilde was an Irish author, poet and playwright. After writing in different literary styles throughout the 1880s, he became one of..."
+  }
+}
