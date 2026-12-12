@@ -1409,6 +1409,35 @@ function App() {
   const [detailBook, setDetailBook] = useState(null)
   const [detailReturnPage, setDetailReturnPage] = useState('home')
   const [detailAuthorMeta, setDetailAuthorMeta] = useState(null)
+  const [selectedAuthorMeta, setSelectedAuthorMeta] = useState(null)
+
+  useEffect(() => {
+    if (!selectedAuthor) {
+      setSelectedAuthorMeta(null)
+      return
+    }
+    const localMatch = popularAuthors.find(
+      (a) => String(a.name || '').trim().toLowerCase() === String(selectedAuthor).trim().toLowerCase()
+    )
+    if (localMatch) {
+      setSelectedAuthorMeta(localMatch)
+      return
+    }
+    let cancelled = false
+    const fetchSelectedMeta = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/authors/popular?q=${encodeURIComponent(selectedAuthor)}&limit=1`)
+        if (!res.ok) return
+        const data = await res.json()
+        const match = (data.authors || [])[0] || null
+        if (!cancelled) setSelectedAuthorMeta(match)
+      } catch {
+        if (!cancelled) setSelectedAuthorMeta(null)
+      }
+    }
+    fetchSelectedMeta()
+    return () => { cancelled = true }
+  }, [selectedAuthor, popularAuthors])
 
   useEffect(() => {
     const rawAuthors = detailBook?.authors || ''
@@ -3875,9 +3904,6 @@ function App() {
                             <div className="author-books-count-row">
                               {author.book_count} {author.book_count === 1 ? 'book' : 'books'}
                             </div>
-                            {author.bio && (
-                              <p className="author-bio-snippet">{author.bio}</p>
-                            )}
                           </div>
                           <span style={{ color: 'var(--forest-deep)', fontWeight: 'bold', fontSize: '1.05rem', marginLeft: 'auto', paddingLeft: '0.4rem', flexShrink: 0 }}>→</span>
                         </div>
@@ -3953,6 +3979,48 @@ function App() {
                 ← Back to All Authors
               </button>
 
+              {/* Author Profile Header: Photo + Name + Total Books + About the Author */}
+              {(() => {
+                const totalBooksCount = authorTotalAvailable || selectedAuthorMeta?.book_count || authorBooks.length
+                return (
+                  <div className="author-profile-banner">
+                    <div className="author-profile-top">
+                      <div className="author-avatar-badge author-profile-avatar">
+                        {selectedAuthorMeta?.photo_url ? (
+                          <img
+                            src={selectedAuthorMeta.photo_url}
+                            alt={selectedAuthor}
+                            className="author-avatar-img"
+                            onError={(e) => {
+                              e.target.style.display = 'none';
+                              if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex';
+                            }}
+                          />
+                        ) : null}
+                        <span style={{ display: selectedAuthorMeta?.photo_url ? 'none' : 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}>
+                          {getAuthorInitials(selectedAuthor)}
+                        </span>
+                      </div>
+                      <div className="author-profile-identity">
+                        <h1 className="author-profile-name">{selectedAuthor}</h1>
+                        {totalBooksCount > 0 && (
+                          <div className="author-profile-count">
+                            {totalBooksCount} {totalBooksCount === 1 ? 'book' : 'books'} in ShelfKnows
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {selectedAuthorMeta?.bio && (
+                      <div className="author-profile-about-wrap">
+                        <div className="author-profile-about-heading">About the Author</div>
+                        <p className="author-profile-bio">{selectedAuthorMeta.bio}</p>
+                      </div>
+                    )}
+                  </div>
+                )
+              })()}
+
               {/* Author Details Header */}
               <div className="author-selected-header">
                 <div>
@@ -3961,9 +4029,6 @@ function App() {
                   </h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.35rem' }}>
                     Explore celebrated books, reader favorites, and hidden gems curated for your shelf.
-                  </p>
-                  <p className="clickable-title-hint" style={{ textAlign: 'left', marginTop: '0.45rem' }}>
-                    Curious what a book is actually about before reading? Tap any book title to see its synopsis, insights from our beloved Picky, details about the incredible authors &amp; more.
                   </p>
                 </div>
               </div>
