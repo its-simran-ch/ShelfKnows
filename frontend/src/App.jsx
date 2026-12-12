@@ -3131,18 +3131,15 @@ function App() {
             {/* Results Header & Grid (Appears when search is initiated or results exist) */}
             {(books.length > 0 || loading || error || query) && (
               <>
-                <div className="section-editorial-header">
-                  <h2
-                    className="section-title-serif"
-                    style={query ? { fontSize: 'clamp(1.3rem, 2.2vw, 1.8rem)', lineHeight: 1.32 } : undefined}
-                  >
+                <div className="section-editorial-header" style={{ marginTop: '3.2rem' }}>
+                  <h2 className="section-title-serif">
                     {query ? (() => {
                       const rawName = profile?.full_name || user?.user_metadata?.full_name || ''
                       const firstName = rawName.trim().split(/\s+/)[0] || 'there'
                       const count = books.length > 0 ? books.length : Number(topK)
                       return (
                         <>
-                          <span className="title-prefix-italic">
+                          <span>
                             Hey {firstName}, here are my top {count} book {count === 1 ? 'recommendation' : 'recommendations'} for
                           </span>{' '}
                           <span className="title-query-cream">"{query}"</span>
