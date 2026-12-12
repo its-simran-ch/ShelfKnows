@@ -2308,44 +2308,30 @@ function App() {
         key={`${keyPrefix}_${book.book_id || idx}`}
         className="book-card-atelier"
       >
-        {/* Left Cover Column + Ask Picky Button */}
-        <div className="card-left-cover-col">
+        {/* Top Cover Image */}
+        <div
+          className="card-top-cover-wrap"
+          onClick={() => openBookDetailPage(book, returnPage)}
+          style={{ cursor: 'pointer' }}
+          title={`View details for ${book.title}`}
+        >
+          {book.image_url ? (
+            <img
+              src={book.image_url}
+              alt={book.title}
+              className="card-cover-image"
+              onError={(e) => {
+                e.target.style.display = 'none';
+                e.target.nextSibling.style.display = 'flex';
+              }}
+            />
+          ) : null}
           <div
-            className="card-top-cover-wrap"
-            onClick={() => openBookDetailPage(book, returnPage)}
-            style={{ cursor: 'pointer', marginRight: 0 }}
-            title={`View details for ${book.title}`}
+            className="card-cover-fallback"
+            style={{ display: book.image_url ? 'none' : 'flex' }}
           >
-            {book.image_url ? (
-              <img
-                src={book.image_url}
-                alt={book.title}
-                className="card-cover-image"
-                onError={(e) => {
-                  e.target.style.display = 'none';
-                  e.target.nextSibling.style.display = 'flex';
-                }}
-              />
-            ) : null}
-            <div
-              className="card-cover-fallback"
-              style={{ display: book.image_url ? 'none' : 'flex' }}
-            >
-              {book.title}
-            </div>
+            {book.title}
           </div>
-
-          <button
-            type="button"
-            className={`btn-card-action btn-ask-ai-pill card-picky-under-cover-btn ${isAiOpen && aiState ? 'active' : ''}`}
-            onClick={(e) => {
-              e.stopPropagation()
-              handleAskAiAboutBook(book, contextHint)
-            }}
-            disabled={isAiLoading}
-          >
-            {isAiLoading ? 'Picky is thinking...' : 'Ask Picky: Why You Should Read This'}
-          </button>
         </div>
 
         {/* Body Content */}
@@ -2405,6 +2391,18 @@ function App() {
               }}
             >
               Discover More Like This
+            </button>
+
+            <button
+              type="button"
+              className={`btn-card-action btn-ask-ai-pill ${isAiOpen && aiState ? 'active' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                handleAskAiAboutBook(book, contextHint)
+              }}
+              disabled={isAiLoading}
+            >
+              {isAiLoading ? 'Picky is thinking...' : 'Ask Picky: Why Read This?'}
             </button>
           </div>
 
@@ -3658,7 +3656,7 @@ function App() {
                             onClick={() => handleAskAiAboutBook(detailBook, query)}
                             disabled={isDetailAiLoading}
                           >
-                            {isDetailAiLoading ? '✨ Picky is thinking...' : 'Ask Picky: Why You Should Read This'}
+                            {isDetailAiLoading ? '✨ Picky is thinking...' : 'Ask Picky: Why Read This?'}
                           </button>
                         </div>
 
