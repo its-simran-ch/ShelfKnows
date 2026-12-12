@@ -2336,13 +2336,26 @@ function App() {
 
         {/* Body Content */}
         <div className="card-body-atelier">
-          <h3
-            className="card-book-title card-book-title-link"
-            onClick={() => openBookDetailPage(book, returnPage)}
-            title={`View details for ${book.title}`}
-          >
-            {book.title}
-          </h3>
+          <div className="card-title-picky-header">
+            <h3
+              className="card-book-title card-book-title-link"
+              onClick={() => openBookDetailPage(book, returnPage)}
+              title={`View details for ${book.title}`}
+            >
+              {book.title}
+            </h3>
+            <button
+              type="button"
+              className={`btn-card-action btn-ask-ai-pill card-picky-top-btn ${isAiOpen && aiState ? 'active' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                handleAskAiAboutBook(book, contextHint)
+              }}
+              disabled={isAiLoading}
+            >
+              {isAiLoading ? 'Picky is thinking...' : 'Ask Picky: Why You Should Read This'}
+            </button>
+          </div>
           <div className="card-book-author">
             <div>By {book.authors || 'Unknown Author'}</div>
             {formatBookMetaLine(book) && (
@@ -2391,20 +2404,6 @@ function App() {
               }}
             >
               Discover More Like This
-            </button>
-          </div>
-
-          <div className="card-picky-row">
-            <button
-              type="button"
-              className={`btn-card-action btn-ask-ai-pill ${isAiOpen && aiState ? 'active' : ''}`}
-              onClick={(e) => {
-                e.stopPropagation()
-                handleAskAiAboutBook(book, contextHint)
-              }}
-              disabled={isAiLoading}
-            >
-              {isAiLoading ? '✨ Picky is thinking...' : 'Ask Picky: Why You Should Read This'}
             </button>
           </div>
 

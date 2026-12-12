@@ -5808,6 +5808,39 @@ select.recommend-input:focus {
 
 
 /* Ask AI: Should I Read This? Button & Response Box */
+.card-title-picky-header {
+  order: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.card-title-picky-header .card-book-title {
+  margin-bottom: 0 !important;
+  flex: 1;
+  min-width: 0;
+}
+
+.card-picky-top-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  padding: 0.42rem 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .card-title-picky-header {
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .card-picky-top-btn {
+    white-space: normal;
+  }
+}
+
 .card-picky-row {
   order: 7;
   display: flex;
