@@ -5938,3 +5938,68 @@ select.recommend-input:focus {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+
+/* Clickable-Title Hint & About the Author Section on Book Detail Page */
+.clickable-title-hint {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-style: italic;
+  line-height: 1.5;
+  max-width: 720px;
+  margin: 0.55rem auto 0 auto;
+}
+
+.book-detail-author-bio-section {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-warm);
+}
+
+.book-detail-author-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  margin-top: 0.6rem;
+}
+
+.book-detail-author-bio-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-detail-author-bio-name {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.book-detail-author-bio-count {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+.book-detail-author-bio-text {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-dark);
+  margin: 0.5rem 0 0.6rem 0;
+}
+
+.book-detail-author-link-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--forest-deep);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.book-detail-author-link-btn:hover {
+  opacity: 0.8;
+}

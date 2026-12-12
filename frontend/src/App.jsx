@@ -1408,6 +1408,30 @@ function App() {
   const [selectedArticleId, setSelectedArticleId] = useState(getInitialArticleId)
   const [detailBook, setDetailBook] = useState(null)
   const [detailReturnPage, setDetailReturnPage] = useState('home')
+  const [detailAuthorMeta, setDetailAuthorMeta] = useState(null)
+
+  useEffect(() => {
+    const rawAuthors = detailBook?.authors || ''
+    const primaryAuthor = String(rawAuthors).split(',')[0].trim()
+    if (!detailBook || !primaryAuthor || primaryAuthor.toLowerCase() === 'unknown author') {
+      setDetailAuthorMeta(null)
+      return
+    }
+    let cancelled = false
+    const loadAuthorMeta = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/authors/popular?q=${encodeURIComponent(primaryAuthor)}&limit=1`)
+        if (!res.ok) return
+        const data = await res.json()
+        const match = (data.authors || [])[0] || null
+        if (!cancelled) setDetailAuthorMeta(match)
+      } catch {
+        if (!cancelled) setDetailAuthorMeta(null)
+      }
+    }
+    loadAuthorMeta()
+    return () => { cancelled = true }
+  }, [detailBook])
 
   const openBookDetailPage = (book, returnTo) => {
     if (!book) return
@@ -3152,6 +3176,11 @@ function App() {
                       </>
                     )}
                   </h2>
+                  {!loading && books.length > 0 && (
+                    <p className="clickable-title-hint">
+                      Curious what a book is actually about before reading? Tap any book title to see its synopsis, insights from our beloved Picky, details about the incredible authors &amp; more.
+                    </p>
+                  )}
                 </div>
 
                 {loading && (
@@ -3262,6 +3291,9 @@ function App() {
                   <h2 className="section-title-serif">Books Your Shelf Thinks You'll Love</h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.4rem' }}>
                     Based on the stories you've saved, here are 5 reads that quietly match your vibe.
+                  </p>
+                  <p className="clickable-title-hint">
+                    Curious what a book is actually about before reading? Tap any book title to see its synopsis, insights from our beloved Picky, details about the incredible authors &amp; more.
                   </p>
                 </div>
 
@@ -3620,6 +3652,56 @@ function App() {
                   </div>
 
                   {(() => {
+                    const primaryAuthor = String(detailBook.authors || '').split(',')[0].trim()
+                    if (!primaryAuthor || primaryAuthor.toLowerCase() === 'unknown author') return null
+                    return (
+                      <div className="book-detail-section-block book-detail-author-bio-section">
+                        <h2 className="book-detail-section-heading">About the Author</h2>
+                        <div className="book-detail-author-card">
+                          <div className="author-avatar-badge" style={{ flexShrink: 0 }}>
+                            {detailAuthorMeta?.photo_url ? (
+                              <img
+                                src={detailAuthorMeta.photo_url}
+                                alt={primaryAuthor}
+                                className="author-avatar-img"
+                                onError={(e) => {
+                                  e.target.style.display = 'none';
+                                  if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex';
+                                }}
+                              />
+                            ) : null}
+                            <span style={{ display: detailAuthorMeta?.photo_url ? 'none' : 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}>
+                              {getAuthorInitials(primaryAuthor)}
+                            </span>
+                          </div>
+                          <div className="book-detail-author-bio-body">
+                            <div className="book-detail-author-bio-name">{primaryAuthor}</div>
+                            {detailAuthorMeta?.book_count ? (
+                              <div className="book-detail-author-bio-count">
+                                {detailAuthorMeta.book_count} {detailAuthorMeta.book_count === 1 ? 'book' : 'books'} in ShelfKnows
+                              </div>
+                            ) : null}
+                            {detailAuthorMeta?.bio ? (
+                              <p className="book-detail-author-bio-text">{detailAuthorMeta.bio}</p>
+                            ) : null}
+                            <button
+                              type="button"
+                              className="book-detail-author-link-btn"
+                              onClick={() => {
+                                setDetailBook(null)
+                                navigateTo('authors')
+                                handleSelectAuthor(primaryAuthor)
+                              }}
+                            >
+                              Explore all books by {primaryAuthor} →
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  })()}
+
+                  {(() => {
                     const dKey = getBookKey(detailBook)
                     const dAi = askAiResults[dKey]
                     const isDetailAiLoading = askAiLoadingKey === dKey
@@ -3879,6 +3961,9 @@ function App() {
                   </h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.35rem' }}>
                     Explore celebrated books, reader favorites, and hidden gems curated for your shelf.
+                  </p>
+                  <p className="clickable-title-hint" style={{ textAlign: 'left', marginTop: '0.45rem' }}>
+                    Curious what a book is actually about before reading? Tap any book title to see its synopsis, insights from our beloved Picky, details about the incredible authors &amp; more.
                   </p>
                 </div>
               </div>
