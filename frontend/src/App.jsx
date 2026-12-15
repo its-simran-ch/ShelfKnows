@@ -3351,7 +3351,7 @@ function App() {
               <div className="section-editorial-header">
                 <h2 className="section-title-serif">Top Rated Books from the ShelfKnows Community</h2>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.4rem' }}>
-                  The top-rated stories recommended by your fellow readers. Tap 'Discover More Like This' on any book to find similar reads.
+                  The top-rated stories recommended by your fellow readers.
                 </p>
               </div>
 
