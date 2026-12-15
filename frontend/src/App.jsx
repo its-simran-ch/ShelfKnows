@@ -3906,7 +3906,7 @@ function App() {
                           <div className="author-info-content">
                             <div className="author-info-name">{author.name}</div>
                             <div className="author-books-count-row">
-                              {author.book_count} {author.book_count === 1 ? 'book' : 'books'}
+                              {author.book_count} {author.book_count === 1 ? 'book' : 'books'} in ShelfKnows
                             </div>
                             {(author.total_ratings > 0 || author.avg_rating > 0) && (
                               <div className="author-card-stats-row">
@@ -4095,7 +4095,7 @@ function App() {
                         {totalBooksCount > 0 && (
                           <div className="author-profile-books-wrap">
                             <span className="author-books-count-row">
-                              {totalBooksCount} {totalBooksCount === 1 ? 'book' : 'books'}
+                              {totalBooksCount} {totalBooksCount === 1 ? 'book' : 'books'} in ShelfKnows
                             </span>
                           </div>
                         )}
