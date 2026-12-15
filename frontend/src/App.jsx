@@ -3976,9 +3976,31 @@ function App() {
                 ← Back to All Authors
               </button>
 
-              {/* Author Profile Header: Photo + Name + Total Books + About the Author */}
+              {/* Author Profile Header: Photo + Name + Total Books Pill + Genres + About the Author (No White Box) */}
               {(() => {
                 const totalBooksCount = authorTotalAvailable || selectedAuthorMeta?.book_count || authorBooks.length
+                const genreCounts = {}
+                authorBooks.forEach((b) => {
+                  String(b.genres || '')
+                    .split(',')
+                    .map((g) => g.trim())
+                    .filter(Boolean)
+                    .forEach((g) => {
+                      genreCounts[g] = (genreCounts[g] || 0) + 1
+                    })
+                })
+                let authorGenres = Object.entries(genreCounts)
+                  .sort((a, b) => b[1] - a[1])
+                  .map(([g]) => g)
+                  .slice(0, 4)
+                if (authorGenres.length === 0 && selectedAuthorMeta?.genre) {
+                  authorGenres = String(selectedAuthorMeta.genre)
+                    .split(',')
+                    .map((g) => g.trim())
+                    .filter(Boolean)
+                    .slice(0, 4)
+                }
+
                 return (
                   <div className="author-profile-banner">
                     <div className="author-profile-top">
@@ -4000,11 +4022,18 @@ function App() {
                       </div>
                       <div className="author-profile-identity">
                         <h1 className="author-profile-name">{selectedAuthor}</h1>
-                        {totalBooksCount > 0 && (
-                          <div className="author-profile-count">
-                            {totalBooksCount} {totalBooksCount === 1 ? 'book' : 'books'} in ShelfKnows
-                          </div>
-                        )}
+                        <div className="author-profile-meta-pills">
+                          {totalBooksCount > 0 && (
+                            <span className="author-books-count-row">
+                              {totalBooksCount} {totalBooksCount === 1 ? 'book' : 'books'}
+                            </span>
+                          )}
+                          {authorGenres.map((g, gIdx) => (
+                            <span key={gIdx} className="author-profile-genre-pill">
+                              {g}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
 
@@ -4019,7 +4048,7 @@ function App() {
               })()}
 
               {/* Author Details Header */}
-              <div className="author-selected-header">
+              <div className="author-selected-header" style={{ marginTop: '1.25rem' }}>
                 <div>
                   <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2.4rem', color: 'var(--forest-deep)', margin: 0 }}>
                     {`The ${selectedAuthor} Collection`}

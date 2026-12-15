@@ -7,6 +7,7 @@ and save to data/authors_meta.json.
 import json
 import os
 import re
+import sys
 import time
 import urllib.parse
 import pandas as pd
@@ -47,15 +48,21 @@ def get_top_authors(limit=120):
     return grouped["single_author"].head(limit).tolist()
 
 
-def shorten_bio(text, max_chars=165):
+def shorten_bio(text, max_chars=360):
     clean = re.sub(r"\s+", " ", str(text or "")).strip()
     if not clean:
         return ""
-    # Take first 1-2 sentences cleanly
-    sentences = re.split(r"(?<=[.!?])\s+", clean)
+    # Split on real sentence endings, ignoring initials like "J. K." or "Jr."
+    sentences = re.split(
+        r"(?<!\b[A-Z])(?<!\b[A-Z][a-z])(?<!\bJr)(?<!\bSr)(?<!\bDr)(?<!\bMr)(?<!\bMs)(?<=[.!?])\s+",
+        clean,
+    )
     bio = sentences[0]
-    if len(sentences) > 1 and len(bio) < 90:
-        bio = f"{bio} {sentences[1]}"
+    for s in sentences[1:3]:
+        if len(bio) + 1 + len(s) <= max_chars:
+            bio = f"{bio} {s}"
+        else:
+            break
     if len(bio) > max_chars:
         bio = bio[: max_chars - 3].rsplit(" ", 1)[0].rstrip(",;:") + "..."
     return bio
@@ -146,8 +153,9 @@ def main():
     authors = get_top_authors(limit=120)
     print(f"Fetching metadata for {len(authors)} top authors...")
 
+    refresh_all = "--refresh" in sys.argv
     for idx, name in enumerate(authors, 1):
-        if name in existing and existing[name].get("bio"):
+        if not refresh_all and name in existing and existing[name].get("bio"):
             continue
         photo, bio = fetch_wikipedia_author(name)
         if not photo:
