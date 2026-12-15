@@ -1567,6 +1567,7 @@ function App() {
   }, [selectedAuthor, popularAuthors])
   const [authorBooks, setAuthorBooks] = useState([])
   const [authorTotalAvailable, setAuthorTotalAvailable] = useState(0)
+  const [authorProfileStats, setAuthorProfileStats] = useState(null)
   const [loadingAuthorBooks, setLoadingAuthorBooks] = useState(false)
   const [authorCurrentPage, setAuthorCurrentPage] = useState(1)
   const AUTHOR_BOOKS_PER_PAGE = 5
@@ -2200,6 +2201,7 @@ function App() {
     setLoadingAuthorBooks(true)
     setAuthorBooks([])
     setAuthorTotalAvailable(0)
+    setAuthorProfileStats(null)
     try {
       const res = await fetch(`${API_BASE_URL}/api/authors/books?author=${encodeURIComponent(authorName)}&limit=500`)
       if (res.ok) {
@@ -2209,6 +2211,11 @@ function App() {
         })
         setAuthorBooks(sortedAuthorBooks)
         setAuthorTotalAvailable(data.total_available || sortedAuthorBooks.length)
+        setAuthorProfileStats({
+          total_ratings: data.total_ratings ?? null,
+          avg_rating: data.avg_rating ?? null,
+          top_genres: Array.isArray(data.top_genres) ? data.top_genres : null,
+        })
       }
     } catch (err) {
       console.error("Failed to fetch author books:", err)
@@ -3901,6 +3908,41 @@ function App() {
                             <div className="author-books-count-row">
                               {author.book_count} {author.book_count === 1 ? 'book' : 'books'}
                             </div>
+                            {(author.total_ratings > 0 || author.avg_rating > 0) && (
+                              <div className="author-card-stats-row">
+                                {author.total_ratings > 0 && (
+                                  <span>{Number(author.total_ratings).toLocaleString()} ratings</span>
+                                )}
+                                {author.total_ratings > 0 && author.avg_rating > 0 && (
+                                  <span className="author-stats-sep">|</span>
+                                )}
+                                {author.avg_rating > 0 && (
+                                  <span>avg rating: {Number(author.avg_rating).toFixed(2)}</span>
+                                )}
+                              </div>
+                            )}
+                            {(() => {
+                              const cardGenres = Array.isArray(author.top_genres) && author.top_genres.length > 0
+                                ? author.top_genres.slice(0, 4)
+                                : String(author.genre || '')
+                                    .split(',')
+                                    .map((g) => g.trim())
+                                    .filter(Boolean)
+                                    .slice(0, 4)
+                              if (cardGenres.length === 0) return null
+                              return (
+                                <div className="author-card-genres-wrap">
+                                  <span className="author-card-genres-label">Genres</span>
+                                  <div className="author-card-genres-list">
+                                    {cardGenres.map((g, gIdx) => (
+                                      <span key={gIdx} className="author-card-genre-tag">
+                                        {g}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              )
+                            })()}
                           </div>
                           <span style={{ color: 'var(--forest-deep)', fontWeight: 'bold', fontSize: '1.05rem', marginLeft: 'auto', paddingLeft: '0.4rem', flexShrink: 0 }}>→</span>
                         </div>
@@ -3976,29 +4018,57 @@ function App() {
                 ← Back to All Authors
               </button>
 
-              {/* Author Profile Header: Photo + Name + Total Books Pill + Genres + About the Author (No White Box) */}
+              {/* Author Profile Header: Photo + Name + Total Books Pill + Ratings/Avg + Genres + About the Author */}
               {(() => {
                 const totalBooksCount = authorTotalAvailable || selectedAuthorMeta?.book_count || authorBooks.length
-                const genreCounts = {}
-                authorBooks.forEach((b) => {
-                  String(b.genres || '')
-                    .split(',')
-                    .map((g) => g.trim())
-                    .filter(Boolean)
-                    .forEach((g) => {
-                      genreCounts[g] = (genreCounts[g] || 0) + 1
-                    })
-                })
-                let authorGenres = Object.entries(genreCounts)
-                  .sort((a, b) => b[1] - a[1])
-                  .map(([g]) => g)
-                  .slice(0, 4)
+                let authorGenres = Array.isArray(authorProfileStats?.top_genres) && authorProfileStats.top_genres.length > 0
+                  ? authorProfileStats.top_genres.slice(0, 4)
+                  : []
+                if (authorGenres.length === 0) {
+                  const genreCounts = {}
+                  authorBooks.forEach((b) => {
+                    String(b.genres || '')
+                      .split(',')
+                      .map((g) => g.trim())
+                      .filter(Boolean)
+                      .forEach((g) => {
+                        genreCounts[g] = (genreCounts[g] || 0) + 1
+                      })
+                  })
+                  authorGenres = Object.entries(genreCounts)
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([g]) => g)
+                    .slice(0, 4)
+                }
                 if (authorGenres.length === 0 && selectedAuthorMeta?.genre) {
                   authorGenres = String(selectedAuthorMeta.genre)
                     .split(',')
                     .map((g) => g.trim())
                     .filter(Boolean)
                     .slice(0, 4)
+                }
+
+                let totalRatings = authorProfileStats?.total_ratings ?? selectedAuthorMeta?.total_ratings ?? null
+                let avgRating = authorProfileStats?.avg_rating ?? selectedAuthorMeta?.avg_rating ?? null
+                if ((totalRatings === null || avgRating === null) && authorBooks.length > 0) {
+                  let sumRc = 0
+                  let weightedSum = 0
+                  let simpleSum = 0
+                  let validArCount = 0
+                  authorBooks.forEach((b) => {
+                    const rc = Number(b.ratings_count) || 0
+                    const ar = Number(b.average_rating)
+                    sumRc += rc
+                    if (!Number.isNaN(ar) && ar > 0) {
+                      weightedSum += ar * rc
+                      simpleSum += ar
+                      validArCount += 1
+                    }
+                  })
+                  if (totalRatings === null) totalRatings = sumRc
+                  if (avgRating === null && validArCount > 0) {
+                    avgRating = sumRc > 0 ? weightedSum / sumRc : simpleSum / validArCount
+                  }
                 }
 
                 return (
@@ -4022,18 +4092,38 @@ function App() {
                       </div>
                       <div className="author-profile-identity">
                         <h1 className="author-profile-name">{selectedAuthor}</h1>
-                        <div className="author-profile-meta-pills">
-                          {totalBooksCount > 0 && (
+                        {totalBooksCount > 0 && (
+                          <div className="author-profile-books-wrap">
                             <span className="author-books-count-row">
                               {totalBooksCount} {totalBooksCount === 1 ? 'book' : 'books'}
                             </span>
-                          )}
-                          {authorGenres.map((g, gIdx) => (
-                            <span key={gIdx} className="author-profile-genre-pill">
-                              {g}
-                            </span>
-                          ))}
-                        </div>
+                          </div>
+                        )}
+                        {(totalRatings > 0 || avgRating > 0) && (
+                          <div className="author-profile-stats-row">
+                            {totalRatings > 0 && (
+                              <span>{Number(totalRatings).toLocaleString()} ratings</span>
+                            )}
+                            {totalRatings > 0 && avgRating > 0 && (
+                              <span className="author-stats-sep">|</span>
+                            )}
+                            {avgRating > 0 && (
+                              <span>avg rating: {Number(avgRating).toFixed(2)}</span>
+                            )}
+                          </div>
+                        )}
+                        {authorGenres.length > 0 && (
+                          <div className="author-profile-genres-wrap">
+                            <span className="book-detail-genres-label">Genres</span>
+                            <div className="book-detail-genres-list">
+                              {authorGenres.map((g, gIdx) => (
+                                <span key={gIdx} className="book-detail-genre-tag">
+                                  {g}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
 

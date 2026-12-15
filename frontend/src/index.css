@@ -6040,20 +6040,66 @@ select.recommend-input:focus {
   line-height: 1.2;
 }
 
-.author-profile-meta-pills {
+.author-profile-books-wrap {
+  margin-top: 0.5rem;
+}
+
+.author-profile-stats-row,
+.author-card-stats-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.55rem;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.42rem;
 }
 
-.author-profile-genre-pill {
-  font-size: 0.75rem;
+.author-card-stats-row {
+  font-size: 0.78rem;
+  margin-top: 0.2rem;
+}
+
+.author-stats-sep {
+  opacity: 0.55;
+}
+
+.author-profile-genres-wrap {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.author-card-genres-wrap {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.author-card-genres-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-top: 0.2rem;
+}
+
+.author-card-genres-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.author-card-genre-tag {
+  font-size: 0.7rem;
   font-weight: 700;
   color: #FFFFFF;
   background: var(--forest-deep);
-  padding: 0.28rem 0.82rem;
+  padding: 0.2rem 0.62rem;
   border-radius: 9999px;
 }
 

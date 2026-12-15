@@ -567,6 +567,36 @@ def ask_ai_about_book(req: AskBookRequest):
         latency_ms=elapsed_ms,
     )
 
+def _compute_author_stats(sub_df: pd.DataFrame) -> dict:
+    """Compute total_ratings, weighted avg_rating, and top 4 genres for an author's books."""
+    rc = pd.to_numeric(sub_df["ratings_count"], errors="coerce").fillna(0.0) if "ratings_count" in sub_df.columns else pd.Series([0.0] * len(sub_df), index=sub_df.index)
+    ar = pd.to_numeric(sub_df["average_rating"], errors="coerce") if "average_rating" in sub_df.columns else pd.Series([4.0] * len(sub_df), index=sub_df.index)
+    total_ratings = int(rc.sum())
+    valid_mask = ar.notna()
+    if total_ratings > 0 and valid_mask.any():
+        weighted_sum = float((ar[valid_mask] * rc[valid_mask]).sum())
+        rc_valid_sum = float(rc[valid_mask].sum())
+        avg_rating = round(weighted_sum / rc_valid_sum, 2) if rc_valid_sum > 0 else round(float(ar[valid_mask].mean()), 2)
+    elif valid_mask.any():
+        avg_rating = round(float(ar[valid_mask].mean()), 2)
+    else:
+        avg_rating = 0.0
+
+    genre_counts = {}
+    if "genres" in sub_df.columns:
+        for val in sub_df["genres"].dropna().astype(str):
+            for part in val.split(","):
+                g = part.strip()
+                if g:
+                    genre_counts[g] = genre_counts.get(g, 0) + 1
+    top_genres = [g for g, _ in sorted(genre_counts.items(), key=lambda item: (-item[1], item[0]))[:4]]
+    return {
+        "total_ratings": total_ratings,
+        "avg_rating": avg_rating,
+        "top_genres": top_genres,
+    }
+
+
 @app.get("/api/authors/popular")
 def get_popular_authors(q: Optional[str] = None, limit: int = 80):
     authors_meta = {}
@@ -627,11 +657,15 @@ def get_popular_authors(q: Optional[str] = None, limit: int = 80):
             if not genre_modes.empty and pd.notna(genre_modes.iloc[0]):
                 mode_genre = str(genre_modes.iloc[0])
 
+        stats = _compute_author_stats(sub)
         meta = authors_meta.get(author, {})
         popular_list.append({
             "name": author,
             "book_count": int(g_row['book_count']),
             "genre": mode_genre,
+            "top_genres": stats["top_genres"],
+            "total_ratings": stats["total_ratings"],
+            "avg_rating": stats["avg_rating"],
             "photo_url": meta.get("photo_url"),
             "bio": meta.get("bio", "")
         })
@@ -699,10 +733,14 @@ def get_books_by_author(author: str, limit: int = 500):
             "image_url": img_val
         })
 
+    author_stats = _compute_author_stats(matches)
     return {
         "author": author,
         "total_books": len(books),
         "total_available": int(len(matches)),
+        "total_ratings": author_stats["total_ratings"],
+        "avg_rating": author_stats["avg_rating"],
+        "top_genres": author_stats["top_genres"],
         "books": books
     }
 
