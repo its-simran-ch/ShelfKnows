@@ -6067,17 +6067,21 @@ select.recommend-input:focus {
 
 .author-profile-genres-wrap {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 0.45rem;
   margin-top: 0.75rem;
+}
+
+.author-profile-genres-wrap .book-detail-genres-label {
+  padding-top: 0;
 }
 
 .author-card-genres-wrap {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.32rem;
   margin-top: 0.35rem;
 }
 
@@ -6085,7 +6089,6 @@ select.recommend-input:focus {
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--text-muted);
-  padding-top: 0.2rem;
 }
 
 .author-card-genres-list {
