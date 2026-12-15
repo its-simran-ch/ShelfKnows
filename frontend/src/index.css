@@ -2250,16 +2250,32 @@ body {
 .author-directory-card {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
+  gap: 1.35rem;
   background: var(--bg-surface);
   border: none;
   border-radius: 16px;
-  padding: 1.15rem 1.4rem;
+  padding: 1.25rem 1.45rem;
   cursor: pointer;
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   text-align: left;
   width: 100%;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.author-directory-card .author-avatar-badge {
+  width: 84px;
+  height: 84px;
+  min-width: 84px;
+  font-size: 1.55rem;
+}
+
+@media (max-width: 768px) {
+  .author-directory-card .author-avatar-badge {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+    font-size: 1.3rem;
+  }
 }
 
 .author-directory-card:hover {
