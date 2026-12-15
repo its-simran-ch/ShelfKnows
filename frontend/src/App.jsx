@@ -3684,7 +3684,7 @@ function App() {
                     )}
                   </div>
 
-                  {(() => {
+                  {detailReturnPage !== 'authors' && (() => {
                     const primaryAuthor = String(detailBook.authors || '').split(',')[0].trim()
                     if (!primaryAuthor || primaryAuthor.toLowerCase() === 'unknown author') return null
                     return (
