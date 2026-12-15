@@ -4144,7 +4144,7 @@ function App() {
                     {`The ${selectedAuthor} Collection`}
                   </h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.35rem' }}>
-                    Explore celebrated books, reader favorites, and hidden gems curated for your shelf.
+                    Explore celebrated books, reader favorites, and hidden gems curated for your shelf — tap any book title for its synopsis, Picky insights &amp; more.
                   </p>
                 </div>
               </div>
