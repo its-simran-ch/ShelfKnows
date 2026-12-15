@@ -5747,7 +5747,7 @@ function App() {
                   margin: '0.6rem 0 2.2rem 0',
                   opacity: 0.9
                 }}>
-                  <strong style={{ fontStyle: 'normal' }}>Note:</strong> Your recommendation will be published directly on this community feed with your chosen name.
+                  <strong style={{ fontStyle: 'normal' }}>Note:</strong> Your recommendation will be published directly on this community feed with your chosen name — and top-rated picks may even be featured on our Home page under <em>&ldquo;Top Rated Books from the ShelfKnows Community.&rdquo;</em>
                 </p>
 
                 {/* Actions */}
