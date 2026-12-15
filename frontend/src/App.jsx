@@ -3708,25 +3708,61 @@ function App() {
                             </span>
                           </div>
                           <div className="book-detail-author-bio-body">
-                            <div className="book-detail-author-bio-name">{primaryAuthor}</div>
+                            <div className="author-info-name">{primaryAuthor}</div>
                             {detailAuthorMeta?.book_count ? (
-                              <div className="book-detail-author-bio-count">
+                              <div className="author-books-count-row" style={{ marginTop: '0.3rem' }}>
                                 {detailAuthorMeta.book_count} {detailAuthorMeta.book_count === 1 ? 'book' : 'books'} in ShelfKnows
                               </div>
                             ) : null}
+                            {(detailAuthorMeta?.total_ratings > 0 || detailAuthorMeta?.avg_rating > 0) && (
+                              <div className="author-card-stats-row">
+                                {detailAuthorMeta.total_ratings > 0 && (
+                                  <span>{Number(detailAuthorMeta.total_ratings).toLocaleString()} ratings</span>
+                                )}
+                                {detailAuthorMeta.total_ratings > 0 && detailAuthorMeta.avg_rating > 0 && (
+                                  <span className="author-stats-sep">|</span>
+                                )}
+                                {detailAuthorMeta.avg_rating > 0 && (
+                                  <span>avg rating: {Number(detailAuthorMeta.avg_rating).toFixed(2)}</span>
+                                )}
+                              </div>
+                            )}
+                            {(() => {
+                              const dAuthorGenres = Array.isArray(detailAuthorMeta?.top_genres) && detailAuthorMeta.top_genres.length > 0
+                                ? detailAuthorMeta.top_genres.slice(0, 4)
+                                : String(detailAuthorMeta?.genre || '')
+                                    .split(',')
+                                    .map((g) => g.trim())
+                                    .filter(Boolean)
+                                    .slice(0, 4)
+                              if (dAuthorGenres.length === 0) return null
+                              return (
+                                <div className="author-card-genres-wrap">
+                                  <span className="author-card-genres-label">Genres</span>
+                                  <div className="author-card-genres-list">
+                                    {dAuthorGenres.map((g, gIdx) => (
+                                      <span key={gIdx} className="author-card-genre-tag">
+                                        {g}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              )
+                            })()}
                             {detailAuthorMeta?.bio ? (
                               <p className="book-detail-author-bio-text">{detailAuthorMeta.bio}</p>
                             ) : null}
                             <button
                               type="button"
                               className="book-detail-author-link-btn"
+                              style={{ marginTop: '0.5rem' }}
                               onClick={() => {
                                 setDetailBook(null)
                                 navigateTo('authors')
                                 handleSelectAuthor(primaryAuthor)
                               }}
                             >
-                              Explore all books by {primaryAuthor} →
+                              Explore {primaryAuthor} collection in ShelfKnows
                             </button>
                           </div>
                         </div>
