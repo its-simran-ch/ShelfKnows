@@ -1412,34 +1412,6 @@ function App() {
   const [selectedAuthorMeta, setSelectedAuthorMeta] = useState(null)
 
   useEffect(() => {
-    if (!selectedAuthor) {
-      setSelectedAuthorMeta(null)
-      return
-    }
-    const localMatch = popularAuthors.find(
-      (a) => String(a.name || '').trim().toLowerCase() === String(selectedAuthor).trim().toLowerCase()
-    )
-    if (localMatch) {
-      setSelectedAuthorMeta(localMatch)
-      return
-    }
-    let cancelled = false
-    const fetchSelectedMeta = async () => {
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/authors/popular?q=${encodeURIComponent(selectedAuthor)}&limit=1`)
-        if (!res.ok) return
-        const data = await res.json()
-        const match = (data.authors || [])[0] || null
-        if (!cancelled) setSelectedAuthorMeta(match)
-      } catch {
-        if (!cancelled) setSelectedAuthorMeta(null)
-      }
-    }
-    fetchSelectedMeta()
-    return () => { cancelled = true }
-  }, [selectedAuthor, popularAuthors])
-
-  useEffect(() => {
     const rawAuthors = detailBook?.authors || ''
     const primaryAuthor = String(rawAuthors).split(',')[0].trim()
     if (!detailBook || !primaryAuthor || primaryAuthor.toLowerCase() === 'unknown author') {
@@ -1565,6 +1537,34 @@ function App() {
   const [loadingAuthors, setLoadingAuthors] = useState(false)
   const [authorSearchQuery, setAuthorSearchQuery] = useState('')
   const [selectedAuthor, setSelectedAuthor] = useState(null)
+
+  useEffect(() => {
+    if (!selectedAuthor) {
+      setSelectedAuthorMeta(null)
+      return
+    }
+    const localMatch = popularAuthors.find(
+      (a) => String(a.name || '').trim().toLowerCase() === String(selectedAuthor).trim().toLowerCase()
+    )
+    if (localMatch) {
+      setSelectedAuthorMeta(localMatch)
+      return
+    }
+    let cancelled = false
+    const fetchSelectedMeta = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/authors/popular?q=${encodeURIComponent(selectedAuthor)}&limit=1`)
+        if (!res.ok) return
+        const data = await res.json()
+        const match = (data.authors || [])[0] || null
+        if (!cancelled) setSelectedAuthorMeta(match)
+      } catch {
+        if (!cancelled) setSelectedAuthorMeta(null)
+      }
+    }
+    fetchSelectedMeta()
+    return () => { cancelled = true }
+  }, [selectedAuthor, popularAuthors])
   const [authorBooks, setAuthorBooks] = useState([])
   const [authorTotalAvailable, setAuthorTotalAvailable] = useState(0)
   const [loadingAuthorBooks, setLoadingAuthorBooks] = useState(false)
