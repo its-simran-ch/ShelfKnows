@@ -3319,10 +3319,7 @@ function App() {
                 <div className="section-editorial-header">
                   <h2 className="section-title-serif">Books Your Shelf Thinks You'll Love</h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.4rem' }}>
-                    Based on the stories you've saved, here are 5 reads that quietly match your vibe.
-                  </p>
-                  <p className="clickable-title-hint">
-                    Curious what a book is actually about before reading? Tap any book title to see its synopsis, insights from our beloved Picky, details about the incredible authors &amp; more.
+                    Based on the stories you've saved, here are 5 reads that quietly match your vibe — tap any book title for its synopsis, author details &amp; more.
                   </p>
                 </div>
 
