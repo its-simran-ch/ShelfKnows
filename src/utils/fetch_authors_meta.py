@@ -18,12 +18,20 @@ OUT_PATH = "data/authors_meta.json"
 HEADERS = {"User-Agent": "ShelfKnows/1.0 (https://shelf-knows.vercel.app)"}
 
 
+_NON_AUTHOR_ROLE_RE = re.compile(
+    r"\((?:preface|introduction|intro|translator|trans\.?|foreword|afterword|editor|ed\.?|illustrator|illus\.?|narrator|adapted|contributor|with|cover|notes|commentary)\b",
+    re.IGNORECASE,
+)
+
+
 def get_top_authors(limit=120):
     df = pd.read_csv(CSV_PATH).drop_duplicates(subset=["title"])
+    df["_primary_author"] = df["authors"].fillna("").astype(str).str.split(",").str[0].str.strip()
     df_exp = df.assign(
         single_author=df["authors"].fillna("").astype(str).str.split(",")
     ).explode("single_author")
     df_exp["single_author"] = df_exp["single_author"].str.strip()
+    df_exp["is_primary"] = (df_exp["single_author"] == df_exp["_primary_author"]).astype(int)
     df_exp = df_exp[
         (df_exp["single_author"] != "")
         & (df_exp["single_author"].str.lower() != "unknown author")
@@ -35,10 +43,19 @@ def get_top_authors(limit=120):
 
     grouped = df_exp.groupby("single_author", as_index=False).agg(
         book_count=("title", "count"),
+        primary_count=("is_primary", "sum"),
         total_ratings=("_rc", "sum"),
         avg_rating=("_ar", "mean"),
         latest_year=("_yr", "max"),
     )
+    grouped = grouped[
+        grouped.apply(
+            lambda r: bool(re.search(r"[A-Za-z]", str(r["single_author"])))
+            and not _NON_AUTHOR_ROLE_RE.search(str(r["single_author"]))
+            and (int(r["primary_count"]) >= 1 or int(r["book_count"]) >= 2),
+            axis=1,
+        )
+    ]
     grouped["score"] = (
         grouped["total_ratings"]
         * grouped["avg_rating"]

@@ -597,6 +597,21 @@ def _compute_author_stats(sub_df: pd.DataFrame) -> dict:
     }
 
 
+_NON_AUTHOR_ROLE_RE = re.compile(
+    r"\((?:preface|introduction|intro|translator|trans\.?|foreword|afterword|editor|ed\.?|illustrator|illus\.?|narrator|adapted|contributor|with|cover|notes|commentary)\b",
+    re.IGNORECASE,
+)
+
+
+def _is_clean_showcase_author(name: str, primary_count: int, book_count: int) -> bool:
+    """Exclude translators/preface/non-Latin credits and 1-book secondary hitchhikers from Top 80."""
+    if not name or not re.search(r"[A-Za-z]", name):
+        return False
+    if _NON_AUTHOR_ROLE_RE.search(name):
+        return False
+    return primary_count >= 1 or book_count >= 2
+
+
 @app.get("/api/authors/popular")
 def get_popular_authors(q: Optional[str] = None, limit: int = 80):
     authors_meta = {}
@@ -614,16 +629,19 @@ def get_popular_authors(q: Optional[str] = None, limit: int = 80):
         raise HTTPException(status_code=503, detail="Dataset is still loading into memory.")
 
     df = hybrid_engine.bm25_engine.df.drop_duplicates(subset=['title']).copy()
+    df['_primary_author'] = df['authors'].fillna('').astype(str).str.split(',').str[0].str.strip()
     df_exploded = df.assign(
         single_author=df['authors'].fillna('').astype(str).str.split(',')
     ).explode('single_author')
     df_exploded['single_author'] = df_exploded['single_author'].str.strip()
+    df_exploded['is_primary'] = (df_exploded['single_author'] == df_exploded['_primary_author']).astype(int)
     df_exploded = df_exploded[
         (df_exploded['single_author'] != '') &
         (df_exploded['single_author'].str.lower() != 'unknown author')
     ].drop_duplicates(subset=['title', 'single_author'])
 
-    if q and q.strip():
+    has_query = bool(q and q.strip())
+    if has_query:
         search_term = q.strip()
         target_df = df_exploded[df_exploded['single_author'].str.contains(search_term, case=False, na=False, regex=False)]
     else:
@@ -636,10 +654,18 @@ def get_popular_authors(q: Optional[str] = None, limit: int = 80):
 
     grouped = target_df.groupby('single_author', as_index=False).agg(
         book_count=('title', 'count'),
+        primary_count=('is_primary', 'sum'),
         total_ratings=('_rc', 'sum'),
         avg_rating=('_ar', 'mean'),
         latest_year=('_yr', 'max'),
     )
+    if not has_query:
+        grouped = grouped[
+            grouped.apply(
+                lambda r: _is_clean_showcase_author(str(r['single_author']), int(r['primary_count']), int(r['book_count'])),
+                axis=1,
+            )
+        ]
     grouped['popularity_score'] = (
         grouped['total_ratings'] * grouped['avg_rating'] * grouped['latest_year'].apply(lambda y: 1.5 if y >= 2021 else 1.0)
     ) + grouped['book_count']
