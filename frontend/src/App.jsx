@@ -1408,6 +1408,7 @@ function App() {
   const [selectedArticleId, setSelectedArticleId] = useState(getInitialArticleId)
   const [detailBook, setDetailBook] = useState(null)
   const [detailReturnPage, setDetailReturnPage] = useState('home')
+  const [detailReturnScrollY, setDetailReturnScrollY] = useState(0)
   const [detailAuthorMeta, setDetailAuthorMeta] = useState(null)
   const [selectedAuthorMeta, setSelectedAuthorMeta] = useState(null)
 
@@ -1436,6 +1437,9 @@ function App() {
 
   const openBookDetailPage = (book, returnTo) => {
     if (!book) return
+    if (currentPage !== 'book-detail') {
+      setDetailReturnScrollY(window.scrollY || 0)
+    }
     setDetailBook(book)
     setDetailReturnPage(returnTo || (currentPage === 'book-detail' ? detailReturnPage : currentPage))
     setCurrentPage('book-detail')
@@ -1444,9 +1448,14 @@ function App() {
 
   const closeBookDetailPage = () => {
     const target = detailReturnPage && detailReturnPage !== 'book-detail' ? detailReturnPage : 'home'
+    const restoreY = detailReturnScrollY || 0
     setCurrentPage(target)
     setDetailBook(null)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: restoreY, behavior: 'auto' })
+      })
+    })
   }
 
   // Derives from readingRoomArticles and articlesData
