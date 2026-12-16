@@ -2326,7 +2326,7 @@ body {
   align-items: center;
   align-self: flex-start;
   background: var(--bg-warm);
-  border: 1px solid var(--border-warm);
+  border: 1.5px solid var(--forest-deep);
   padding: 0.18rem 0.65rem;
   border-radius: 9999px;
   font-size: 0.78rem;
@@ -5193,7 +5193,7 @@ select.recommend-input:focus {
   font-weight: 700;
   color: var(--forest-deep);
   background: var(--bg-warm);
-  border: 1px solid var(--border-warm);
+  border: 1.5px solid var(--forest-deep);
   border-radius: 9999px;
   padding: 0.28rem 0.75rem;
   text-decoration: none;
