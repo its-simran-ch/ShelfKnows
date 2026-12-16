@@ -4931,7 +4931,7 @@ function App() {
               </div>
 
               <div style={{
-                background: 'var(--bg-surface-soft)',
+                background: 'var(--bg-warm)',
                 border: '1px solid var(--border-warm)',
                 borderRadius: '16px',
                 padding: '1.4rem 1.6rem',
@@ -5051,7 +5051,7 @@ function App() {
 
           {/* Section 6: Open Source & Developer Note */}
           <div style={{
-            background: 'var(--bg-surface-soft)',
+            background: 'var(--bg-surface)',
             border: '1px solid var(--border-warm)',
             borderRadius: '20px',
             padding: '1.8rem 2.2rem',

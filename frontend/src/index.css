@@ -3071,7 +3071,7 @@ body {
 
 .arch-cta-subtitle {
   font-size: 1.05rem;
-  color: var(--gold-accent);
+  color: var(--bg-warm);
   max-width: 600px;
   margin: 0 auto 1.8rem auto;
   line-height: 1.65;
