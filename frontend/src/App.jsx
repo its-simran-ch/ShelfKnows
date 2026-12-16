@@ -3762,7 +3762,7 @@ function App() {
                                 handleSelectAuthor(primaryAuthor)
                               }}
                             >
-                              Explore all books by {primaryAuthor} →
+                              Explore {primaryAuthor} on ShelfKnows →
                             </button>
                           </div>
                         </div>
