@@ -3065,7 +3065,7 @@ body {
   font-family: var(--font-heading);
   font-size: 2.1rem;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--bg-warm);
   margin: 0 0 0.8rem 0;
 }
 
