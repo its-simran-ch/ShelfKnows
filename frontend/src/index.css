@@ -3065,13 +3065,13 @@ body {
   font-family: var(--font-heading);
   font-size: 2.1rem;
   font-weight: 800;
-  color: var(--bg-warm);
+  color: var(--gold-accent);
   margin: 0 0 0.8rem 0;
 }
 
 .arch-cta-subtitle {
   font-size: 1.05rem;
-  color: var(--bg-warm);
+  color: var(--gold-accent);
   max-width: 600px;
   margin: 0 auto 1.8rem auto;
   line-height: 1.65;
