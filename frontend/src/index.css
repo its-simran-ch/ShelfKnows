@@ -4611,7 +4611,7 @@ select.recommend-input:focus {
   letter-spacing: 0.04em;
   padding: 0.45rem 1.05rem;
   border-radius: 9999px;
-  background: var(--bg-surface);
+  background: var(--bg-warm);
   color: var(--forest-deep);
   border: 1.5px solid var(--forest-deep);
 }
@@ -4849,7 +4849,7 @@ select.recommend-input:focus {
 }
 
 .community-action-btn {
-  background: var(--bg-surface);
+  background: var(--bg-warm);
   border: 1.5px solid var(--forest-deep);
   padding: 0.55rem 1.15rem;
   border-radius: 9999px;
@@ -4867,7 +4867,7 @@ select.recommend-input:focus {
 .community-action-btn:hover {
   border-color: var(--forest-deep);
   color: var(--forest-deep);
-  background: var(--bg-surface);
+  background: var(--bg-warm);
   transform: translateY(-1px);
   box-shadow: 0 4px 10px rgba(27, 67, 50, 0.12);
 }
@@ -4881,7 +4881,7 @@ select.recommend-input:focus {
 .community-action-btn.saved {
   border: 1.5px solid var(--forest-deep);
   color: var(--forest-deep);
-  background: var(--bg-surface);
+  background: var(--bg-warm);
 }
 
 .community-comments-thread {
