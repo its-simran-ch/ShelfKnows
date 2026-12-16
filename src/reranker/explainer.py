@@ -283,6 +283,27 @@ class RecommendationExplainer:
         return None
 
 
+    def _call_gemini(self, prompt, temperature=0.65):
+        """Shared helper to call Gemini REST API with model fallback."""
+        if not self.api_key:
+            return None
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": temperature},
+        }
+        for model_name in ("gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.1-flash-lite"):
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={self.api_key}"
+            try:
+                resp = requests.post(url, json=payload, timeout=12)
+                resp.raise_for_status()
+                data = resp.json()
+                text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                if text:
+                    return text
+            except Exception as e:
+                print(f"Gemini ({model_name}) fallback triggered: {e}")
+        return None
+
     def ask_about_book(self, title, authors="", genres="", description="", query="", shelf_titles=None):
         """
         On-demand Gemini LLM answer for 'Ask AI: Should I Read This?'.
@@ -311,22 +332,9 @@ class RecommendationExplainer:
             "- Do NOT mention star ratings or use robotic template openers."
         )
 
-        if self.api_key:
-            payload = {
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.65},
-            }
-            for model_name in ("gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.1-flash-lite"):
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={self.api_key}"
-                try:
-                    resp = requests.post(url, json=payload, timeout=12)
-                    resp.raise_for_status()
-                    data = resp.json()
-                    text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-                    if text:
-                        return text, "gemini"
-                except Exception as e:
-                    print(f"Gemini ({model_name}) ask-ai fallback triggered: {e}")
+        text = self._call_gemini(prompt, temperature=0.65)
+        if text:
+            return text, "gemini"
 
         # Clean fallback if API key is missing or Gemini is temporarily unavailable
         genre_hint = str(genres or "thoughtful").split(",")[0].strip().lower()
@@ -335,6 +343,86 @@ class RecommendationExplainer:
             "is worth picking up for its engaging perspective and memorable takeaways."
         )
         return fallback, "fallback"
+
+    def chat_with_picky(self, message, history=None, candidate_books=None, author_context=None, catalog_stats=None, shelf_titles=None):
+        """
+        Grounded multi-turn RAG chat for Picky, ShelfKnows' AI Book Companion.
+        Answers strictly using retrieved ShelfKnows catalog data.
+        """
+        history = history or []
+        candidate_books = candidate_books or []
+        author_context = author_context or []
+        catalog_stats = catalog_stats or {}
+
+        books_block_lines = []
+        for idx, b in enumerate(candidate_books[:8], 1):
+            pages_str = f"{b.get('pages')} pages" if b.get("pages") else "pages N/A"
+            year_str = f"Published {b.get('published_year')}" if b.get("published_year") else ""
+            syn = str(b.get("description") or "").strip()[:260]
+            books_block_lines.append(
+                f"{idx}. \"{b.get('title')}\" by {b.get('authors')} | Rating: {b.get('average_rating')} "
+                f"({b.get('ratings_count') or 0} ratings) | {pages_str} {year_str} | Genres: {b.get('genres')} | Synopsis: {syn}"
+            )
+        books_block = "\n".join(books_block_lines) if books_block_lines else "No exact book matches found for this query."
+
+        authors_block = ""
+        if author_context:
+            a_lines = [
+                f"- {a.get('name')}: {a.get('bio') or 'Featured author in ShelfKnows.'}"
+                for a in author_context[:3]
+            ]
+            authors_block = "\nShelfKnows Author Info:\n" + "\n".join(a_lines)
+
+        shelf_block = ""
+        if shelf_titles:
+            clean_shelf = [str(t).strip() for t in shelf_titles[:8] if t]
+            if clean_shelf:
+                shelf_block = f"\nUser's Saved Shelf (opted-in for this chat): {', '.join(clean_shelf)}"
+
+        history_lines = []
+        for turn in history[-6:]:
+            role = "Reader" if turn.get("role") == "user" else "Picky"
+            content = str(turn.get("content") or "").strip()[:400]
+            if content:
+                history_lines.append(f"{role}: {content}")
+        history_block = "\n".join(history_lines) if history_lines else "No prior messages."
+
+        stats_line = (
+            f"ShelfKnows Catalog Stats: {catalog_stats.get('total_books', 15000)}+ curated books "
+            f"across {catalog_stats.get('total_authors', 9000)}+ authors."
+        )
+
+        prompt = (
+            "You are Picky, ShelfKnows' warm, perceptive AI book companion.\n"
+            "STRICT GROUNDING RULES:\n"
+            "1. Answer ONLY using the ShelfKnows Catalog Context provided below. NEVER invent books, authors, ratings, or page counts outside this context.\n"
+            "2. If the reader asks about a specific book or author that is NOT in the retrieved ShelfKnows Catalog Context, honestly say it isn't in the matches found on ShelfKnows right now, and recommend the closest available books from the context.\n"
+            "3. Keep your response warm, conversational, and concise (2-5 sentences). Mention exact book titles and why they fit.\n"
+            "4. If the reader opted in with their Saved Shelf, connect your recommendations naturally to their saved books.\n\n"
+            f"{stats_line}\n"
+            f"{shelf_block}\n"
+            f"{authors_block}\n\n"
+            f"Retrieved ShelfKnows Books:\n{books_block}\n\n"
+            f"Recent Conversation:\n{history_block}\n\n"
+            f"Reader: {message}\n"
+            "Picky:"
+        )
+
+        text = self._call_gemini(prompt, temperature=0.55)
+        if text:
+            return text, "gemini"
+
+        if candidate_books:
+            top_names = [f'"{b.get("title")}" by {b.get("authors")}' for b in candidate_books[:3]]
+            return (
+                f"Based on ShelfKnows' catalog, here are the closest matches I found for you: {', '.join(top_names)}. "
+                "Tap any of the book cards below to explore their full synopsis, ratings, and details!"
+            ), "fallback"
+
+        return (
+            "I couldn't find an exact match for that in ShelfKnows' current catalog. "
+            "Try asking about a mood, genre, page length (like 'under 250 pages'), or an author's name!"
+        ), "fallback"
 
     def attach_explanations(self, query, books):
         """

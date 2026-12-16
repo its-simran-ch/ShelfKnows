@@ -1412,6 +1412,68 @@ function App() {
   const [detailAuthorMeta, setDetailAuthorMeta] = useState(null)
   const [selectedAuthorMeta, setSelectedAuthorMeta] = useState(null)
 
+  // Picky AI Chatbot State
+  const [pickyOpen, setPickyOpen] = useState(false)
+  const [pickyMessages, setPickyMessages] = useState([])
+  const [pickyInput, setPickyInput] = useState('')
+  const [pickyLoading, setPickyLoading] = useState(false)
+  const [pickyUseShelf, setPickyUseShelf] = useState(false)
+  const pickyMessagesEndRef = useRef(null)
+
+  useEffect(() => {
+    if (pickyOpen && pickyMessagesEndRef.current) {
+      pickyMessagesEndRef.current.scrollIntoView({ behavior: 'smooth' })
+    }
+  }, [pickyMessages, pickyLoading, pickyOpen])
+
+  const handleSendPickyMessage = async (customText) => {
+    const text = (typeof customText === 'string' ? customText : pickyInput).trim()
+    if (!text || pickyLoading) return
+
+    const userMsg = { id: `u-${Date.now()}`, role: 'user', content: text }
+    const nextHistory = pickyMessages.slice(-6).map((m) => ({ role: m.role, content: m.content }))
+    setPickyMessages((prev) => [...prev, userMsg])
+    if (typeof customText !== 'string') setPickyInput('')
+    setPickyLoading(true)
+
+    try {
+      const canUseShelf = pickyUseShelf && savedBooks.length > 0
+      const res = await fetch(`${API_BASE_URL}/api/picky/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: text,
+          history: nextHistory,
+          use_saved_shelf: canUseShelf,
+          saved_shelf_titles: canUseShelf ? savedBooks.map((b) => b.title).filter(Boolean) : [],
+        }),
+      })
+      if (!res.ok) throw new Error('Failed to reach Picky')
+      const data = await res.json()
+      setPickyMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: 'assistant',
+          content: data.reply || "I'm here to help you find your next great read!",
+          books: Array.isArray(data.books) ? data.books : [],
+        },
+      ])
+    } catch {
+      setPickyMessages((prev) => [
+        ...prev,
+        {
+          id: `e-${Date.now()}`,
+          role: 'assistant',
+          content: "Oops, I had trouble reaching the ShelfKnows shelves just now. Please try again in a moment!",
+          books: [],
+        },
+      ])
+    } finally {
+      setPickyLoading(false)
+    }
+  }
+
   useEffect(() => {
     const rawAuthors = detailBook?.authors || ''
     const primaryAuthor = String(rawAuthors).split(',')[0].trim()
@@ -6162,6 +6224,166 @@ function App() {
           </button>
         </div>
       </footer>
+
+      {/* --- FLOATING PICKY AI CHATBOT --- */}
+      <div className="picky-widget-root">
+        {pickyOpen && (
+          <div className="picky-chat-window" role="dialog" aria-label="Picky AI Book Companion">
+            <div className="picky-chat-header">
+              <div>
+                <div className="picky-chat-title">✨ Picky</div>
+                <div className="picky-chat-subtitle">ShelfKnows AI Book Companion</div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                {pickyMessages.length > 0 && (
+                  <button
+                    type="button"
+                    className="picky-header-btn"
+                    onClick={() => setPickyMessages([])}
+                    title="Clear conversation"
+                  >
+                    Clear
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="picky-header-close"
+                  onClick={() => setPickyOpen(false)}
+                  aria-label="Close Picky chat"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            {/* Opt-In Saved Shelf Toggle */}
+            <div className="picky-shelf-bar">
+              <label className={`picky-shelf-toggle-label ${savedBooks.length === 0 ? 'disabled' : ''}`}>
+                <input
+                  type="checkbox"
+                  checked={pickyUseShelf && savedBooks.length > 0}
+                  disabled={savedBooks.length === 0}
+                  onChange={(e) => setPickyUseShelf(e.target.checked)}
+                />
+                <span>Use my Saved Shelf {savedBooks.length > 0 ? `(${savedBooks.length})` : ''}</span>
+              </label>
+              <div className="picky-shelf-helper">
+                {savedBooks.length > 0
+                  ? 'You can ask questions using your own shelf as well.'
+                  : 'You can ask questions using your own shelf as well — save a few books first to unlock this.'}
+              </div>
+            </div>
+
+            {/* Chat Messages */}
+            <div className="picky-chat-messages">
+              {pickyMessages.length === 0 ? (
+                <div className="picky-welcome-box">
+                  <p className="picky-welcome-text">
+                    Hi! I&apos;m <strong>Picky</strong>. Ask me anything about ShelfKnows&apos; books, authors, genres, moods, or page lengths — I only recommend what&apos;s really in our catalog.
+                  </p>
+                  <div className="picky-starter-chips">
+                    {[
+                      'Suggest a short, cozy read under 250 pages',
+                      'Which books by Stephen King are on ShelfKnows?',
+                      'Recommend something emotional for a rainy night',
+                      ...(pickyUseShelf && savedBooks.length > 0
+                        ? ['Recommend my next read based on my Saved Shelf']
+                        : []),
+                    ].map((promptText, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        className="picky-starter-chip"
+                        onClick={() => handleSendPickyMessage(promptText)}
+                      >
+                        {promptText}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                pickyMessages.map((msg) => (
+                  <div key={msg.id} className={`picky-msg-row ${msg.role}`}>
+                    <div className={`picky-msg-bubble ${msg.role}`}>{msg.content}</div>
+                    {msg.role === 'assistant' && Array.isArray(msg.books) && msg.books.length > 0 && (
+                      <div className="picky-mini-books-list">
+                        {msg.books.slice(0, 3).map((b, bIdx) => (
+                          <button
+                            key={b.book_id || `${msg.id}-${bIdx}`}
+                            type="button"
+                            className="picky-mini-book-card"
+                            onClick={() => {
+                              setPickyOpen(false)
+                              openBookDetailPage(b)
+                            }}
+                          >
+                            {b.image_url ? (
+                              <img src={b.image_url} alt={b.title} className="picky-mini-book-cover" />
+                            ) : (
+                              <div className="picky-mini-book-cover picky-mini-book-fallback">Book</div>
+                            )}
+                            <div className="picky-mini-book-info">
+                              <div className="picky-mini-book-title">{b.title}</div>
+                              <div className="picky-mini-book-author">{b.authors}</div>
+                              <div className="picky-mini-book-meta">
+                                ★ {Number(b.average_rating || 4.0).toFixed(2)}
+                                {b.pages ? ` · ${b.pages} pages` : ''}
+                              </div>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))
+              )}
+
+              {pickyLoading && (
+                <div className="picky-msg-row assistant">
+                  <div className="picky-msg-bubble assistant picky-typing">
+                    Picky is checking the shelves...
+                  </div>
+                </div>
+              )}
+              <div ref={pickyMessagesEndRef} />
+            </div>
+
+            {/* Input Form */}
+            <form
+              className="picky-chat-input-form"
+              onSubmit={(e) => {
+                e.preventDefault()
+                handleSendPickyMessage()
+              }}
+            >
+              <input
+                type="text"
+                className="picky-chat-input"
+                placeholder="Ask Picky about books, moods, authors..."
+                value={pickyInput}
+                onChange={(e) => setPickyInput(e.target.value)}
+                disabled={pickyLoading}
+              />
+              <button
+                type="submit"
+                className="picky-chat-send-btn"
+                disabled={pickyLoading || !pickyInput.trim()}
+              >
+                Send
+              </button>
+            </form>
+          </div>
+        )}
+
+        <button
+          type="button"
+          className="picky-fab-btn"
+          onClick={() => setPickyOpen((prev) => !prev)}
+          aria-label={pickyOpen ? 'Close Picky AI Chatbot' : 'Open Picky AI Chatbot'}
+        >
+          {pickyOpen ? '✕ Close Picky' : '✨ Ask Picky'}
+        </button>
+      </div>
 
       {/* --- MODAL 1: Book Detail Modal Popup --- */}
       {selectedBook && (
