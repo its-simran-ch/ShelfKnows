@@ -5182,7 +5182,7 @@ select.recommend-input:focus {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--text-muted);
+  color: var(--forest-deep);
   margin-right: 0.25rem;
 }
 
@@ -5619,7 +5619,7 @@ select.recommend-input:focus {
 
 .book-detail-rate-label {
   font-size: 0.82rem;
-  color: var(--text-muted);
+  color: var(--forest-deep);
   font-weight: 600;
 }
 
@@ -5699,7 +5699,7 @@ select.recommend-input:focus {
 .book-detail-genres-label {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--forest-deep);
 }
 
 .book-detail-genres-list {
@@ -6122,7 +6122,7 @@ select.recommend-input:focus {
 .author-card-genres-label {
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--forest-deep);
 }
 
 .author-card-genres-list {
