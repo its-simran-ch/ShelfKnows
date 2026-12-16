@@ -3786,20 +3786,6 @@ function App() {
 
                           <button
                             type="button"
-                            className="btn-card-action btn-discover-more"
-                            onClick={() => {
-                              const nextQ = `books like ${detailBook.title}`
-                              setQuery(nextQ)
-                              setDetailBook(null)
-                              navigateTo('home')
-                              handleSearch(nextQ)
-                            }}
-                          >
-                            Discover More Like This
-                          </button>
-
-                          <button
-                            type="button"
                             className={`btn-card-action btn-ask-ai-pill ${isDetailAiOpen && dAi ? 'active' : ''}`}
                             onClick={() => handleAskAiAboutBook(detailBook, query)}
                             disabled={isDetailAiLoading}
