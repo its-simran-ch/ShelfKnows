@@ -4315,7 +4315,7 @@ function App() {
                           padding: '0.75rem 2.5rem 0.75rem 1rem',
                           borderRadius: '12px',
                           border: '1.5px solid var(--border-warm)',
-                          background: 'var(--bg-surface-soft)',
+                          background: 'var(--bg-warm)',
                           fontFamily: 'inherit',
                           fontSize: '0.9rem',
                           color: essayCategory ? 'var(--text-dark)' : 'var(--text-muted)',
@@ -4373,7 +4373,7 @@ function App() {
                           padding: '0.75rem 1rem',
                           borderRadius: '12px',
                           border: '1.5px solid var(--border-warm)',
-                          background: 'var(--bg-surface-soft)',
+                          background: 'var(--bg-warm)',
                           fontFamily: 'inherit',
                           fontSize: '0.92rem'
                         }}
