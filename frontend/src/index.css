@@ -1885,7 +1885,7 @@ body {
 /* --- Multi-Column Luxury Footer --- */
 .footer-atelier {
   background: var(--forest-darker);
-  color: var(--bg-warm);
+  color: #C5B8A5;
   border-top: 1px solid rgba(197, 184, 165, 0.15);
   padding: 5rem 2.5rem 2.5rem 2.5rem;
   position: relative;
@@ -1907,7 +1907,7 @@ body {
   font-variation-settings: 'SOFT' 100, 'WONK' 0;
   font-size: 1.7rem;
   font-weight: 800;
-  color: var(--bg-warm);
+  color: var(--gold-accent);
   margin-bottom: 0.8rem;
 }
 
@@ -1927,7 +1927,7 @@ body {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--bg-warm);
+  color: var(--gold-accent);
   margin-bottom: 1.3rem;
 }
 
@@ -2034,7 +2034,7 @@ body {
 
 .footer-copyright-text {
   font-size: 0.84rem;
-  color: var(--bg-warm);
+  color: rgba(255, 255, 255, 0.65);
   letter-spacing: 0.015em;
   line-height: 1.5;
 }
@@ -2042,7 +2042,7 @@ body {
 .footer-scroll-top-btn {
   background: transparent;
   border: none;
-  color: var(--bg-warm);
+  color: rgba(255, 255, 255, 0.5);
   font-size: 1.15rem;
   cursor: pointer;
   padding: 0.2rem 0.5rem;

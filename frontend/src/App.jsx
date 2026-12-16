@@ -6075,7 +6075,7 @@ function App() {
         <div className="footer-top-grid">
           <div className="footer-brand" style={{ maxWidth: '380px' }}>
             <h4>ShelfKnows</h4>
-            <p style={{ fontSize: '0.88rem', lineHeight: 1.75, color: 'var(--bg-warm)', margin: 0 }}>
+            <p style={{ fontSize: '0.88rem', lineHeight: 1.75, color: 'rgba(255, 255, 255, 0.75)', margin: 0 }}>
               Tell us what you love or how you feel, and let ShelfKnows uncover the stories meant for you.
             </p>
           </div>
@@ -6096,15 +6096,15 @@ function App() {
               fontWeight: 800,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              color: 'var(--bg-warm)',
+              color: 'var(--gold-accent)',
               margin: '0 0 1rem 0'
             }}>
               The Community
             </h5>
-            <p style={{ fontSize: '0.88rem', lineHeight: 1.75, color: 'var(--bg-warm)', margin: 0 }}>
+            <p style={{ fontSize: '0.88rem', lineHeight: 1.75, color: 'rgba(255, 255, 255, 0.75)', margin: 0 }}>
               A shared space where book lovers discover new reads through each other, and chat about the lines that stayed with them.
             </p>
-            <div style={{ marginTop: '0.85rem', fontSize: '0.88rem', color: 'var(--bg-warm)', display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+            <div style={{ marginTop: '0.85rem', fontSize: '0.88rem', color: 'rgba(255, 255, 255, 0.75)', display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
               <span>Visit the</span>
               <button
                 className="footer-about-link-btn"
