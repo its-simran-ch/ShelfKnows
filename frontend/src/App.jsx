@@ -2471,14 +2471,14 @@ function App() {
               }}
               disabled={isAiLoading}
             >
-              {isAiLoading ? 'Picky is thinking...' : 'Ask Picky: Why Read This?'}
+              {isAiLoading ? 'Thinking...' : 'Why Read This?'}
             </button>
           </div>
 
           {isAiOpen && aiState?.answer && (
             <div className="ask-ai-answer-box" onClick={(e) => e.stopPropagation()}>
               <div className="ask-ai-answer-header">
-                <span>✨ Picky · ShelfKnows AI</span>
+                <span>✨ ShelfKnows AI</span>
                 <button
                   type="button"
                   className="ask-ai-close-btn"
@@ -3223,7 +3223,7 @@ function App() {
                   </h2>
                   {!loading && books.length > 0 && (
                     <p className="clickable-title-hint">
-                      Curious what a book is actually about before reading? Tap any book title to see its synopsis, insights from our beloved Picky, details about the incredible authors &amp; more.
+                      Curious what a book is actually about before reading? Tap any book title to see its synopsis, AI insights, details about the incredible authors &amp; more.
                     </p>
                   )}
                 </div>
@@ -3799,14 +3799,14 @@ function App() {
                             onClick={() => handleAskAiAboutBook(detailBook, query)}
                             disabled={isDetailAiLoading}
                           >
-                            {isDetailAiLoading ? '✨ Picky is thinking...' : 'Ask Picky: Why Read This?'}
+                            {isDetailAiLoading ? 'Thinking...' : 'Why Read This?'}
                           </button>
                         </div>
 
                         {isDetailAiOpen && dAi?.answer && (
                           <div className="ask-ai-answer-box" style={{ marginTop: '1rem' }}>
                             <div className="ask-ai-answer-header">
-                              <span>✨ Picky · ShelfKnows AI</span>
+                              <span>✨ ShelfKnows AI</span>
                               <button
                                 type="button"
                                 className="ask-ai-close-btn"
@@ -4175,7 +4175,7 @@ function App() {
                     {`The ${selectedAuthor} Collection`}
                   </h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.35rem' }}>
-                    Explore celebrated books, reader favorites, and hidden gems curated for your shelf — tap any book title for its synopsis, Picky insights &amp; more.
+                    Explore celebrated books, reader favorites, and hidden gems curated for your shelf — tap any book title for its synopsis, AI insights &amp; more.
                   </p>
                 </div>
               </div>
