@@ -78,6 +78,19 @@ class AskBookResponse(BaseModel):
     powered_by: str
     latency_ms: float
 
+class BookResponse(BaseModel):
+    book_id: Optional[int] = None
+    title: str
+    authors: str
+    published_year: Optional[int] = None
+    pages: Optional[int] = None
+    genres: str
+    average_rating: float
+    ratings_count: Optional[int] = None
+    description: Optional[str] = None
+    image_url: Optional[str] = None
+    ai_explanation: Optional[str] = None
+
 class PickyChatTurn(BaseModel):
     role: str
     content: str
@@ -93,19 +106,6 @@ class PickyChatResponse(BaseModel):
     books: List[BookResponse] = Field(default_factory=list)
     powered_by: str
     latency_ms: float
-
-class BookResponse(BaseModel):
-    book_id: Optional[int] = None
-    title: str
-    authors: str
-    published_year: Optional[int] = None
-    pages: Optional[int] = None
-    genres: str
-    average_rating: float
-    ratings_count: Optional[int] = None
-    description: Optional[str] = None
-    image_url: Optional[str] = None
-    ai_explanation: Optional[str] = None
 
 class RecommendationResponse(BaseModel):
     query: str
