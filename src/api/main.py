@@ -650,8 +650,9 @@ def chat_with_picky(req: PickyChatRequest):
         seen_titles.add(t_key)
         candidates.append(book_dict)
 
-    direct_matches = _smart_title_or_author_search(msg, df, hybrid_engine.vector_engine, top_k=8)
+    direct_matches = _smart_title_or_author_search(msg, df, hybrid_engine.vector_engine, top_k=12)
     if direct_matches:
+        _hydrate_books_from_df(direct_matches, df)
         for b in direct_matches:
             _add_candidate(_format_picky_book(b))
 
@@ -659,11 +660,22 @@ def chat_with_picky(req: PickyChatRequest):
     if shelf_titles and re.search(r"\b(?:shelf|saved|my books|similar to what i)\b", msg, re.IGNORECASE):
         search_query = f"{msg} {' '.join(shelf_titles[:4])}"
 
-    hybrid_hits = hybrid_engine.search(search_query, top_k=24 if max_pages else 10)
+    hybrid_hits = hybrid_engine.search(search_query, top_k=50 if max_pages else 12)
+    _hydrate_books_from_df(hybrid_hits, df)
     for b in hybrid_hits:
         _add_candidate(_format_picky_book(b))
         if len(candidates) >= 8:
             break
+
+    # Fallback: if a strict page limit left 0 candidates, pick top-rated matching books within page limit from df
+    if not candidates and max_pages is not None and 'pages' in df.columns:
+        short_df = df.copy()
+        short_df['_p'] = pd.to_numeric(short_df['pages'], errors='coerce')
+        short_df = short_df[(short_df['_p'] > 0) & (short_df['_p'] <= max_pages)]
+        if 'average_rating' in short_df.columns:
+            short_df = short_df.sort_values(by=['average_rating', 'ratings_count'], ascending=[False, False])
+        for _, row in short_df.head(8).iterrows():
+            _add_candidate(_format_picky_book(row.to_dict()))
 
     # 3. Load matching author bios from data/authors_meta.json
     author_context = []
@@ -693,7 +705,7 @@ def chat_with_picky(req: PickyChatRequest):
     reply, powered_by = explainer.chat_with_picky(
         message=msg,
         history=[{"role": t.role, "content": t.content} for t in req.history],
-        candidate_books=candidates,
+        candidate_books=candidates[:4],
         author_context=author_context,
         catalog_stats=catalog_stats,
         shelf_titles=shelf_titles,
