@@ -3756,6 +3756,20 @@ function App() {
                       saved={saved}
                       onToggle={toggleSaveBook}
                     />
+
+                    <button
+                      type="button"
+                      className="btn-card-action btn-discover-more"
+                      onClick={() => {
+                        const nextQ = `books like ${detailBook.title}`
+                        setQuery(nextQ)
+                        setDetailBook(null)
+                        navigateTo('home')
+                        handleSearch(nextQ)
+                      }}
+                    >
+                      Discover More Like This
+                    </button>
                   </div>
                 </section>
               </div>
