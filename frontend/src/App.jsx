@@ -2461,36 +2461,7 @@ function App() {
             >
               Discover More Like This
             </button>
-
-            <button
-              type="button"
-              className={`btn-card-action btn-ask-ai-pill ${isAiOpen && aiState ? 'active' : ''}`}
-              onClick={(e) => {
-                e.stopPropagation()
-                handleAskAiAboutBook(book, contextHint)
-              }}
-              disabled={isAiLoading}
-            >
-              {isAiLoading ? 'Thinking...' : 'Why Read This?'}
-            </button>
           </div>
-
-          {isAiOpen && aiState?.answer && (
-            <div className="ask-ai-answer-box" onClick={(e) => e.stopPropagation()}>
-              <div className="ask-ai-answer-header">
-                <span>✨ ShelfKnows AI</span>
-                <button
-                  type="button"
-                  className="ask-ai-close-btn"
-                  onClick={() => setAskAiOpenKeys((prev) => ({ ...prev, [bookKey]: false }))}
-                  aria-label="Close AI answer"
-                >
-                  ✕
-                </button>
-              </div>
-              <p className="ask-ai-answer-text">{aiState.answer}</p>
-            </div>
-          )}
 
           <BookCardFooter
             book={book}
@@ -3223,7 +3194,7 @@ function App() {
                   </h2>
                   {!loading && books.length > 0 && (
                     <p className="clickable-title-hint">
-                      Curious what a book is actually about before reading? Tap any book title to see its synopsis, AI insights, details about the incredible authors &amp; more.
+                      Curious what a book is actually about before reading? Tap any book title to see its synopsis, details about the incredible authors &amp; more.
                     </p>
                   )}
                 </div>
@@ -3779,49 +3750,13 @@ function App() {
                     )
                   })()}
 
-                  {(() => {
-                    const dKey = getBookKey(detailBook)
-                    const dAi = askAiResults[dKey]
-                    const isDetailAiLoading = askAiLoadingKey === dKey
-                    const isDetailAiOpen = Boolean(askAiOpenKeys[dKey])
-                    return (
-                      <>
-                        <div className="card-actions-row" style={{ marginTop: '1.6rem' }}>
-                          <ShelfSaveButton
-                            book={detailBook}
-                            saved={saved}
-                            onToggle={toggleSaveBook}
-                          />
-
-                          <button
-                            type="button"
-                            className={`btn-card-action btn-ask-ai-pill ${isDetailAiOpen && dAi ? 'active' : ''}`}
-                            onClick={() => handleAskAiAboutBook(detailBook, query)}
-                            disabled={isDetailAiLoading}
-                          >
-                            {isDetailAiLoading ? 'Thinking...' : 'Why Read This?'}
-                          </button>
-                        </div>
-
-                        {isDetailAiOpen && dAi?.answer && (
-                          <div className="ask-ai-answer-box" style={{ marginTop: '1rem' }}>
-                            <div className="ask-ai-answer-header">
-                              <span>✨ ShelfKnows AI</span>
-                              <button
-                                type="button"
-                                className="ask-ai-close-btn"
-                                onClick={() => setAskAiOpenKeys((prev) => ({ ...prev, [dKey]: false }))}
-                                aria-label="Close AI answer"
-                              >
-                                ✕
-                              </button>
-                            </div>
-                            <p className="ask-ai-answer-text">{dAi.answer}</p>
-                          </div>
-                        )}
-                      </>
-                    )
-                  })()}
+                  <div className="card-actions-row" style={{ marginTop: '1.6rem' }}>
+                    <ShelfSaveButton
+                      book={detailBook}
+                      saved={saved}
+                      onToggle={toggleSaveBook}
+                    />
+                  </div>
                 </section>
               </div>
             </div>
@@ -4175,7 +4110,7 @@ function App() {
                     {`The ${selectedAuthor} Collection`}
                   </h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.35rem' }}>
-                    Explore celebrated books, reader favorites, and hidden gems curated for your shelf — tap any book title for its synopsis, AI insights &amp; more.
+                    Explore celebrated books, reader favorites, and hidden gems curated for your shelf — tap any book title for its synopsis &amp; more.
                   </p>
                 </div>
               </div>
