@@ -666,12 +666,8 @@ def get_popular_authors(q: Optional[str] = None, limit: int = 80):
                 axis=1,
             )
         ]
-    grouped['popularity_score'] = (
-        grouped['total_ratings'] * grouped['avg_rating'] * grouped['latest_year'].apply(lambda y: 1.5 if y >= 2021 else 1.0)
-    ) + grouped['book_count']
-    grouped = grouped.sort_values(by=['popularity_score', 'book_count'], ascending=[False, False])
-
     if not has_query and limit >= 8:
+        import math
         try:
             from src.utils.merge_indian_books import INDIAN_AUTHORS
             from src.utils.sync_indian_books_ol import TARGET_INDIAN_AUTHORS
@@ -679,22 +675,23 @@ def get_popular_authors(q: Optional[str] = None, limit: int = 80):
         except Exception:
             indian_set = set()
 
-        indian_rows = grouped[grouped['single_author'].str.lower().isin(indian_set)]
-        global_rows = grouped[~grouped['single_author'].str.lower().isin(indian_set)]
+        def _unified_author_score(row) -> float:
+            base = (
+                math.log10(float(row['total_ratings']) + 1.0) * float(row['avg_rating'])
+                + 0.12 * min(int(row['book_count']), 25)
+                + (1.5 if float(row['latest_year']) >= 2021 else 0.0)
+            )
+            is_indian = str(row['single_author']).strip().lower() in indian_set
+            return base * (1.45 if is_indian else 1.0)
 
-        blended_chunks = []
-        i_idx, g_idx = 0, 0
-        while len(blended_chunks) < limit and (i_idx < len(indian_rows) or g_idx < len(global_rows)):
-            take_i = min(4, len(indian_rows) - i_idx, limit - len(blended_chunks))
-            if take_i > 0:
-                blended_chunks.extend(indian_rows.iloc[i_idx:i_idx + take_i].to_dict('records'))
-                i_idx += take_i
-            take_g = min(4, len(global_rows) - g_idx, limit - len(blended_chunks))
-            if take_g > 0:
-                blended_chunks.extend(global_rows.iloc[g_idx:g_idx + take_g].to_dict('records'))
-                g_idx += take_g
-        selected_rows = blended_chunks
+        grouped['popularity_score'] = grouped.apply(_unified_author_score, axis=1)
+        grouped = grouped.sort_values(by=['popularity_score', 'total_ratings'], ascending=[False, False])
+        selected_rows = grouped.head(limit).to_dict('records')
     else:
+        grouped['popularity_score'] = (
+            grouped['total_ratings'] * grouped['avg_rating'] * grouped['latest_year'].apply(lambda y: 1.5 if y >= 2021 else 1.0)
+        ) + grouped['book_count']
+        grouped = grouped.sort_values(by=['popularity_score', 'book_count'], ascending=[False, False])
         selected_rows = grouped.head(limit).to_dict('records')
 
     popular_list = []
