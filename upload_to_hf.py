@@ -30,6 +30,12 @@ def main():
     ]
 
     try:
+        try:
+            print("🧹 Squashing old Hugging Face Space commit history to stay under 1 GB limit...")
+            api.super_squash_history(repo_id=repo_id, repo_type="space", branch="main")
+        except Exception as squash_err:
+            print(f"⚠️ Could not squash history automatically ({squash_err}); continuing upload...")
+
         api.upload_folder(
             folder_path=".",
             repo_id=repo_id,
