@@ -167,8 +167,27 @@ def main():
         with open(OUT_PATH, "r", encoding="utf-8") as f:
             existing = json.load(f)
 
-    authors = get_top_authors(limit=120)
-    print(f"Fetching metadata for {len(authors)} top authors...")
+    import sys as _sys
+    _sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
+    from src.utils.merge_indian_books import INDIAN_AUTHORS
+    from src.utils.sync_indian_books_ol import TARGET_INDIAN_AUTHORS
+
+    top_authors = get_top_authors(limit=120)
+    indian_targets = list(dict.fromkeys(INDIAN_AUTHORS + TARGET_INDIAN_AUTHORS))
+
+    # Also include exact Indian author spellings present in books_cleaned.csv
+    df_authors = pd.read_csv(CSV_PATH, usecols=["authors"]).dropna()
+    all_csv_authors = {
+        part.strip()
+        for val in df_authors["authors"].astype(str)
+        for part in val.split(",")
+        if part.strip()
+    }
+    indian_lower = {a.lower() for a in indian_targets}
+    matched_indian = [a for a in sorted(all_csv_authors) if a.lower() in indian_lower]
+
+    authors = list(dict.fromkeys(top_authors + matched_indian + indian_targets))
+    print(f"Fetching metadata for {len(authors)} authors (top 120 + Indian authors)...")
 
     refresh_all = "--refresh" in sys.argv
     for idx, name in enumerate(authors, 1):

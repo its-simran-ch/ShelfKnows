@@ -478,5 +478,285 @@
   "Oscar Wilde": {
     "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Oscar_Wilde_by_Napoleon_Sarony._Three-quarter-length_photograph%2C_seated_%28cropped%29.jpg/330px-Oscar_Wilde_by_Napoleon_Sarony._Three-quarter-length_photograph%2C_seated_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "bio": "Oscar Fingal O'Fflahertie Wills Wilde was an Irish author, poet and playwright. After writing in different literary styles throughout the 1880s, he became one of the most popular and influential dramatists in London in the early 1890s."
+  },
+  "Bill Bryson": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Neil_MacGregor%2C_Bill_Bryson%2C_Claire_Walker%2C_Huw_Edwards_%2828449155987%29_%28Bryson_cropped%29.jpg/330px-Neil_MacGregor%2C_Bill_Bryson%2C_Claire_Walker%2C_Huw_Edwards_%2828449155987%29_%28Bryson_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "William McGuire Bryson is an American journalist and author who was naturalized as a British citizen in 2014. Bryson has written nonfiction books on topics including travel, the English language, and science. Bryson moved to Britain in his twenties and remained in the country for most of his adult life."
+  },
+  "Michael Connelly": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/MConnelly.jpg/330px-MConnelly.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Michael Joseph Connelly is an American author of detective novels and other crime fiction, notably those featuring LAPD Detective Hieronymus \"Harry\" Bosch and criminal defense attorney Mickey Haller, including 10 with both those characters."
+  },
+  "Gabriel García Márquez": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Gabriel_Garcia_Marquez.jpg/330px-Gabriel_Garcia_Marquez.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Gabriel José García Márquez was a Colombian writer and journalist, known affectionately as Gabo or Gabito throughout Latin America. Considered one of the most significant authors of the 20th century, particularly in the Spanish language, he was awarded the 1972 Neustadt International Prize for Literature and the 1982 Nobel Prize in Literature."
+  },
+  "Antoine de Saint-Exupéry": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Antoine_de_Saint-Euxpery_%281920%29.jpg/330px-Antoine_de_Saint-Euxpery_%281920%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Antoine Marie Jean-Baptiste Roger, vicomte de Saint-Exupéry, known simply as Antoine de Saint-Exupéry, was a French writer, poet, journalist and aviator. He is best known as the author of The Little Prince."
+  },
+  "Jeff Kinney": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Jeff_Kinney_Book_Signing%2C_November_2011_%281%29_%28cropped%29.jpg/330px-Jeff_Kinney_Book_Signing%2C_November_2011_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jeffrey Patrick Kinney is an American author and illustrator. He is best known for creating, writing and illustrating the children's book series Diary of a Wimpy Kid. He also created the child-oriented website Poptropica."
+  },
+  "Leigh Bardugo": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Worldcon_2026_%28LAcon_V%29_-_Leigh_Bardugo_02_%28cropped%29.jpg/330px-Worldcon_2026_%28LAcon_V%29_-_Leigh_Bardugo_02_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Leigh Bardugo is an American fantasy author. She is best known for her young adult Grishaverse novels, which include the Shadow and Bone trilogy and the Six of Crows and King of Scars duologies. She also received acclaim for her paranormal fantasy adult debut, Ninth House."
+  },
+  "Jennifer L. Armentrout": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Jennifer_Armentrout_at_BookCon_%2816059%29.jpg/330px-Jennifer_Armentrout_at_BookCon_%2816059%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jennifer Lynn Armentrout, also known by the pseudonym J. Lynn, is an American writer of contemporary romance, new adult and fantasy. Several of her works have made The New York Times Best Seller list."
+  },
+  "Fyodor Dostoyevsky": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg/330px-Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Fyodor Mikhailovich Dostoevsky was a Russian philosopher, novelist, short-story writer, essayist, and journalist. He is regarded as one of the greatest novelists in both Russian and world literature, and many of his works are considered highly influential masterpieces."
+  },
+  "Laurell K. Hamilton": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Laurell_Kaye_Hamilton_20100328_Salon_du_livre_de_Paris_1.jpg/330px-Laurell_Kaye_Hamilton_20100328_Salon_du_livre_de_Paris_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Laurell Kaye Hamilton is an American fantasy and romance writer, who is best known as the author of two series of stories."
+  },
+  "Sue Monk Kidd": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Sue_Monk_Kidd_%28cropped%29.jpg/330px-Sue_Monk_Kidd_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Sue Monk Kidd is an American writer from Sylvester, Georgia. She is best known for her historical novels, which frequently deal with themes of race, feminism, and religion and include The Secret Life of Bees and The Book of Longings."
+  },
+  "A.P.J. Abdul Kalam": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/A._P._J._Abdul_Kalam.jpg/330px-A._P._J._Abdul_Kalam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Avul Pakir Jainulabdeen Abdul Kalam was an Indian aerospace engineer and science administrator who served as president of India from 2002 to 2007. In 1997, he was awarded India's highest civilian honour, the Bharat Ratna, for his contribution to the scientific research and modernisation of defence technology in India."
+  },
+  "Amish Tripathi": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Amish_with_his_books_2020.jpg/330px-Amish_with_his_books_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Amish Tripathi is an author, former diplomat, broadcaster and entrepreneur from India. He is among the fastest-selling authors in Indian publishing history, known best for The Shiva Trilogy and Ram Chandra Series."
+  },
+  "Amitav Ghosh": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Amitav_Ghosh_by_Gage_Skidmore.jpg/330px-Amitav_Ghosh_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Amitav Ghosh is an Indian-American writer. He won the 54th Jnanpith award in 2018, India's highest literary honour. Ghosh's ambitious novels use complex narrative strategies to probe the nature of national and personal identity, particularly of the people of India and South Asia."
+  },
+  "Anita Desai": {
+    "photo_url": null,
+    "bio": "Anita Desai is an Indian novelist and the emerita John E. Burchard Professor of Humanities at the Massachusetts Institute of Technology. She has been shortlisted for the Booker Prize three times."
+  },
+  "Ankur Warikoo": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL10140136A-M.jpg?default=false",
+    "bio": ""
+  },
+  "Anuja Chauhan": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Anuja_Chauhan_%28cropped%29.jpg/330px-Anuja_Chauhan_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Anuja Chauhan is an Indian novelist and screenwriter. As a writer, she is known for The Zoya Factor (2008), Battle For Bittora (2010), Those Pricey Thakur Girls (2013), The House That BJ Built (2015), Baaz (2017), Club You To Death (2021), and The Fast and the Dead (2023)."
+  },
+  "Aravind Adiga": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL3732231A-M.jpg?default=false",
+    "bio": "Aravind Adiga is an Indian-born Australian writer and journalist. His debut novel, The White Tiger, won the 2008 Man Booker Prize."
+  },
+  "Arundhati Roy": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Arundhati_Roy_W.jpg/330px-Arundhati_Roy_W.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Suzanna Arundhati Roy is an Indian author best known for her novel The God of Small Things (1997), which won the Booker Prize for Fiction in 1997 and became the biggest-selling book by a non-expatriate Indian author. She is also a political activist involved in human rights and environmental causes."
+  },
+  "Ashwin Sanghi": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Ashwin_Sanghi-9.jpg/330px-Ashwin_Sanghi-9.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Ashwin Sanghi is an Indian writer. His novels include The Rozabal Line, Chanakya's Chant, The Krishna Key, The Sialkot Saga, Keepers Of The Kalachakra, The Vault of Vishnu, and The Magicians of Mazda."
+  },
+  "Bapsi Sidhwa": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Bapsi_sidhwa_2008.jpg/330px-Bapsi_sidhwa_2008.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Bapsi Sidhwa was a Pakistani novelist who wrote in English and was resident in the United States."
+  },
+  "Bibhutibhushan Bandyopadhyay": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Bibhutibhushan_Bandopadhyay.jpg/330px-Bibhutibhushan_Bandopadhyay.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Bibhutibhushan Bandyopadhyay was an Indian novelist and short story writer in the Bengali language. His best known works are the autobiographical novel Pather Panchali, Aparajito (Undefeated), Chander Pahar and Aranyak."
+  },
+  "Chetan Bhagat": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Chetan_bhagat_1.jpg/330px-Chetan_bhagat_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Chetan Prakash Bhagat is an Indian author, columnist, screenwriter, and YouTuber. He was included in Time magazine's list of the 100 Most Influential People in the World in 2010. Several of his novels have been adapted into films, including One Night at the Call Center, Half Girlfriend, 2 states, 3 Idiots."
+  },
+  "Chitra Banerjee Divakaruni": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/ChitraBanerjeeDivakaruni.JPG/330px-ChitraBanerjeeDivakaruni.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Chitra Banerjee Divakaruni is an Indian-born American author, poet, and the Betty and Gene McDavid Professor of Writing at the University of Houston Creative Writing Program. Her short story collection, Arranged Marriage, won an American Book Award in 1996. Two of her novels, as well as a short story were adapted into films."
+  },
+  "Devdutt Pattanaik": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Devdutt_Pattanaik.png/330px-Devdutt_Pattanaik.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Devdutt Pattanaik is an Indian mythologist, writer, illustrator, and speaker known for explaining the relevance of Indian and World mythology in modern times, especially in management, leadership, and culture."
+  },
+  "Durjoy Datta": {
+    "photo_url": "https://covers.openlibrary.org/a/olid/OL6508710A-M.jpg?default=false",
+    "bio": "Durjoy Datta is an Indian author and screenwriter."
+  },
+  "Gurcharan Das": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Speaking_podium_latest.jpg/330px-Speaking_podium_latest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Gurcharan Das is an Indian author who wrote a trilogy based on the classical Indian goals of the ideal life."
+  },
+  "Jeet Thayil": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Jeet_Thayil_at_the_Bangalore_Literature_Festival%2C_2026.jpg/330px-Jeet_Thayil_at_the_Bangalore_Literature_Festival%2C_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jeet Thayil is an Indian poet, novelist, librettist and musician. He is the author of several poetry collections, including These Errors Are Correct (2008), which won the Sahitya Akademi Award. His first novel, Narcopolis, (2012), won the DSC Prize for South Asian Literature, and was shortlisted for the 2012 Man Booker Prize and The Hindu Literary Prize."
+  },
+  "Jhumpa Lahiri": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Jhumpa_Lahiri_%282015%29.png/330px-Jhumpa_Lahiri_%282015%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Nilanjana Sudeshna \"Jhumpa\" Lahiri is a British-American author known for her short stories, novels, and essays in English and, more recently, in Italian."
+  },
+  "Jiddu Krishnamurti": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Jiddu_Krishnamurti_01.jpg/330px-Jiddu_Krishnamurti_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jiddu Krishnamurti was an Indian spiritual figure, speaker, and writer. Adopted by members of the Theosophical Society as a child, Krishnamurti was raised to fill the mantle of the prophesied World Teacher, a role tasked with aiding humankind's spiritual evolution."
+  },
+  "Khushwant Singh": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/The_Speaker%2C_Lok_Sabha%2C_Shri_Somnath_Chatterjee_presenting_National_Amity_Award_to_Shri_Khushwant_Singh_at_a_function%2C_in_New_Delhi_on_September_26%2C_2008_%28cropped%29.jpg/330px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Khushwant Singh FKC was an Indian author, lawyer, diplomat, journalist and politician. His experience in the 1947 Partition of India inspired him to write Train to Pakistan in 1956, which became his most well-known novel."
+  },
+  "Kiran Desai": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Kiran_Desai%2C_author_reading_on_behalf_of_Salman_Rushdie%2C_at_the_2024_National_Book_Awards_finalist_reading_6_%28cropped%29.jpg/330px-Kiran_Desai%2C_author_reading_on_behalf_of_Salman_Rushdie%2C_at_the_2024_National_Book_Awards_finalist_reading_6_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Kiran Desai is an Indian author. Her novel The Inheritance of Loss won the 2006 Man Booker Prize and the National Book Critics Circle Award for Fiction. In 2015, The Economic Times named her one of 20 most influential global Indian women."
+  },
+  "Mahasweta Devi": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Mahashweta_devi_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Mahasweta Devi was an Indian Bengali language writer and activist. Her notable literary works include Hajar Churashir Maa, Rudali, and Aranyer Adhikar. She was a leftist who worked for the rights and empowerment of the tribal people of West Bengal, Bihar, Madhya Pradesh and Chhattisgarh states of India."
+  },
+  "Manu S. Pillai": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/MG_9329-Enhanced-NR.jpg/330px-MG_9329-Enhanced-NR.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Manu S. Pillai is an Indian writer and popular historian. He is known for his works covering the history of India from late medieval through colonial times, with his debut book, The Ivory Throne, winning the Sahitya Akademi Yuva Puraskar."
+  },
+  "Mulk Raj Anand": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/en/8/80/Mulk_Raj_Anand_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Mulk Raj Anand was an Indian writer in the English language, recognised for his depiction of the lives of the poorer class in the traditional Indian society. One of the pioneers of Indo-Anglian fiction, he, together with R. K."
+  },
+  "Munshi Premchand": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Premchand_in_1930s.jpg/330px-Premchand_in_1930s.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Dhanpat Rai Srivastava, better known as Munshi Premchand based on his pen name Premchand, was an Indian writer famous for his modern Hindustani literature."
+  },
+  "Pankaj Mishra": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Pankaj_Mishra_-_Dankesrede.jpg/330px-Pankaj_Mishra_-_Dankesrede.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Pankaj Mishra is an Indian essayist, novelist, and socialist."
+  },
+  "Preeti Shenoy": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Preeti_nitya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Preeti Shenoy is an Indian author, speaker and illustrator."
+  },
+  "R.K. Narayan": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/RK_Narayan_2009_stamp_of_India.jpg/330px-RK_Narayan_2009_stamp_of_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Rasipuram Krishnaswami Narayanaswami, better known as R. K. Narayan, was an Indian writer and novelist known for his work set in the fictional South Indian town of Malgudi."
+  },
+  "Rabindranath Tagore": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/1926_Rabindrath_Tagore.jpg/330px-1926_Rabindrath_Tagore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Rabindranath Tagore was a Bengali polymath who worked as a poet, author, playwright, musician, composer, philosopher, social reformer, and painter. He was one of the foremost figures of the Bengal Renaissance."
+  },
+  "Ramachandra Guha": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Ramachandra_Guha_at_the_Bangalore_Literature_Festival%2C_2024.jpg/330px-Ramachandra_Guha_at_the_Bangalore_Literature_Festival%2C_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Ramachandra \"Ram\" Guha is an Indian historian, environmentalist, writer and public intellectual whose research interests include social, political, contemporary, environmental and cricket history. He is an important authority on the history of modern India."
+  },
+  "Ravinder Singh": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Ravinder_Singh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Ravinder Singh is an Indian software engineer and author of nine novels — I Too Had a Love Story, Can Love Happen Twice?, Like it happened Yesterday, Love Stories That Touched My Heart, Tell Me A Story, Your Dreams are Mine Now, This Love That Feels Right, Will You Still Love Me? and The Belated Bachelor Party."
+  },
+  "Rohinton Mistry": {
+    "photo_url": null,
+    "bio": "Rohinton Mistry is an Indian-born Canadian writer. He has been the recipient of the Neustadt International Prize for Literature in 2012. Each of his three novels was shortlisted for the Booker Prize."
+  },
+  "Ruskin Bond": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Ruskin_Bond_in_Bangalore%2C_India_%28Jim_Ankan_Deka_photography%29.jpg/330px-Ruskin_Bond_in_Bangalore%2C_India_%28Jim_Ankan_Deka_photography%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Ruskin Bond is an Indian author and poet. His first novel, The Room on the Roof, published in 1956, received the John Llewellyn Rhys Prize. Bond has authored more than 500 short stories, essays, and novels which include 69 books for children."
+  },
+  "Salman Rushdie": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Salman_Rushdie%2C_2024.jpg/330px-Salman_Rushdie%2C_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Sir Ahmed Salman Rushdie is an Indian-born British and American novelist. His work often combines magical realism with historical fiction and primarily deals with connections, disruptions, and migrations between Eastern and Western civilizations."
+  },
+  "Satyajit Ray": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Satyajit_Ray_in_New_York_%28cropped%29.jpg/330px-Satyajit_Ray_in_New_York_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Satyajit Ray was an Indian film director, screenwriter, author, lyricist, magazine editor, illustrator, calligrapher, and composer. He is widely considered to be one of the greatest and most influential film directors in the history of cinema."
+  },
+  "Shashi Tharoor": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Shashi_Tharoor_2025.jpg/330px-Shashi_Tharoor_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Shashi Tharoor is an Indian politician, author, intellectual, diplomat, and bureaucrat. A member of the Indian National Congress, he has represented Thiruvananthapuram, Kerala, in the Lok Sabha since 2009. He was formerly an Under-Secretary-General of the United Nations and ran for the office of Secretary-General in 2006, coming second."
+  },
+  "Sudha Murty": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Sudha_Murty_at_Jaipur_Literature_Festival_2026_01.jpg/330px-Sudha_Murty_at_Jaipur_Literature_Festival_2026_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Sudha Murty is an Indian dancer author, and philanthropist. She is the Founder-Chairperson of the non-profit charitable organization Infosys Foundation. She is married to the co-founder of Infosys, N."
+  },
+  "Twinkle Khanna": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Twinkle_Khanna_snapped_post_an_ad_shoot_in_2016_%28cropped%29.jpg/330px-Twinkle_Khanna_snapped_post_an_ad_shoot_in_2016_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Twinkle Khanna is an author, columnist and former actress. She has published the non-fiction collection Mrs Funnybones (2015), the short story collection The Legend of Lakshmi Prasad (2016), the novel Pyjamas Are Forgiving (2018), the short story collection Welcome to Paradise (2023) and Mrs Funnybones Returns (2025), a sequel to her first book."
+  },
+  "U.R. Ananthamurthy": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/U_R_Ananthamurthy_Z1_%28cropped%29.JPG/330px-U_R_Ananthamurthy_Z1_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Udupi Rajagopalacharya Ananthamurthy was an Indian contemporary writer and critic in the Kannada language. He was born in Thirthahalli Taluk and is considered one of the pioneers of the Navya movement."
+  },
+  "Vikram Chandra": {
+    "photo_url": null,
+    "bio": "Vikram Chandra is an Indian-American writer. His first novel, Red Earth and Pouring Rain, won the 1996 Commonwealth Writers' Prize for Best First Book."
+  },
+  "Vikram Seth": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Vikram_Seth%2C_in_Oxfordshire_%28cropped%29.jpg/330px-Vikram_Seth%2C_in_Oxfordshire_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Vikram Seth is an Indian novelist and poet. The author of three novels and several collections of poetry, he is a recipient of the Padma Shri, a Sahitya Akademi Award, the Pravasi Bharatiya Samman, the WH Smith Literary Award and the Crossword Book Award."
+  },
+  "William Dalrymple": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/William_Dalrymple_%28sq_cropped%29.png/330px-William_Dalrymple_%28sq_cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "William Benedict Hamilton-Dalrymple is a Scottish historian, art historian, indologist, curator, broadcaster, critic and author."
+  },
+  "Premchand": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Premchand_in_1930s.jpg/330px-Premchand_in_1930s.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Dhanpat Rai Srivastava, better known as Munshi Premchand based on his pen name Premchand, was an Indian writer famous for his modern Hindustani literature."
+  },
+  "Kavita Kane": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Kavita_Kan%C3%A9.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Kavita Kané is an Indian writer and former journalist. She is known for writing Mythology-fiction. All of her books are based on Indian mythology."
+  },
+  "Savi Sharma": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Savi_Sharma_In_Bhopal.jpg/330px-Savi_Sharma_In_Bhopal.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Savi Sharma is an Indian novelist. She is the author of the best-selling novel Everyone Has a Story – An Inspirational Story of Dreams, Friendship, Hope, Love & Life. She is also the co-founder of the motivational media blog \"Life & People\" where she writes about positivity, meditation, the law of attraction, and spirituality."
+  },
+  "Gaur Gopal Das": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/GaurGopal_Das.jpg/330px-GaurGopal_Das.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Gaur Gopal Das is an Indian monk, motivational speaker, and former electrical engineer. He is a member and preacher of the International Society for Krishna Consciousness (ISKCON)."
+  },
+  "Jay Shetty": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Jay_Shetty_Headshot_2021.jpg/330px-Jay_Shetty_Headshot_2021.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jay Shetty is a British podcaster, author, entrepreneur, and life coach. He has appeared on television programs to informally discuss mental health and life purpose."
+  },
+  "Perumal Murugan": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Perumal_Murugan_in_2019.jpg/330px-Perumal_Murugan_in_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Perumal Murugan is an Indian writer, scholar and literary chronicler who writes in Tamil. He has written twelve novels, six collections of short stories, six anthologies of poetry and many non-fiction books."
+  },
+  "Kalki": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Kalki_Avatar_by_Ravi_Varma.jpg/330px-Kalki_Avatar_by_Ravi_Varma.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Kalki, also called Kalkin, is the prophesied tenth and final incarnation of the Hindu god Vishnu. According to Vaishnava cosmology, Kalki is destined to appear at the end of the Kali Yuga, the last of the four ages in the cycle of existence (Krita)."
+  },
+  "Rujuta Diwekar": {
+    "photo_url": null,
+    "bio": ""
+  },
+  "Raja Rao": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/en/6/6a/Raja_Rao.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Raja Rao was an Indian-American writer of English-language novels and short stories, whose works are deeply rooted in metaphysics. Rao has been described as a powerful writer and a scholar well versed in the Hindu, Buddhist, and Christian philosophies."
+  },
+  "Sarat Chandra Chattopadhyay": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Sarat_Chandra_Chattopadhyay_portrait.jpg/330px-Sarat_Chandra_Chattopadhyay_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Sarat Chandra Chattopadhyay was a Bengali novelist and short story writer of the early 20th century. Regarded as one of the greatest writers of India, he profusely brought out the lives of Bengali family and society in cities and villages."
+  },
+  "Bankim Chandra Chatterjee": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Bankim_Chattapadhyay.jpg/330px-Bankim_Chattapadhyay.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Bankim Chandra Chattopadhyay was a Bengali novelist, poet, essayist and journalist."
+  },
+  "Girish Karnad": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Girish_Karnad_Screening_Cornell_%28cropped%29.JPG/330px-Girish_Karnad_Screening_Cornell_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Girish Raghunath Kārnād was an Indian playwright, actor, film director, writer, and a Jnanpith awardee, who predominantly worked in Kannada, Hindi, Tamil, Telugu, Malayalam and Marathi films."
+  },
+  "C. Rajagopalachari": {
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Chakravarthi_Rajagopalachari.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bio": "Chakravarti Rajagopalachari, popularly known as Rajaji or C.R., also known as Mootharignar Rajaji, was an Indian statesman, writer, lawyer, and Indian independence activist. Rajagopalachari was the last Governor-General of India, serving until the abolition of that office upon India becoming a republic in 1950."
+  },
+  "Pavan K. Varma": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Pavan_Varma_2005.jpg/330px-Pavan_Varma_2005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Pavan K. Varma is an Indian politician, author, and former diplomat who served as India's Ambassador to Bhutan and High Commissioner to Cyprus. He has also served as the Member of Parliament in the Rajya Sabha representing Bihar."
+  },
+  "Shobhaa De": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Shobhaa_Rajadhyaksha_De_-_Kolkata_2015-02-06_5715.JPG/330px-Shobhaa_Rajadhyaksha_De_-_Kolkata_2015-02-06_5715.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Shobha De is an Indian novelist and columnist. She is best known for her depiction of socialites and sex in her works of fiction, for which she has been referred to as the \"Jackie Collins of India.\""
+  },
+  "Meena Kandasamy": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/MeenaKandasamy.jpg/330px-MeenaKandasamy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Ilavenil Meena Kandasamy is an Indian poet, fiction writer, translator and activist from Chennai, Tamil Nadu, India."
+  },
+  "Jerry Pinto": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Jerry_Pinto_at_Amaravati_Literature_Festival_2025_%28cropped%29.jpg/330px-Jerry_Pinto_at_Amaravati_Literature_Festival_2025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Jerry Pinto is an Indian poet, novelist, short story writer, translator, and journalist based in Mumbai, India. He writes in English. Pinto's works include Helen: The Life and Times of an H-Bomb (2006), which won the Best Book on Cinema Award at the 54th National Film Awards, as well as Surviving Women (2000) and Asylum and Other Poems (2003)."
+  },
+  "Tishani Doshi": {
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Tishani_Doshi_profile_1.jpg/330px-Tishani_Doshi_profile_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bio": "Tishani Doshi FRSL is an Indian poet, journalist and dancer based in Chennai. In 2006, she won the Forward Prize for Best First Collection for Countries of the Body. Her poetry book A God at the Door was later shortlisted for the 2021 Forward Prize for Best Collection."
   }
 }
