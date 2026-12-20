@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import homeVideo from '../../video/home.mp4'
+import homeMobileVideo from '../../video/home-mobile.mp4'
 import { articlesData } from './data/articles'
 import { supabase } from './lib/supabase'
 
@@ -3055,8 +3056,16 @@ function App() {
           <section className="hero-section-outer">
             <div className="hero-video-wrapper" aria-hidden="true">
               <video
-                className="hero-bg-video-element"
+                className="hero-bg-video-element hero-video-desktop"
                 src={homeVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+              <video
+                className="hero-bg-video-element hero-video-mobile"
+                src={homeMobileVideo}
                 autoPlay
                 loop
                 muted
