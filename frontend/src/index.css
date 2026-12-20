@@ -6352,6 +6352,17 @@ select.recommend-input:focus {
     border-radius: 18px;
   }
 
+  /* Unified 1.25rem (20px) left & right page gutter across the entire site on mobile (excluding Hero) */
+  .navbar-main,
+  .section-wrapper,
+  .editorial-page-container,
+  .book-detail-page-shell,
+  .footer-atelier {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+    box-sizing: border-box;
+  }
+
   /* Compact Home Section Headings on Mobile */
   .section-title-serif {
     font-size: 1.32rem;
