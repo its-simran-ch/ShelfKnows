@@ -3264,6 +3264,11 @@ body {
   transform: translateX(4px);
 }
 
+.article-read-substack {
+  color: #FF6719;
+  font-weight: 800;
+}
+
 /* Full Article Reader View */
 .article-reader-container {
   max-width: 820px;

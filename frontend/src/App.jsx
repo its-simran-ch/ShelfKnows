@@ -4406,7 +4406,10 @@ function App() {
                                 />
                                 <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>By {essayAuthor || profile?.full_name || 'Simran Chaudhary'}</span>
                               </div>
-                              <span className="article-read-btn" style={{ fontSize: '0.8rem' }}>
+                              <span
+                                className={`article-read-btn ${essayPlatform === 'Substack' ? 'article-read-substack' : ''}`}
+                                style={{ fontSize: '0.8rem' }}
+                              >
                                 Read on {essayPlatform} ↗
                               </span>
                             </div>
