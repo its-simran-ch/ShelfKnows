@@ -6346,10 +6346,10 @@ select.recommend-input:focus {
     padding: 0.32rem 0.8rem;
   }
 
-  /* Book Detail Page (mobile only): move Rate This Book & Get This Book below Save/Discover buttons */
+  /* Book Detail Page (mobile only): move Rate This Book & Get This Book side-by-side below Save/Discover buttons */
   .book-detail-layout {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 0;
   }
 
@@ -6359,47 +6359,70 @@ select.recommend-input:focus {
   }
 
   .book-detail-left-col > .book-detail-cover-frame {
+    grid-column: 1 / -1;
     order: 1;
     margin: 0 auto 1.4rem auto;
   }
 
   .book-detail-right-col > .book-detail-title {
+    grid-column: 1 / -1;
     order: 2;
   }
 
   .book-detail-right-col > .book-detail-author {
+    grid-column: 1 / -1;
     order: 3;
   }
 
   .book-detail-right-col > .book-detail-rating-row {
+    grid-column: 1 / -1;
     order: 4;
   }
 
   .book-detail-right-col > .book-detail-published {
+    grid-column: 1 / -1;
     order: 5;
   }
 
   .book-detail-right-col > .book-detail-genres-wrap {
+    grid-column: 1 / -1;
     order: 6;
   }
 
   .book-detail-right-col > .book-detail-section-block {
+    grid-column: 1 / -1;
     order: 7;
   }
 
   .book-detail-right-col > .card-actions-row {
+    grid-column: 1 / -1;
     order: 8;
   }
 
   .book-detail-left-col > .book-detail-rate-box {
+    grid-column: 1;
     order: 9;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    margin-top: 1.15rem;
     padding-top: 1.1rem;
+    border-top: 1px dashed var(--border-warm);
   }
 
   .book-detail-left-col > .book-external-links-row {
-    order: 10;
-    justify-content: center;
-    margin-top: 0.65rem !important;
+    grid-column: 2;
+    order: 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    margin-top: 1.15rem !important;
+    padding-top: 1.1rem;
+    border-top: 1px dashed var(--border-warm);
   }
 
   /* Forms, Modals & About ShelfKnows Cards */
