@@ -6547,9 +6547,11 @@ select.recommend-input:focus {
   #curated-results-shelf .card-book-title,
   .author-books-container .card-book-title,
   .genre-books-container .card-book-title,
-  .bestsellers-strip-container .card-book-title {
-    font-size: 1.08rem;
-    line-height: 1.28;
+  .bestsellers-strip-container .card-book-title,
+  .community-book-box h3,
+  .card-book-title {
+    font-size: 1.08rem !important;
+    line-height: 1.28 !important;
   }
 
   #curated-results-shelf .card-book-author,
