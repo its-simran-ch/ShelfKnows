@@ -5056,7 +5056,7 @@ function App() {
       {currentPage === 'about' && (
         <main className="editorial-page-container">
           {/* Hero Header */}
-          <div className="editorial-page-hero" style={{ marginBottom: '2.8rem', maxWidth: '100%', textAlign: 'left' }}>
+          <div className="editorial-page-hero" style={{ marginBottom: '2.8rem', maxWidth: '100%', textAlign: 'center' }}>
             <h1 className="editorial-page-title about-mobile-heading" style={{ textAlign: 'center' }}>About ShelfKnows</h1>
             <p style={{ maxWidth: '100%', margin: 0, color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem' }}>
               ShelfKnows is an AI-powered book recommendation system where you can describe what's on your mind in everyday words and find books that match. Alongside personalized recommendations, you can build your own digital bookshelf, recommend books in <strong>The Community</strong>, and share or read personal reading stories in <strong>The Reading Room</strong>.
@@ -5074,7 +5074,7 @@ function App() {
             <div style={{
               maxWidth: '100%',
               margin: 0,
-              textAlign: 'left'
+              textAlign: 'center'
             }}>
               <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem', marginTop: 0 }}>
                 As readers, our desire to pick up a book usually comes from where we are in life — a mood, an unanswered question, or a specific phase we are navigating.
