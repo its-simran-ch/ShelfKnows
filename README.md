@@ -64,7 +64,7 @@ As readers, we rarely start looking for our next book with an exact title or key
 - **The Reading Room**: Share and discover long-form reading articles from **Substack**, **Medium**, and **LinkedIn** with automatic link metadata preview (title, cover image, excerpt, author).
 
 ### 6. Fully Responsive Desktop & Mobile Experience
-- Tailored layouts for both laptop/desktop and mobile screens — including a dedicated vertical hero video on mobile, unified page gutters, compact book cards, and single-row profile navigation.
+- Tailored layouts for both laptop/desktop and mobile screens — with consistent page spacing, compact book cards, clean reading-status controls, and an easy-to-use profile tab layout.
 
 ---
 
