@@ -1,21 +1,21 @@
 <div align="center">
 
-  <img src="frontend/public/logo-transparent.png" alt="ShelfKnows Logo" width="140" />
+  <img src="frontend/public/logo-transparent.png" alt="ShelfKnows Logo" width="130" />
 
   # ShelfKnows
-  ### *Where intuition meets the stories you were looking for.*
+  ### *Discover your next favorite book by mood, feeling, or story — not just keywords.*
 
   [![Live Website](https://img.shields.io/badge/Live%20App-shelf--knows.vercel.app-164E63?style=for-the-badge&logo=vercel&logoColor=white)](https://shelf-knows.vercel.app)
-  [![Hugging Face Spaces](https://img.shields.io/badge/Hugging%20Face-ZeroGPU%20API-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/spaces/Simran09/shelfknows-api)
-  [![React 18](https://img.shields.io/badge/Frontend-React%20%7C%20Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+  [![Hugging Face Spaces](https://img.shields.io/badge/Backend%20API-Hugging%20Face%20Spaces-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/spaces/Simran09/shelfknows-api)
+  [![React 18](https://img.shields.io/badge/Frontend-React%2018%20%7C%20Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
   [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-  [![Supabase](https://img.shields.io/badge/Database-Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+  [![Supabase](https://img.shields.io/badge/Auth%20%26%20Sync-Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
 
   <br />
 
   <p align="center">
-    <b>A cozy, intelligent book recommendation sanctuary built for readers who care about how a story makes them feel.</b><br />
-    Powered by hybrid semantic retrieval, neural cross-encoder reranking, and an authentic reader community.
+    <b>An AI-powered book discovery platform and reader community built around how stories make you feel.</b><br />
+    Combining semantic vector search, BM25 keyword retrieval, collaborative filtering, Reciprocal Rank Fusion (RRF), and neural cross-encoder reranking over <b>15,475+ curated books</b>.
   </p>
 
   <p align="center">
@@ -26,149 +26,206 @@
 
 ---
 
-## A Note from the Creator
+## Why ShelfKnows?
 
-> *"ShelfKnows started out of my own habit of collecting books and then wondering what to read next. As a reader who loves thoughtful stories and as someone who builds software, I wanted to create something that feels like walking into a cozy, quiet bookstore with a friend who actually listens to the kind of story you crave.*
->
-> *Traditional algorithms treat books like commodities — matching you with bestselling charts or generic genre tags. But stories aren't just genres; they are moods, feelings, questions, and quiet companions during difficult seasons of life.*
->
-> *I built ShelfKnows so you could describe a feeling — like 'a quiet story about grief, warm coffee, and gentle hope' — and find books that truly speak to your soul.*
->
-> *I hope ShelfKnows helps you find a story that stays with you long after the last page."*
->
-> **— Simran Chaudhary** *(Creator & Fellow Reader)*
+Most book platforms force you to search by exact titles, author names, or broad genre tags. But in real life, readers rarely start with a title — they start with a **mood**, a **question**, or a **season of life**:
+
+- *"I'm feeling burnt out and need a warm, hopeful read."*
+- *"A quiet, emotional story for a rainy night."*
+- *"Books on building better habits, focus, and clarity."*
+
+**ShelfKnows** lets you describe what you're looking for in plain, everyday language and recommends books that match the deeper meaning, tone, and themes of your request — alongside a personal digital bookshelf synced across devices, an author directory, a reader community, and a reading room for essays.
 
 ---
 
-## What Makes ShelfKnows Special?
+## Key Features
 
-### 1. Intuitive Mood & Story Search
-You don't need to know exact titles or authors. Just speak from the heart:
-* *"I need a comfort read set in a small seaside town where characters heal over shared meals."*
-* *"A philosophical novel that questions our perception of reality without feeling dry."*
-* *"A cozy winter mystery with a cup of hot tea and thoughtful dialogue."*
+### 1. Natural-Language Mood & Story Search
+- Describe a feeling, theme, pacing, or storyline in plain English (with configurable Top 3 / 5 / 8 / 10 results).
+- **"Discover More Like This"** on any book card or book detail page finds similar reads based on semantic and behavioral similarity.
+- **Books Your Shelf Thinks You'll Love**: Personalized recommendations generated dynamically from the books saved in your personal shelf.
 
-ShelfKnows parses the emotion, thematic weight, and subtle undertones behind your query to retrieve the closest matches across **50,000+ curated Goodreads books**.
+### 2. Rich Book Detail Pages
+- Clicking any book title opens a dedicated page with the cover, average rating, rating count, page count, publication year, clickable genre pills, full expandable synopsis (with live Open Library / Wikipedia enrichment when needed), interactive 5-star user rating, **About the Author** card, and a direct Amazon search link.
 
-### 2. The Reader Community
-A genuine, warm space where readers share the books that touched their lives:
-* **Authentic Recommendations:** No fake bot reviews or sponsored hype. Only genuine reads shared by fellow readers.
-* **Favorite Lines & Quotes:** Readers highlight the exact passage or quote that stayed in their mind.
-* **Reader Headlines:** Each user can define themselves their way — whether that's *“Student & Poetry Lover”*, *“Software Engineer & Bibliophile”*, or *“Curious Reader”*.
+### 3. Curated Authors Directory (Global + Indian Literature)
+- Browse **190+ featured author profiles** with portraits, book counts, total ratings, average ratings, top genres, and biographies, ranked with a unified relevance score that highlights both global bestsellers and Indian authors.
+- Click any author card to explore their full ShelfKnows book collection.
 
-### 3. Your Reading Sanctum (My Shelf)
-Your personal library synced across devices with Supabase Auth:
-* **Track Reading Journeys:** Organize books into *Currently Reading*, *Finished*, and *To Read*.
-* **Saved Quotes:** Pin the memorable lines from books that spoke to you.
-* **Reflections & Writing:** Keep personal notes and essays on books you've completed.
+### 4. The Reader's Desk (Personal Profile & Cross-Device Sync)
+- Authenticated via **Supabase Auth** (Email/Password + Google OAuth) with automatic cross-device sync:
+  - **Your Shelf**: Track books across *All Books*, *Want to Read*, *Currently Reading*, and *Already Read*.
+  - **Your Shared Articles**: Keep track of essays you've shared in The Reading Room.
+  - **Your Favorite Lines & Quotes**: Save memorable book quotes from the community or your own reading.
+  - **Profile Customization**: Edit display name, reader headline (e.g., *"Your Fellow Reader"*), profile photo, and password.
 
-### 4. Editorial Deep Dives & Articles
-Handcrafted essays on reading culture, literary history, and the psychology behind why certain stories leave an indelible mark on us.
+### 5. The Community & The Reading Room
+- **The Community**: Share book recommendations with *"A Few Words on This Read"*, favorite quotes, genre tags, and threaded reader comments (*Thoughts*).
+- **The Reading Room**: Share and discover long-form reading essays from **Substack**, **Medium**, and **LinkedIn** with automatic link metadata preview (title, cover image, excerpt, author).
+
+### 6. Fully Responsive Desktop & Mobile Experience
+- Tailored layouts for both laptop/desktop and mobile screens — including a dedicated vertical hero video on mobile, unified page gutters, compact book cards, and single-row profile navigation.
 
 ---
 
-## How It Works Under the Hood
+## How the AI Recommendation Engine Works
 
-ShelfKnows uses a **two-stage hybrid recommendation pipeline** to balance lightning-fast retrieval with deep semantic accuracy:
+ShelfKnows uses a **two-stage hybrid retrieval and neural reranking pipeline** designed to balance fast recall with high semantic precision:
 
 ```
-                            [ User Query ]
-                    "a quiet book on healing & time"
-                                  │
-                 ┌────────────────┴────────────────┐
-                 ▼                                 ▼
-         [ Sparse Search ]                 [ Dense Search ]
-         BM25 Lexical Score          Sentence-Transformers Embedding
-      (Keywords, Author, Titles)       (MiniLM-L6-v2 Semantic Match)
-                 │                                 │
-                 └────────────────┬────────────────┘
-                                  ▼
-                     [ Reciprocal Rank Fusion ]
-                      RRF Blended Top-K Results
-                                  │
-                                  ▼
-                     [ Neural Cross-Encoder ]
-                     ms-marco-MiniLM-L-6-v2
-                   (Deep Re-ranking & Context)
-                                  │
-                                  ▼
-                     [ Final Recommended Books ]
+                              [ User Query ]
+             "feeling burnt out and need a warm, hopeful read"
+                                    │
+          ┌─────────────────────────┼─────────────────────────┐
+          ▼                         ▼                         ▼
+  [ Dense Vector Search ]    [ Sparse BM25 ]      [ Collaborative Filtering ]
+   all-MiniLM-L6-v2           Lexical Keywords      Co-reading / Similarity
+   + ChromaDB (384-dim)       Title, Author, Tags   (Top BM25 Match Anchor)
+          │                         │                         │
+          └─────────────────────────┼─────────────────────────┘
+                                    ▼
+                    [ Reciprocal Rank Fusion (RRF) ]
+                  Blends all candidate rankings (k = 60)
+                                    │
+                                    ▼
+                    [ Stage 2: Neural Cross-Encoder ]
+                   cross-encoder/ms-marco-MiniLM-L-6-v2
+                Deep query-book pair contextual scoring
+                                    │
+                                    ▼
+                      [ Top-K Recommended Books ]
 ```
 
-1. **Stage 1 — Sparse Retrieval (BM25):** Quickly catches exact keyword matches, author names, character references, and genre tags.
-2. **Stage 1 — Dense Semantic Search (`all-MiniLM-L6-v2`):** Converts book plots, themes, and blurbs into dense 384-dimensional embeddings stored in ChromaDB, catching underlying concepts even when words don't match literally.
-3. **Reciprocal Rank Fusion (RRF):** Intelligently merges sparse and dense rankings so neither dominates unfairly.
-4. **Stage 2 — Cross-Encoder Neural Reranking (`ms-marco-MiniLM-L-6-v2`):** Passes query-book pairs jointly into a cross-encoder model for deep contextual attention, ranking the most emotionally and thematically relevant titles at the very top.
+### Stage 1 — Multi-Signal Hybrid Retrieval
+1. **Dense Vector Search (`src/retrieval/vector_search.py`):** Embeds the user's query using `all-MiniLM-L6-v2` (384-dimensional vectors) and searches **ChromaDB** to capture mood, emotion, and conceptual similarity even when exact keywords don't match.
+2. **Sparse BM25 Search (`src/retrieval/bm25_search.py`):** Matches exact book titles, author names, and specific keywords with fast lexical scoring.
+3. **Collaborative Filtering (`src/retrieval/collaborative_filtering.py`):** Uses item-level behavioral similarity anchored on the top candidate match to surface books loved by readers with overlapping tastes.
+4. **Reciprocal Rank Fusion (`src/retrieval/hybrid_engine.py`):** Merges all candidate lists using weighted RRF (`score = sum(weight / (60 + rank))`) so no single signal dominates unfairly.
+
+### Stage 2 — Neural Cross-Encoder Reranking
+5. **Cross-Encoder Reranker (`src/reranker/reranker.py`):** Evaluates `(query, book_description)` pairs jointly using `cross-encoder/ms-marco-MiniLM-L-6-v2` for fine-grained contextual relevance before returning the final Top-K books.
 
 ---
 
-## The Tech Stack
+## Dataset & Catalog
 
-| Layer | Technologies & Tools |
+- **Total Catalog:** **15,475 curated books** across **7,513 unique authors** (`data/books_cleaned.csv`).
+- **Sources:**
+  - Core global catalog derived from Goodreads *Best Books Ever* (`data/raw_books.csv`), cleaned and deduplicated (`src/utils/clean_data.py`).
+  - Recent popular releases synced via Open Library & Wikipedia (`src/utils/sync_recent_books.py`).
+  - Dedicated Indian literature & author expansion merged from Goodreads and Open Library (`src/utils/merge_indian_books.py`, `src/utils/sync_indian_books_ol.py`).
+- **Author Metadata (`data/authors_meta.json`):** **190 enriched author profiles** with Wikipedia/Open Library portraits, biographies, genre breakdowns, and rating statistics (`src/utils/fetch_authors_meta.py`).
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
 | :--- | :--- |
-| **Frontend** | React 18, Vite, Lucide Icons, Custom Atelier Typography, Vanilla CSS Variables |
-| **Edge Proxy** | Vercel Serverless Edge Rewrites (`/api/*` reverse proxy to eliminate CORS) |
-| **AI Backend** | Python 3.10, FastAPI, Uvicorn, Sentence-Transformers, Hugging Face Spaces (ZeroGPU Free) |
-| **Vector DB** | ChromaDB (384-dim dense embeddings over 50,000+ Goodreads books) |
-| **Neural Models** | `all-MiniLM-L6-v2` (dense retrieval) & `ms-marco-MiniLM-L-6-v2` (neural cross-encoder) |
-| **Database & Auth** | Supabase (PostgreSQL with Row Level Security, Supabase Auth) |
-| **Deployment** | Vercel (Frontend CI/CD) + Hugging Face Spaces (Backend ZeroGPU) |
+| **Frontend** | React 18, Vite, Vanilla CSS (custom design tokens & responsive media queries) |
+| **Backend API** | Python 3.10+, FastAPI, Uvicorn, Pydantic |
+| **AI / ML & Search** | `sentence-transformers` (`all-MiniLM-L6-v2`, `cross-encoder/ms-marco-MiniLM-L-6-v2`), `rank-bm25`, ChromaDB, Pandas, NumPy, Scikit-learn |
+| **Auth & Cloud Sync** | Supabase (PostgreSQL `profiles`, `user_saved_books`, `reading_room_articles`, plus Supabase Auth & cross-device `user_metadata` sync) |
+| **Deployment** | Vercel (Frontend + `/api/*` edge rewrite proxy) & Hugging Face Spaces (Dockerized FastAPI backend) |
+
+---
+
+## API Endpoints
+
+The FastAPI backend (`src/api/main.py`, served via `app.py`) exposes the following endpoints:
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/` | Service health & welcome message |
+| `GET` | `/health` | Engine readiness & index health status |
+| `POST` | `/api/recommend` | Hybrid retrieval + cross-encoder reranked book recommendations for a query |
+| `POST` | `/api/recommend-for-shelf` | Personalized recommendations tailored to books on the user's shelf |
+| `GET` | `/api/authors/popular` | Ranked popular authors with portraits, bios, ratings, and top genres |
+| `GET` | `/api/authors/books` | All catalog books for a selected author |
+| `GET` | `/api/genres/books` | Curated books filtered by genre |
+| `GET` | `/api/articles/preview` | Fetches Open Graph / meta preview for Substack, Medium, or LinkedIn URLs |
+
+---
+
+## Project Structure
+
+```
+ShelfKnows/
+├── app.py                          # Hugging Face Spaces / Uvicorn entry point
+├── Dockerfile                      # Container config for FastAPI backend
+├── requirements.txt                # Production Python dependencies
+├── vercel.json                     # Vercel SPA & /api/* reverse proxy config
+├── data/
+│   ├── books_cleaned.csv           # 15,475 cleaned & enriched books
+│   ├── raw_books.csv               # Base raw dataset
+│   └── authors_meta.json           # 190 enriched author bios & photo URLs
+├── src/
+│   ├── api/main.py                 # FastAPI routes & startup model loading
+│   ├── retrieval/
+│   │   ├── vector_search.py        # ChromaDB + all-MiniLM-L6-v2 semantic search
+│   │   ├── bm25_search.py          # BM25 lexical keyword search
+│   │   ├── collaborative_filtering.py
+│   │   └── hybrid_engine.py        # Weighted Reciprocal Rank Fusion (RRF)
+│   ├── reranker/
+│   │   ├── reranker.py             # Cross-encoder ms-marco-MiniLM-L-6-v2
+│   │   └── explainer.py            # Grounded recommendation insights
+│   └── utils/                      # Data cleaning, Open Library/Wiki sync, enrichment
+├── notebook/                       # 01–08 EDA, retrieval, reranking & evaluation notebooks
+└── frontend/
+    ├── src/
+    │   ├── App.jsx                 # Main React app, pages, auth & cloud sync
+    │   ├── index.css               # Design system & desktop/mobile responsive styles
+    │   ├── lib/supabase.js         # Supabase client initialization
+    │   └── data/articles.js        # Editorial Reading Room articles
+    └── package.json
+```
 
 ---
 
 ## Running Locally
 
-If you'd like to run ShelfKnows on your own machine:
-
-### 1. Clone the repository
+### 1. Clone the Repository
 ```bash
 git clone https://github.com/its-simran-ch/ShelfKnows.git
 cd ShelfKnows
 ```
 
-### 2. Backend Setup (FastAPI & Models)
+### 2. Backend Setup (FastAPI + AI Models)
 ```bash
-# Create a virtual environment
 python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install backend dependencies
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
-# Start the FastAPI engine
+# Start the FastAPI server
 uvicorn app:app --host 0.0.0.0 --port 8000 --reload
 ```
-The API documentation will be available at `http://localhost:8000/docs`.
+Interactive Swagger docs will be available at `http://localhost:8000/docs`.
 
-### 3. Frontend Setup (React & Vite)
+### 3. Frontend Setup (React + Vite)
+Create `frontend/.env` using `frontend/.env.example` as a reference:
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+Then install dependencies and start the dev server:
 ```bash
 cd frontend
-
-# Install frontend dependencies
 npm install
-
-# Start the Vite development server
 npm run dev
 ```
 Open `http://localhost:5173` in your browser.
 
 ---
 
-## Contributing & Feedback
-
-ShelfKnows is an evolving love letter to reading. If you have book dataset recommendations, suggestions for new moods, or find an issue, feel free to open an issue or submit a pull request!
-
----
-
 ## Author
 
 **Simran Chaudhary**
-* Creator of ShelfKnows
-* GitHub: [@its-simran-ch](https://github.com/its-simran-ch)
-* Live Project: [shelf-knows.vercel.app](https://shelf-knows.vercel.app)
+- Creator & Developer of ShelfKnows
+- GitHub: [@its-simran-ch](https://github.com/its-simran-ch)
+- Live App: [shelf-knows.vercel.app](https://shelf-knows.vercel.app)
 
 ---
 
 <div align="center">
-  <sub>Made with gentle curiosity, late-night tea, and a passion for thoughtful reading.</sub>
+  <sub>Built with curiosity, late-night tea, and a love for thoughtful stories.</sub>
 </div>
