@@ -5447,10 +5447,10 @@ function App() {
                               target="_blank"
                               rel="noopener noreferrer"
                               style={{
-                                color: 'var(--forest-deep)',
+                                color: art.platform === 'Substack' ? '#FF6719' : 'var(--forest-deep)',
                                 textDecoration: 'none',
                                 fontSize: '0.84rem',
-                                fontWeight: 700,
+                                fontWeight: art.platform === 'Substack' ? 800 : 700,
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '0.35rem'
