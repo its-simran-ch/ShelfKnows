@@ -1,6 +1,10 @@
 <div align="center">
 
-  <img src="frontend/public/logo-transparent.png" alt="ShelfKnows Logo" width="130" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="frontend/public/logo-original.png" />
+    <source media="(prefers-color-scheme: light)" srcset="frontend/public/logo-transparent.png" />
+    <img src="frontend/public/logo-original.png" alt="ShelfKnows Logo" width="140" />
+  </picture>
 
   # ShelfKnows
   ### *Tell it what's on your mind, and it'll help you find your next book.*
