@@ -1748,9 +1748,19 @@ function App() {
 
   const syncUserCloudDataOnLogin = async (sessionUser) => {
     if (!sessionUser?.id) return
-    const userId = sessionUser.id
-    const meta = sessionUser.user_metadata || {}
-    const migratedKey = `shelfknows_cloud_synced_v1_${userId}`
+    let liveUser = sessionUser
+    if (supabase) {
+      try {
+        const { data: userData, error: userErr } = await supabase.auth.getUser()
+        if (!userErr && userData?.user) {
+          liveUser = userData.user
+          setUser(liveUser)
+        }
+      } catch { }
+    }
+    const userId = liveUser.id
+    const meta = liveUser.user_metadata || {}
+    const migratedKey = `shelfknows_cloud_synced_v2_${userId}`
     let alreadyMigrated = false
     try { alreadyMigrated = localStorage.getItem(migratedKey) === '1' } catch { }
 
@@ -1851,7 +1861,12 @@ function App() {
       }
       nextStatus = { ...(remoteStatus || {}), ...localStatus }
       nextRatings = { ...(remoteRatings || {}), ...localRatings }
-      shouldPushCloud = true
+      const hasLocalAdditions =
+        nextArticles.length > (remoteArticles?.length || 0) ||
+        nextQuotes.length > (remoteQuotes?.length || 0) ||
+        Object.keys(localStatus).length > 0 ||
+        Object.keys(localRatings).length > 0
+      shouldPushCloud = hasLocalAdditions
       try { localStorage.setItem(migratedKey, '1') } catch { }
     } else {
       // Subsequent loads on already-synced device: cloud is source of truth
@@ -2113,7 +2128,9 @@ function App() {
         }
         fetchProfile(session.user.id)
         fetchUserSavedBooks(session.user.id)
-        syncUserCloudDataOnLogin(session.user)
+        if (event !== 'USER_UPDATED') {
+          syncUserCloudDataOnLogin(session.user)
+        }
 
         // Check AMR for recovery session
         const isRecoveryAmr = session.user.amr?.some((item) => item.method === 'recovery')
@@ -2142,7 +2159,9 @@ function App() {
         }
         fetchProfile(session.user.id)
         fetchUserSavedBooks(session.user.id)
-        syncUserCloudDataOnLogin(session.user)
+        if (event !== 'USER_UPDATED') {
+          syncUserCloudDataOnLogin(session.user)
+        }
       } else {
         cloudSyncedUserIdRef.current = null
         setUser(null)
