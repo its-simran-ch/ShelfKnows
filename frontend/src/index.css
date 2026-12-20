@@ -1652,24 +1652,27 @@ body {
   text-overflow: unset !important;
 }
 
-/* Mobile responsive layout */
+/* Mobile responsive layout: keep horizontal book card structure cleanly scaled */
 @media (max-width: 768px) {
 
   #curated-results-shelf .book-card-atelier,
   .author-books-container .book-card-atelier,
   .genre-books-container .book-card-atelier,
   .bestsellers-strip-container .book-card-atelier {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 0.9rem;
+    padding: 1.05rem 0.95rem;
   }
 
   #curated-results-shelf .card-top-cover-wrap,
   .author-books-container .card-top-cover-wrap,
   .genre-books-container .card-top-cover-wrap,
   .bestsellers-strip-container .card-top-cover-wrap {
-    width: 140px;
-    height: 205px;
+    width: 78px;
+    height: 116px;
+    flex-shrink: 0;
   }
 
   #curated-results-shelf .card-book-title,
@@ -1677,6 +1680,15 @@ body {
   .genre-books-container .card-book-title,
   .bestsellers-strip-container .card-book-title {
     padding-right: 0;
+    font-size: 1.02rem;
+    line-height: 1.25;
+  }
+
+  #curated-results-shelf .card-book-author,
+  .author-books-container .card-book-author,
+  .genre-books-container .card-book-author,
+  .bestsellers-strip-container .card-book-author {
+    font-size: 0.8rem;
   }
 
   #curated-results-shelf .card-rating-strip,
@@ -1684,7 +1696,7 @@ body {
   .genre-books-container .card-rating-strip,
   .bestsellers-strip-container .card-rating-strip {
     position: static;
-    margin: 0 auto 0.8rem auto;
+    margin: 0 0 0.6rem 0;
   }
 
   #curated-results-shelf .curator-note-card,
@@ -1700,7 +1712,7 @@ body {
   }
 
   .card-actions-row {
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
     width: 100%;
   }
@@ -6262,22 +6274,33 @@ select.recommend-input:focus {
     margin-top: 0.85rem;
   }
 
-  /* Book Cards: clean stacking & centered metadata */
+  /* Book Cards: horizontal layout matching desktop, left-aligned */
   .book-card-atelier {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .book-inline-rating-row {
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .book-card-footer-meta {
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    gap: 0.65rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .card-actions-row {
+    justify-content: flex-start !important;
+    gap: 0.45rem;
+  }
+
+  .card-actions-row .btn-card-action {
+    padding: 0.38rem 0.78rem !important;
+    font-size: 0.72rem !important;
   }
 
   .shelf-status-menu {
