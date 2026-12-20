@@ -3260,11 +3260,6 @@ body {
   transition: transform 0.2s ease;
 }
 
-.article-read-substack {
-  color: #FF6719 !important;
-  font-weight: 800;
-}
-
 .article-page-card:hover .article-read-btn {
   transform: translateX(4px);
 }
@@ -6472,6 +6467,11 @@ select.recommend-input:focus {
     font-size: 0.74rem;
     white-space: nowrap;
     flex-shrink: 0;
+  }
+
+  .article-read-substack {
+    color: #FF6719 !important;
+    font-weight: 800;
   }
 
   /* Compact Home Section Headings on Mobile */
