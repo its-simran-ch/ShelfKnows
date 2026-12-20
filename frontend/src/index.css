@@ -3763,7 +3763,7 @@ body {
 .profile-name-title {
   font-family: var(--font-heading);
   font-variation-settings: 'SOFT' 100, 'WONK' 0;
-  font-size: 2.1rem;
+  font-size: 1.5rem;
   font-weight: 800;
   color: var(--forest-deep);
   line-height: 1.2;
