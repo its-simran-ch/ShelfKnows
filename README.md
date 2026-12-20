@@ -28,7 +28,7 @@
 
 ## Why ShelfKnows?
 
-Most book platforms force you to search by exact titles, author names, or broad genre tags. But in real life, readers rarely start with a title — they start with a **mood**, a **question**, or a **season of life**:
+As readers, we rarely start looking for our next book with an exact title or keyword — we usually start with a **mood**, a **question**, or a **season of life**:
 
 - *"I'm feeling burnt out and need a warm, hopeful read."*
 - *"A quiet, emotional story for a rainy night."*
