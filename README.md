@@ -1,8 +1,7 @@
 <div align="center">
 
-  <img src="frontend/public/logo-transparent.png" alt="ShelfKnows Logo" width="130" />
+  <img src="frontend/public/logo-transparent.png" alt="ShelfKnows Logo" width="180" />
 
-  # ShelfKnows
   ### *Tell it what's on your mind, and it'll help you find your next book.*
 
   [![Live Website](https://img.shields.io/badge/Live%20App-shelf--knows.vercel.app-164E63?style=for-the-badge&logo=vercel&logoColor=white)](https://shelf-knows.vercel.app)
