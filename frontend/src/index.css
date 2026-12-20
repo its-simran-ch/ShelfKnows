@@ -938,7 +938,7 @@ body {
 .section-title-serif {
   font-family: var(--font-heading);
   font-variation-settings: 'SOFT' 100, 'WONK' 0;
-  font-size: 2.5rem;
+  font-size: 1.9rem;
   font-weight: 800;
   color: var(--forest-deep);
   letter-spacing: -0.02em;
@@ -2596,7 +2596,7 @@ body {
 .editorial-page-title {
   font-family: var(--font-heading);
   font-variation-settings: 'SOFT' 100, 'WONK' 0;
-  font-size: 2.85rem;
+  font-size: 1.9rem;
   font-weight: 800;
   color: var(--forest-deep);
   line-height: 1.25;
@@ -2714,7 +2714,7 @@ body {
 
 .arch-card-title {
   font-family: var(--font-heading);
-  font-size: 1.65rem;
+  font-size: 1.9rem;
   font-weight: 800;
   color: var(--forest-deep);
   margin: 0 0 0.8rem 0;

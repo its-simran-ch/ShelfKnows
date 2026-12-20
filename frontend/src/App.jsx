@@ -4841,7 +4841,7 @@ function App() {
           {/* Section 1: Why ShelfKnows? */}
           <div id="why-we-built-shelfknows" style={{ marginBottom: '3.2rem' }}>
             <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
-              <h2 className="about-mobile-heading" style={{ fontFamily: 'var(--font-heading)', fontSize: '2.2rem', color: 'var(--forest-deep)', margin: 0 }}>
+              <h2 className="about-mobile-heading" style={{ fontFamily: 'var(--font-heading)', fontSize: '1.9rem', color: 'var(--forest-deep)', margin: 0 }}>
                 Why ShelfKnows?
               </h2>
             </div>
@@ -4885,7 +4885,7 @@ function App() {
               }}
             >
               <div>
-                <h2 className="about-mobile-heading" style={{ fontFamily: 'var(--font-heading)', fontSize: '2.1rem', color: 'var(--forest-deep)', margin: '0 0 0.85rem 0' }}>
+                <h2 className="about-mobile-heading" style={{ fontFamily: 'var(--font-heading)', fontSize: '1.9rem', color: 'var(--forest-deep)', margin: '0 0 0.85rem 0' }}>
                   How Does It Work?
                 </h2>
                 <p style={{ fontSize: '1.02rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.75 }}>
