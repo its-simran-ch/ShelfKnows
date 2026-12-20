@@ -6187,14 +6187,45 @@ select.recommend-input:focus {
     max-width: 100%;
   }
 
-  /* Hero readability over background video on narrow phones */
+  /* Hero: play full horizontal 16:9 video cleanly on mobile, text right below */
+  .hero-section-outer {
+    min-height: auto;
+    justify-content: flex-start;
+  }
+
+  .hero-video-wrapper {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 75%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000000 0%, #000000 75%, transparent 100%);
+  }
+
+  .hero-bg-video-element {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+  }
+
   .hero-video-gradient-overlay {
     background: linear-gradient(
       to bottom,
-      rgba(245, 242, 235, 0.88) 0%,
-      rgba(245, 242, 235, 0.78) 60%,
-      rgba(245, 242, 235, 0.96) 100%
+      transparent 0%,
+      transparent 70%,
+      rgba(245, 242, 235, 0.85) 100%
     );
+  }
+
+  .hero-atelier-container {
+    padding: 0.65rem 1.1rem 1.8rem 1.1rem;
   }
 
   /* Book Cards: clean stacking & centered metadata */
