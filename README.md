@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="frontend/public/logo-transparent.png" alt="ShelfKnows Logo" width="180" />
+  <img src="https://raw.githubusercontent.com/its-simran-ch/ShelfKnows/main/frontend/public/logo-transparent.png?v=2" alt="ShelfKnows Logo" width="180" />
 
   ### *Tell it what's on your mind, and it'll help you find your next book.*
 
