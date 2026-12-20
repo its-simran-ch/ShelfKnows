@@ -14,7 +14,7 @@
   <br />
 
   <p align="center">
-    An AI-powered book recommendation platform and reader space built around moods, life phases, and everyday thoughts — powered by hybrid retrieval, neural cross-encoder reranking, and <b>15,475+ curated books</b>.
+    An AI-powered book recommendation platform and reader space built around moods, life phases, and everyday thoughts — powered by hybrid semantic + BM25 retrieval, neural cross-encoder reranking, and <b>15,475+ curated books</b>.
   </p>
 
   <p align="center">
@@ -76,51 +76,51 @@ And beyond finding books, I also wanted it to feel like a cozy corner where you 
 
 ## How the Recommendation Engine Works
 
-Under the hood, ShelfKnows uses a **two-stage hybrid retrieval and neural reranking pipeline** to balance fast recall with contextual accuracy:
+Under the hood, ShelfKnows uses a **two-stage hybrid retrieval and neural cross-encoder reranking pipeline** (`src/api/main.py`) tuned for mood and story relevance:
 
 ```
                               [ User Query ]
              "feeling burnt out and need a warm, hopeful read"
                                     │
-          ┌─────────────────────────┼─────────────────────────┐
-          ▼                         ▼                         ▼
-  [ Dense Vector Search ]    [ Sparse BM25 ]      [ Collaborative Filtering ]
-   all-MiniLM-L6-v2           Lexical Keywords      Co-reading / Similarity
-   + ChromaDB (384-dim)       Title, Author, Tags   (Top BM25 Match Anchor)
-          │                         │                         │
-          └─────────────────────────┼─────────────────────────┘
-                                    ▼
-                    [ Reciprocal Rank Fusion (RRF) ]
-                  Blends all candidate rankings (k = 60)
-                                    │
-                                    ▼
-                    [ Stage 2: Neural Cross-Encoder ]
-                   cross-encoder/ms-marco-MiniLM-L-6-v2
-                Deep query-book pair contextual scoring
-                                    │
-                                    ▼
-                      [ Top-K Recommended Books ]
+                  ┌─────────────────┴─────────────────┐
+                  ▼                                   ▼
+     [ Smart Title / Author ]              [ Stage 1: Hybrid Retrieval ]
+        Direct Fast-Path               ┌──────────────┴──────────────┐
+     (Exact titles, authors,           ▼                             ▼
+      or "books like <title>")   Dense Vector Search           Sparse BM25
+                                 all-MiniLM-L6-v2           Lexical Keywords
+                                 + ChromaDB (384-dim)      Title, Author, Tags
+                                       └──────────────┬──────────────┘
+                                                      ▼
+                                       Reciprocal Rank Fusion (RRF, k=60)
+                                                      │
+                                                      ▼
+                                       [ Stage 2: Neural Cross-Encoder ]
+                                       cross-encoder/ms-marco-MiniLM-L-6-v2
+                                         (Deep query-book pair scoring)
+                                                      │
+                                                      ▼
+                                        [ Top-K Recommended Books ]
+                                     + Live Synopsis Enrichment (when needed)
 ```
 
-### Stage 1 — Multi-Signal Hybrid Retrieval
-1. **Dense Vector Search (`src/retrieval/vector_search.py`):** Embeds the user's query using `all-MiniLM-L6-v2` (384-dimensional vectors) and searches **ChromaDB** to capture mood, emotion, and conceptual similarity even when exact keywords don't match.
-2. **Sparse BM25 Search (`src/retrieval/bm25_search.py`):** Matches exact book titles, author names, and specific keywords with fast lexical scoring.
-3. **Collaborative Filtering (`src/retrieval/collaborative_filtering.py`):** Uses item-level similarity anchored on the top candidate match to surface books loved by readers with overlapping tastes.
-4. **Reciprocal Rank Fusion (`src/retrieval/hybrid_engine.py`):** Merges all candidate lists using weighted RRF (`score = sum(weight / (60 + rank))`) so no single signal dominates unfairly.
-
-### Stage 2 — Neural Cross-Encoder Reranking
-5. **Cross-Encoder Reranker (`src/reranker/reranker.py`):** Evaluates `(query, book_description)` pairs jointly using `cross-encoder/ms-marco-MiniLM-L-6-v2` for fine-grained contextual relevance before returning the final Top-K books.
+1. **Smart Title & Author Fast-Path (`_smart_title_or_author_search`):** Detects exact book titles, author searches, or *"books like ..."* queries and returns direct catalog matches immediately.
+2. **Stage 1 — Dense Vector Search (`src/retrieval/vector_search.py`):** Embeds the user's query using `all-MiniLM-L6-v2` (384-dimensional vectors) and searches **ChromaDB** to capture mood, emotion, and conceptual similarity even when exact keywords don't match.
+3. **Stage 1 — Sparse BM25 Search (`src/retrieval/bm25_search.py`):** Matches exact book titles, author names, and specific keywords with fast lexical scoring.
+4. **Reciprocal Rank Fusion (`src/retrieval/hybrid_engine.py`):** Merges Dense Vector + BM25 rankings using weighted RRF (`k = 60`). *(Note: Simulated collaborative filtering is intentionally disabled with `include_cf=False` in production mood search so recommendations stay strictly grounded in thematic and emotional relevance.)*
+5. **Stage 2 — Neural Cross-Encoder Reranking (`src/reranker/reranker.py`):** Evaluates `(query, book_description)` pairs jointly using `cross-encoder/ms-marco-MiniLM-L-6-v2` across the top candidate pool before returning the final Top-K books.
+6. **Live Synopsis Enrichment (`src/utils/synopsis_enricher.py`):** Automatically enriches short or missing descriptions from Open Library and Wikipedia so readers always get meaningful book context.
 
 ---
 
 ## Dataset & Catalog
 
-- **Total Catalog:** **15,475 curated books** across **7,513 unique authors** (`data/books_cleaned.csv`).
-- **Sources:**
-  - Core global catalog derived from Goodreads *Best Books Ever* (`data/raw_books.csv`), cleaned and deduplicated (`src/utils/clean_data.py`).
-  - Recent popular releases synced via Open Library & Wikipedia (`src/utils/sync_recent_books.py`).
-  - Dedicated Indian literature & author expansion merged from Goodreads and Open Library (`src/utils/merge_indian_books.py`, `src/utils/sync_indian_books_ol.py`).
-- **Author Metadata (`data/authors_meta.json`):** **190 enriched author profiles** with Wikipedia/Open Library portraits, biographies, genre breakdowns, and rating statistics (`src/utils/fetch_authors_meta.py`).
+- **Final Production Catalog:** **15,475 curated books** across **7,513 unique authors** (`data/books_cleaned.csv`), engineered into a unified `combined_text` representation (`Title | Author | Published | Genre | Summary`).
+- **How the Catalog Was Built (Final Pipeline):**
+  - **Upgraded Dual-Source Merge:** Replaced an earlier 50k raw metadata prototype (`data/raw_books.csv`, which lacked real synopses) by merging two rich Goodreads datasets — **Goodreads Best Books Ever** and **Goodbooks-10k Extended** (`notebook/08_rich_dataset_eda_and_upgrade.ipynb`) — filtered strictly for real synopses (`>= 50` chars), real multi-genre tags, verified cover URLs, and real page counts (`pages`).
+  - **Recent Releases Sync:** Added popular recent books via Open Library and Wikipedia (`src/utils/sync_recent_books.py`).
+  - **Indian Literature Expansion:** Merged Indian authors and India-focused books from both Goodreads and Open Library (`src/utils/merge_indian_books.py`, `src/utils/sync_indian_books_ol.py`).
+- **Author Metadata (`data/authors_meta.json`):** **190 enriched author profiles** with Wikipedia/Open Library portraits, biographies, genre breakdowns, and rating statistics (`src/utils/fetch_authors_meta.py`), ranked on the Authors page using a unified relevance score across global and Indian authors.
 
 ---
 
