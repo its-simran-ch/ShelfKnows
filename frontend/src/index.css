@@ -6667,6 +6667,10 @@ select.recommend-input:focus {
     width: 58px !important;
     height: 58px !important;
     min-width: 58px !important;
+    min-height: 58px !important;
+    max-width: 58px !important;
+    max-height: 58px !important;
+    aspect-ratio: 1 / 1;
   }
 
   .profile-info-block {
