@@ -3,7 +3,7 @@
   <img src="frontend/public/logo-transparent.png" alt="ShelfKnows Logo" width="130" />
 
   # ShelfKnows
-  ### *Discover your next favorite book by mood, feeling, or story — not just keywords.*
+  ### *Tell it what's on your mind, and it'll help you find your next book.*
 
   [![Live Website](https://img.shields.io/badge/Live%20App-shelf--knows.vercel.app-164E63?style=for-the-badge&logo=vercel&logoColor=white)](https://shelf-knows.vercel.app)
   [![Hugging Face Spaces](https://img.shields.io/badge/Backend%20API-Hugging%20Face%20Spaces-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/spaces/Simran09/shelfknows-api)
@@ -14,63 +14,69 @@
   <br />
 
   <p align="center">
-    <b>An AI-powered book discovery platform and reader community built around how stories make you feel.</b><br />
-    Combining semantic vector search, BM25 keyword retrieval, collaborative filtering, Reciprocal Rank Fusion (RRF), and neural cross-encoder reranking over <b>15,475+ curated books</b>.
+    An AI-powered book recommendation platform and reader space built around moods, life phases, and everyday thoughts — powered by hybrid retrieval, neural cross-encoder reranking, and <b>15,475+ curated books</b>.
   </p>
 
   <p align="center">
-    <a href="https://shelf-knows.vercel.app"><b>Explore the Live App ➔</b></a>
+    <a href="https://shelf-knows.vercel.app"><b>Try ShelfKnows Live ➔</b></a>
   </p>
 
 </div>
 
 ---
 
-## Why ShelfKnows?
+## Why I Built ShelfKnows
 
-As readers, we rarely start looking for our next book with an exact title or keyword — we usually start with a **mood**, a **question**, or a **season of life**:
+As readers, our desire to pick up a book usually comes from where we are in life — a mood, an unanswered question, or a specific phase we're going through.
 
-- *"I'm feeling burnt out and need a warm, hopeful read."*
-- *"A quiet, emotional story for a rainy night."*
-- *"Books on building better habits, focus, and clarity."*
+Whenever things feel a bit stuck or aren't working out, I find myself looking for books on habits, focus, and getting back on track. When I'm curious to learn something new — like tech or machine learning — I look for books that teach me something useful. And on days when I feel low, tired, or just want to relax with a cup of chai, I simply want a good story to get lost in — whether that's a warm, comforting read or a thrilling mystery.
 
-**ShelfKnows** lets you describe what you're looking for in plain, everyday language and recommends books that match the deeper meaning, tone, and themes of your request — alongside a personal digital bookshelf synced across devices, an author directory, a reader community, and a reading room for articles.
+The funny thing is, in all these moments, we rarely know an exact book title or author. We just know what we're going through, how we want to feel, or what we need help with.
+
+That's why I built **ShelfKnows**.
+
+I wanted a place where you don't have to worry about picking the right search keywords. You can just type whatever is on your mind in your own everyday words — like:
+- *"feeling burnt out and need a warm, hopeful read"*
+- *"a quiet, emotional story for a rainy night"*
+- *"looking for clarity, purpose, and quiet wisdom"*
+
+And beyond finding books, I also wanted it to feel like a cozy corner where you can save your favorite reads to your personal shelf, talk about books with other readers in **The Community**, and share your reading reflections in **The Reading Room**.
 
 ---
 
-## Key Features
+## What You Can Do on ShelfKnows
 
-### 1. Natural-Language Mood & Story Search
-- Describe a feeling, theme, pacing, or storyline in plain English (with configurable Top 3 / 5 / 8 / 10 results).
-- **"Discover More Like This"** on any book card or book detail page finds similar reads based on semantic and behavioral similarity.
-- **Books Your Shelf Thinks You'll Love**: Personalized recommendations generated dynamically from the books saved in your personal shelf.
+### 1. Search by Mood, Feeling, or Storyline
+- Describe what you feel like reading in plain, everyday English (and pick Top 3, 5, 8, or 10 recommendations).
+- Tap **"Discover More Like This"** on any book card or book detail page to find similar reads.
+- **Books Your Shelf Thinks You'll Love**: Get personalized recommendations generated from the books you've saved to your shelf.
 
-### 2. Rich Book Detail Pages
-- Clicking any book title opens a dedicated page with the cover, average rating, rating count, page count, publication year, genre tags, an expandable book synopsis (automatically enriched from Open Library & Wikipedia when a book's description is missing or short), interactive 5-star user rating, **About the Author** card, and a direct Amazon link.
+### 2. Explore Full Book Pages
+- Clicking any book title opens its full page with the cover, rating, page count, publication year, genre tags, an expandable synopsis (automatically enriched from Open Library & Wikipedia if a book's description is missing or short), 5-star user rating, **About the Author**, and a direct Amazon link.
 
-### 3. Curated Authors Directory (Global + Indian Literature)
-- Browse **190+ featured author profiles** with portraits, book counts, total ratings, average ratings, top genres, and biographies, ranked with a unified relevance score that highlights both global bestsellers and Indian authors.
-- Click any author card to explore their full ShelfKnows book collection.
+### 3. Browse Authors (Global & Indian Literature)
+- Explore **190+ featured author profiles** with portraits, book counts, total ratings, average ratings, top genres, and bios — including both global bestsellers and Indian authors.
+- Click any author card to see all of their books available in ShelfKnows.
 
-### 4. The Reader's Desk (Personal Profile & Cross-Device Sync)
-- Authenticated via **Supabase Auth** (Email/Password + Google OAuth) with automatic cross-device sync:
-  - **Your Shelf**: Track books across *All Books*, *Want to Read*, *Currently Reading*, and *Already Read*.
-  - **Your Shared Articles**: Keep track of articles you've shared in The Reading Room.
-  - **Your Favorite Lines & Quotes**: Save memorable book quotes from the community or your own reading.
-  - **Profile Customization**: Edit display name, reader headline (e.g., *"Your Fellow Reader"*), profile photo, and password.
+### 4. The Reader's Desk (Your Profile, Synced Across Devices)
+- Sign in with Email/Password or Google (via **Supabase Auth**) and keep your reading life synced across laptop and mobile:
+  - **Your Shelf**: Organize books into *All Books*, *Want to Read*, *Currently Reading*, and *Already Read*.
+  - **Your Shared Articles**: Keep track of the reading articles you've shared in The Reading Room.
+  - **Your Favorite Lines & Quotes**: Save the quotes that stayed with you.
+  - **Edit Profile**: Update your name, reader headline (like *"Your Fellow Reader"*), photo, or password anytime.
 
 ### 5. The Community & The Reading Room
-- **The Community**: Share book recommendations with *"A Few Words on This Read"*, favorite quotes, genre tags, and threaded reader comments (*Thoughts*).
-- **The Reading Room**: Share and discover long-form reading articles from **Substack**, **Medium**, and **LinkedIn** with automatic link metadata preview (title, cover image, excerpt, author).
+- **The Community**: Recommend books you loved, add *"A Few Words on This Read"* and a favorite quote, and join conversations through reader comments (*Thoughts*).
+- **The Reading Room**: Share and read personal reading articles from **Substack**, **Medium**, and **LinkedIn** with automatic link previews (title, cover image, excerpt, and author).
 
-### 6. Fully Responsive Desktop & Mobile Experience
-- Tailored layouts for both laptop/desktop and mobile screens — with consistent page spacing, compact book cards, clean reading-status controls, and an easy-to-use profile tab layout.
+### 6. Works Smoothly on Both Laptop & Mobile
+- Designed cleanly for both desktop and mobile screens — with consistent page spacing, compact book cards, and an easy-to-navigate profile layout.
 
 ---
 
-## How the AI Recommendation Engine Works
+## How the Recommendation Engine Works
 
-ShelfKnows uses a **two-stage hybrid retrieval and neural reranking pipeline** designed to balance fast recall with high semantic precision:
+Under the hood, ShelfKnows uses a **two-stage hybrid retrieval and neural reranking pipeline** to balance fast recall with contextual accuracy:
 
 ```
                               [ User Query ]
@@ -99,7 +105,7 @@ ShelfKnows uses a **two-stage hybrid retrieval and neural reranking pipeline** d
 ### Stage 1 — Multi-Signal Hybrid Retrieval
 1. **Dense Vector Search (`src/retrieval/vector_search.py`):** Embeds the user's query using `all-MiniLM-L6-v2` (384-dimensional vectors) and searches **ChromaDB** to capture mood, emotion, and conceptual similarity even when exact keywords don't match.
 2. **Sparse BM25 Search (`src/retrieval/bm25_search.py`):** Matches exact book titles, author names, and specific keywords with fast lexical scoring.
-3. **Collaborative Filtering (`src/retrieval/collaborative_filtering.py`):** Uses item-level behavioral similarity anchored on the top candidate match to surface books loved by readers with overlapping tastes.
+3. **Collaborative Filtering (`src/retrieval/collaborative_filtering.py`):** Uses item-level similarity anchored on the top candidate match to surface books loved by readers with overlapping tastes.
 4. **Reciprocal Rank Fusion (`src/retrieval/hybrid_engine.py`):** Merges all candidate lists using weighted RRF (`score = sum(weight / (60 + rank))`) so no single signal dominates unfairly.
 
 ### Stage 2 — Neural Cross-Encoder Reranking
@@ -227,5 +233,5 @@ Open `http://localhost:5173` in your browser.
 ---
 
 <div align="center">
-  <sub>Built with curiosity, late-night tea, and a love for thoughtful stories.</sub>
+  <sub>Built with curiosity, a cup of chai, and a love for thoughtful stories.</sub>
 </div>
