@@ -5134,7 +5134,7 @@ function App() {
                   <UserAvatar
                     src={userPhoto}
                     name={profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : 'Simran Chaudhary')}
-                    size={84}
+                    size={120}
                     className="profile-avatar-large"
                   />
                   <div className="profile-info-block">
