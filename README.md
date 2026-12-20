@@ -115,12 +115,21 @@ Under the hood, ShelfKnows uses a **two-stage hybrid retrieval and neural cross-
 
 ## Dataset & Catalog
 
-- **Final Production Catalog:** **15,475 curated books** across **7,513 unique authors** (`data/books_cleaned.csv`), engineered into a unified `combined_text` representation (`Title | Author | Published | Genre | Summary`).
-- **How the Catalog Was Built (Final Pipeline):**
-  - **Upgraded Dual-Source Merge:** Replaced an earlier 50k raw metadata prototype (`data/raw_books.csv`, which lacked real synopses) by merging two rich Goodreads datasets — **Goodreads Best Books Ever** and **Goodbooks-10k Extended** (`notebook/08_rich_dataset_eda_and_upgrade.ipynb`) — filtered strictly for real synopses (`>= 50` chars), real multi-genre tags, verified cover URLs, and real page counts (`pages`).
-  - **Recent Releases Sync:** Added popular recent books via Open Library and Wikipedia (`src/utils/sync_recent_books.py`).
-  - **Indian Literature Expansion:** Merged Indian authors and India-focused books from both Goodreads and Open Library (`src/utils/merge_indian_books.py`, `src/utils/sync_indian_books_ol.py`).
-- **Author Metadata (`data/authors_meta.json`):** **190 enriched author profiles** with Wikipedia/Open Library portraits, biographies, genre breakdowns, and rating statistics (`src/utils/fetch_authors_meta.py`), ranked on the Authors page using a unified relevance score across global and Indian authors.
+The final production catalog in `data/books_cleaned.csv` contains **15,475 curated books** across **7,513 unique authors**, built step by step through the following pipeline:
+
+1. **Combining Two Goodreads Datasets (`notebook/08_rich_dataset_eda_and_upgrade.ipynb`):**
+   - Merged **Goodreads Best Books Ever** and **Goodbooks-10k Extended** into one unified catalog so ShelfKnows covers both popular classics/bestsellers and deeper thematic reads across genres.
+2. **Schema Alignment, Cleaning & Deduplication:**
+   - Standardized differing column names across both datasets into a single clean schema (`title`, `authors`, `published_year`, `pages`, `genres`, `average_rating`, `ratings_count`, `image_url`, `description`).
+   - Removed duplicate entries by normalized `title + authors`, and filtered strictly for books with real plot synopses (`>= 50` characters), multi-genre tags, verified cover image URLs, and real page counts (`pages`).
+3. **Recent Releases Sync (`src/utils/sync_recent_books.py`):**
+   - Added popular recent books via **Open Library** and **Wikipedia** so newer releases are also discoverable alongside timeless classics.
+4. **Indian Literature & Authors Expansion (`src/utils/merge_indian_books.py`, `src/utils/sync_indian_books_ol.py`):**
+   - Expanded the catalog with Indian authors and India-focused books sourced from Goodreads and Open Library so Indian literature is well represented across search and the Authors directory.
+5. **NLP Feature Engineering (`combined_text`):**
+   - Combined each book's key signals into one structured text field (`Title | Author | Published | Genre | Summary`) so both semantic embeddings and BM25 keyword search capture the full context of every book.
+6. **Enriched Author Profiles (`data/authors_meta.json`, `src/utils/fetch_authors_meta.py`):**
+   - Curated **190 author profiles** with portraits and concise biographies fetched from the **Wikipedia REST API** and **Open Library**, ranked on the Authors page using a unified relevance score across global and Indian authors.
 
 ---
 
