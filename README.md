@@ -34,7 +34,7 @@ As readers, we rarely start looking for our next book with an exact title or key
 - *"A quiet, emotional story for a rainy night."*
 - *"Books on building better habits, focus, and clarity."*
 
-**ShelfKnows** lets you describe what you're looking for in plain, everyday language and recommends books that match the deeper meaning, tone, and themes of your request — alongside a personal digital bookshelf synced across devices, an author directory, a reader community, and a reading room for essays.
+**ShelfKnows** lets you describe what you're looking for in plain, everyday language and recommends books that match the deeper meaning, tone, and themes of your request — alongside a personal digital bookshelf synced across devices, an author directory, a reader community, and a reading room for articles.
 
 ---
 
