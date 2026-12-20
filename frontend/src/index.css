@@ -6377,8 +6377,27 @@ select.recommend-input:focus {
   .author-books-container .card-top-cover-wrap,
   .genre-books-container .card-top-cover-wrap,
   .bestsellers-strip-container .card-top-cover-wrap {
-    width: 118px;
-    height: 172px;
+    width: auto;
+    min-width: 0;
+    max-width: 140px;
+    height: auto;
+    max-height: 185px;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  #curated-results-shelf .card-cover-image,
+  .author-books-container .card-cover-image,
+  .genre-books-container .card-cover-image,
+  .bestsellers-strip-container .card-cover-image {
+    width: auto;
+    height: auto;
+    max-width: 140px;
+    max-height: 185px;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(18, 18, 18, 0.14);
   }
 
   #curated-results-shelf .card-book-title,
