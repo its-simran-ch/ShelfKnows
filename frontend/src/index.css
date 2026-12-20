@@ -6723,4 +6723,31 @@ select.recommend-input:focus {
     font-size: 0.73rem;
     white-space: nowrap;
   }
+
+  /* Reader's Desk Tabs (Mobile): fit all 3 tabs in one compact row with clean text wrapping */
+  .profile-tabs-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0.4rem;
+    overflow-x: visible;
+    margin-bottom: 1.5rem;
+  }
+
+  .profile-tab-btn {
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    gap: 0.28rem;
+    font-size: 0.8rem;
+    line-height: 1.25;
+    padding: 0.65rem 0.2rem;
+  }
+
+  .profile-tab-counter {
+    font-size: 0.68rem;
+    padding: 0.1rem 0.42rem;
+    flex-shrink: 0;
+  }
 }
