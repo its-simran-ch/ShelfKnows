@@ -4593,7 +4593,7 @@ function App() {
                                 href={article.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="article-read-btn"
+                                className={`article-read-btn ${platformName === 'Substack' ? 'article-read-substack' : ''}`}
                                 onClick={(e) => e.stopPropagation()}
                                 style={{ textDecoration: 'none' }}
                               >

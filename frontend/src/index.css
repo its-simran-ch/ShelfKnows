@@ -3260,6 +3260,11 @@ body {
   transition: transform 0.2s ease;
 }
 
+.article-read-substack {
+  color: #FF6719 !important;
+  font-weight: 800;
+}
+
 .article-page-card:hover .article-read-btn {
   transform: translateX(4px);
 }
@@ -6446,6 +6451,27 @@ select.recommend-input:focus {
   .book-ext-link {
     font-size: 0.72rem;
     padding: 0.22rem 0.68rem;
+  }
+
+  /* Reading Room Article Card Footer: clear breathing room on mobile */
+  .article-card-footer {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .article-card-footer > div:first-child {
+    gap: 0.45rem !important;
+    min-width: 0;
+  }
+
+  .article-card-footer > div:first-child span {
+    font-size: 0.74rem !important;
+  }
+
+  .article-read-btn {
+    font-size: 0.74rem;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   /* Compact Home Section Headings on Mobile */
