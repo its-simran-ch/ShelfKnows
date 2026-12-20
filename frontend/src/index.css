@@ -6750,4 +6750,54 @@ select.recommend-input:focus {
     padding: 0.1rem 0.42rem;
     flex-shrink: 0;
   }
+
+  /* Your Shelf Book Cards (Mobile): prevent horizontal overflow */
+  .profile-shelf-grid,
+  .profile-articles-grid,
+  .profile-quotes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-book-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 1rem;
+    gap: 0.9rem;
+  }
+
+  .profile-book-cover,
+  .profile-book-cover-fallback {
+    width: 68px;
+    height: 100px;
+  }
+
+  .profile-book-remove-btn {
+    top: 0.85rem;
+    right: 0.9rem;
+  }
+
+  .profile-book-genre {
+    padding-right: 3.2rem;
+  }
+
+  .profile-book-title,
+  .profile-book-author {
+    padding-right: 0;
+  }
+
+  .profile-book-status-row {
+    flex-wrap: wrap;
+    white-space: normal;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .profile-status-external-label {
+    font-size: 0.68rem;
+  }
+
+  .profile-status-dropdown-trigger {
+    font-size: 0.74rem;
+    padding: 0.28rem 0.7rem;
+  }
 }
