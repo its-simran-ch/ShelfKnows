@@ -46,7 +46,7 @@ As readers, we rarely start looking for our next book with an exact title or key
 - **Books Your Shelf Thinks You'll Love**: Personalized recommendations generated dynamically from the books saved in your personal shelf.
 
 ### 2. Rich Book Detail Pages
-- Clicking any book title opens a dedicated page with the cover, average rating, rating count, page count, publication year, clickable genre pills, full expandable synopsis (with live Open Library / Wikipedia enrichment when needed), interactive 5-star user rating, **About the Author** card, and a direct Amazon search link.
+- Clicking any book title opens a dedicated page with the cover, average rating, rating count, page count, publication year, genre tags, an expandable book synopsis (automatically enriched from Open Library & Wikipedia when a book's description is missing or short), interactive 5-star user rating, **About the Author** card, and a direct Amazon link.
 
 ### 3. Curated Authors Directory (Global + Indian Literature)
 - Browse **190+ featured author profiles** with portraits, book counts, total ratings, average ratings, top genres, and biographies, ranked with a unified relevance score that highlights both global bestsellers and Indian authors.
