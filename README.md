@@ -55,13 +55,13 @@ As readers, we rarely start looking for our next book with an exact title or key
 ### 4. The Reader's Desk (Personal Profile & Cross-Device Sync)
 - Authenticated via **Supabase Auth** (Email/Password + Google OAuth) with automatic cross-device sync:
   - **Your Shelf**: Track books across *All Books*, *Want to Read*, *Currently Reading*, and *Already Read*.
-  - **Your Shared Articles**: Keep track of essays you've shared in The Reading Room.
+  - **Your Shared Articles**: Keep track of articles you've shared in The Reading Room.
   - **Your Favorite Lines & Quotes**: Save memorable book quotes from the community or your own reading.
   - **Profile Customization**: Edit display name, reader headline (e.g., *"Your Fellow Reader"*), profile photo, and password.
 
 ### 5. The Community & The Reading Room
 - **The Community**: Share book recommendations with *"A Few Words on This Read"*, favorite quotes, genre tags, and threaded reader comments (*Thoughts*).
-- **The Reading Room**: Share and discover long-form reading essays from **Substack**, **Medium**, and **LinkedIn** with automatic link metadata preview (title, cover image, excerpt, author).
+- **The Reading Room**: Share and discover long-form reading articles from **Substack**, **Medium**, and **LinkedIn** with automatic link metadata preview (title, cover image, excerpt, author).
 
 ### 6. Fully Responsive Desktop & Mobile Experience
 - Tailored layouts for both laptop/desktop and mobile screens — including a dedicated vertical hero video on mobile, unified page gutters, compact book cards, and single-row profile navigation.
