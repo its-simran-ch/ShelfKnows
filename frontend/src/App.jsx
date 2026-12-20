@@ -5237,53 +5237,6 @@ function App() {
             </div>
           </div>
 
-          {/* Section 6: Open Source & Developer Note */}
-          <div style={{
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-warm)',
-            borderRadius: '20px',
-            padding: '1.8rem 2.2rem',
-            marginBottom: '3rem',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1.2rem'
-          }}>
-            <div style={{ flex: '1 1 360px' }}>
-              <div style={{ fontSize: '0.76rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--forest-deep)', marginBottom: '0.35rem' }}>
-                Explore the Code
-              </div>
-              <p style={{ fontSize: '0.94rem', color: 'var(--text-muted)', lineHeight: 1.65, margin: 0 }}>
-                If you are curious to see how the recommendation engine, neural rerankers, and full-stack architecture are built behind the scenes, feel free to explore the ShelfKnows repository on GitHub.
-              </p>
-            </div>
-            <a
-              href="https://github.com/its-simran-ch/ShelfKnows"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                background: 'var(--forest-deep)',
-                color: '#FFFFFF',
-                padding: '0.75rem 1.4rem',
-                borderRadius: '9999px',
-                fontSize: '0.88rem',
-                fontWeight: 600,
-                textDecoration: 'none',
-                transition: 'all 0.2s ease',
-                flexShrink: 0
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.opacity = '0.9'}
-              onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
-            >
-              <span>Explore on GitHub</span>
-              <span>↗</span>
-            </a>
-          </div>
-
           {/* Section 7: Bottom CTA Banner */}
           <div className="arch-cta-banner">
             <h3 className="arch-cta-title">Ready to Find Your Next Read?</h3>
