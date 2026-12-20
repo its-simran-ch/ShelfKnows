@@ -516,6 +516,14 @@ function App() {
   })
   const [showShelfModal, setShowShelfModal] = useState(false)
   // Auth & Profile State (Supabase)
+  const DEFAULT_USER_QUOTE = {
+    id: 'quote-let-them-theory',
+    quote: "Let them judge. Let them react. Let them doubt you. Let them be wrong about you. Your peace does not depend on their decision.",
+    author: "Mel Robbins",
+    book: "The Let Them Theory",
+    date: "Nov 2026"
+  }
+  const cloudSyncedUserIdRef = useRef(null)
   const [user, setUser] = useState(null)
   const [profile, setProfile] = useState(null)
 
@@ -959,6 +967,14 @@ function App() {
   const handleDeleteArticle = (id) => {
     setUserArticles((prev) => prev.filter((a) => a.id !== id))
     setReadingRoomArticles((prev) => prev.filter((a) => a.id !== id))
+    if (supabase) {
+      supabase
+        .from('reading_room_articles')
+        .delete()
+        .eq('id', id)
+        .then(() => { })
+        .catch(() => { })
+    }
   }
 
   // User Quotes (Community Highlights & Favorite Book Lines)
@@ -1717,6 +1733,168 @@ function App() {
   }, [savedBooks])
 
   // ================= SUPABASE AUTH & CLOUD SYNC =================
+  const sanitizeArticlesForCloud = (list) => {
+    if (!Array.isArray(list)) return []
+    return list.slice(0, 50).map((a) => ({
+      id: a.id,
+      title: a.title,
+      url: a.url,
+      platform: a.platform || 'Substack',
+      category: a.category || '',
+      coverImage: a.coverImage && !String(a.coverImage).startsWith('data:') ? a.coverImage : '',
+      date: a.date || ''
+    }))
+  }
+
+  const syncUserCloudDataOnLogin = async (sessionUser) => {
+    if (!sessionUser?.id) return
+    const userId = sessionUser.id
+    const meta = sessionUser.user_metadata || {}
+    const migratedKey = `shelfknows_cloud_synced_v1_${userId}`
+    let alreadyMigrated = false
+    try { alreadyMigrated = localStorage.getItem(migratedKey) === '1' } catch { }
+
+    // 1. Fetch user's own Reading Room articles from Supabase table (if table exists)
+    let tableArticles = []
+    if (supabase) {
+      try {
+        const { data, error } = await supabase
+          .from('reading_room_articles')
+          .select('*')
+          .eq('author_id', userId)
+          .order('created_at', { ascending: false })
+        if (!error && Array.isArray(data)) {
+          tableArticles = data.map((row) => ({
+            id: row.id,
+            title: row.title,
+            url: row.url,
+            platform: row.platform || 'Substack',
+            category: row.category || '',
+            coverImage: row.cover_image || '/articles/article1.jpeg',
+            date: row.date || ''
+          }))
+        }
+      } catch { }
+    }
+
+    // 2. Read current localStorage values
+    let localArticles = []
+    let localQuotes = []
+    let localStatus = {}
+    let localRatings = {}
+    try {
+      const a = localStorage.getItem('shelfknows_user_articles_v2')
+      if (a) localArticles = JSON.parse(a) || []
+    } catch { }
+    try {
+      const q = localStorage.getItem('shelfknows_user_quotes_v2')
+      if (q) localQuotes = JSON.parse(q) || []
+    } catch { }
+    try {
+      const s = localStorage.getItem('shelfknows_shelf_books_status')
+      if (s) localStatus = JSON.parse(s) || {}
+    } catch { }
+    try {
+      const r = localStorage.getItem('shelfknows_user_book_ratings_v1')
+      if (r) localRatings = JSON.parse(r) || {}
+    } catch { }
+
+    const remoteArticles = Array.isArray(meta.saved_user_articles) ? meta.saved_user_articles : null
+    const remoteQuotes = Array.isArray(meta.saved_user_quotes) ? meta.saved_user_quotes : null
+    const remoteStatus = meta.shelf_books_status && typeof meta.shelf_books_status === 'object' ? meta.shelf_books_status : null
+    const remoteRatings = meta.user_book_ratings && typeof meta.user_book_ratings === 'object' ? meta.user_book_ratings : null
+
+    const dedupeArticles = (items) => {
+      const seen = new Set()
+      const out = []
+      for (const item of items) {
+        if (!item || (!item.url && !item.id)) continue
+        const key = (item.url || item.id).trim().toLowerCase()
+        if (seen.has(key)) continue
+        seen.add(key)
+        out.push(item)
+      }
+      return out
+    }
+
+    const dedupeQuotes = (items) => {
+      const seen = new Set()
+      const out = []
+      for (const item of items) {
+        if (!item || !item.quote) continue
+        const key = item.quote.trim().toLowerCase()
+        if (seen.has(key)) continue
+        seen.add(key)
+        out.push(item)
+      }
+      return out
+    }
+
+    let nextArticles
+    let nextQuotes
+    let nextStatus
+    let nextRatings
+    let shouldPushCloud = false
+
+    if (!alreadyMigrated) {
+      // First-time sync on this device: merge remote + table + local so existing items upload to cloud
+      nextArticles = dedupeArticles([...(remoteArticles || []), ...tableArticles, ...localArticles])
+      const nonDefaultLocalQuotes = localQuotes.filter(
+        (q) => q && q.id !== DEFAULT_USER_QUOTE.id && q.quote?.trim().toLowerCase() !== DEFAULT_USER_QUOTE.quote.toLowerCase()
+      )
+      if (remoteQuotes && remoteQuotes.length > 0) {
+        nextQuotes = dedupeQuotes([...remoteQuotes, ...nonDefaultLocalQuotes])
+      } else if (nonDefaultLocalQuotes.length > 0) {
+        nextQuotes = dedupeQuotes([...localQuotes])
+      } else {
+        nextQuotes = localQuotes.length > 0 ? dedupeQuotes(localQuotes) : [DEFAULT_USER_QUOTE]
+      }
+      nextStatus = { ...(remoteStatus || {}), ...localStatus }
+      nextRatings = { ...(remoteRatings || {}), ...localRatings }
+      shouldPushCloud = true
+      try { localStorage.setItem(migratedKey, '1') } catch { }
+    } else {
+      // Subsequent loads on already-synced device: cloud is source of truth
+      nextArticles = remoteArticles !== null
+        ? dedupeArticles([...remoteArticles, ...tableArticles])
+        : dedupeArticles([...tableArticles, ...localArticles])
+      nextQuotes = remoteQuotes !== null
+        ? dedupeQuotes(remoteQuotes)
+        : (localQuotes.length > 0 ? dedupeQuotes(localQuotes) : [DEFAULT_USER_QUOTE])
+      nextStatus = remoteStatus !== null ? remoteStatus : localStatus
+      nextRatings = remoteRatings !== null ? remoteRatings : localRatings
+    }
+
+    setUserArticles(nextArticles)
+    setUserQuotes(nextQuotes)
+    setShelfBooksStatus(nextStatus)
+    setUserBookRatings(nextRatings)
+
+    try {
+      localStorage.setItem('shelfknows_user_articles_v2', JSON.stringify(nextArticles))
+      localStorage.setItem('shelfknows_user_quotes_v2', JSON.stringify(nextQuotes))
+      localStorage.setItem('shelfknows_shelf_books_status', JSON.stringify(nextStatus))
+      localStorage.setItem('shelfknows_user_book_ratings_v1', JSON.stringify(nextRatings))
+    } catch { }
+
+    cloudSyncedUserIdRef.current = userId
+
+    if (shouldPushCloud && supabase) {
+      try {
+        await supabase.auth.updateUser({
+          data: {
+            saved_user_articles: sanitizeArticlesForCloud(nextArticles),
+            saved_user_quotes: nextQuotes.slice(0, 60),
+            shelf_books_status: nextStatus,
+            user_book_ratings: nextRatings
+          }
+        })
+      } catch (syncErr) {
+        console.warn('Cloud metadata sync warning:', syncErr)
+      }
+    }
+  }
+
   const fetchProfile = async (userId) => {
     try {
       const { data, error } = await supabase
@@ -1935,6 +2113,7 @@ function App() {
         }
         fetchProfile(session.user.id)
         fetchUserSavedBooks(session.user.id)
+        syncUserCloudDataOnLogin(session.user)
 
         // Check AMR for recovery session
         const isRecoveryAmr = session.user.amr?.some((item) => item.method === 'recovery')
@@ -1963,7 +2142,9 @@ function App() {
         }
         fetchProfile(session.user.id)
         fetchUserSavedBooks(session.user.id)
+        syncUserCloudDataOnLogin(session.user)
       } else {
+        cloudSyncedUserIdRef.current = null
         setUser(null)
         setProfile(null)
       }
@@ -1985,15 +2166,40 @@ function App() {
     }
   }, [])
 
+  // Auto-sync userArticles, userQuotes, shelfBooksStatus, and userBookRatings to Supabase user_metadata
+  useEffect(() => {
+    if (!supabase || !user?.id || cloudSyncedUserIdRef.current !== user.id) return
+    const timer = setTimeout(() => {
+      supabase.auth.updateUser({
+        data: {
+          saved_user_articles: sanitizeArticlesForCloud(userArticles),
+          saved_user_quotes: Array.isArray(userQuotes) ? userQuotes.slice(0, 60) : [],
+          shelf_books_status: shelfBooksStatus || {},
+          user_book_ratings: userBookRatings || {}
+        }
+      }).catch((err) => console.warn('Cloud auto-sync warning:', err))
+    }, 450)
+    return () => clearTimeout(timer)
+  }, [user?.id, userArticles, userQuotes, shelfBooksStatus, userBookRatings])
+
   const handleSignOut = async () => {
+    cloudSyncedUserIdRef.current = null
     await supabase.auth.signOut()
     setUser(null)
     setProfile(null)
     setUserPhoto(null)
     setSavedBooks([])
+    setUserArticles([])
+    setUserQuotes([DEFAULT_USER_QUOTE])
+    setShelfBooksStatus({})
+    setUserBookRatings({})
     try {
       localStorage.removeItem('shelfknows_saved_books')
       localStorage.removeItem('shelfknows_user_photo')
+      localStorage.removeItem('shelfknows_user_articles_v2')
+      localStorage.removeItem('shelfknows_user_quotes_v2')
+      localStorage.removeItem('shelfknows_shelf_books_status')
+      localStorage.removeItem('shelfknows_user_book_ratings_v1')
     } catch { }
     setProfileDropdownOpen(false)
   }
