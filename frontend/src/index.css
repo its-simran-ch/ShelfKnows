@@ -6292,16 +6292,43 @@ select.recommend-input:focus {
     transform: translateX(-50%);
   }
 
-  /* Book Detail Page: prevent Author card squishing */
+  /* Book Detail Page: center-align About the Author card on mobile */
   .book-detail-author-card {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: 0.9rem;
     padding: 1.1rem;
   }
 
+  .book-detail-author-bio-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .book-detail-author-card .author-books-count-row {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .book-detail-author-card .author-card-stats-row,
+  .book-detail-author-card .author-card-genres-list {
+    justify-content: center;
+  }
+
+  .book-detail-author-card .author-card-genres-wrap {
+    align-items: center;
+  }
+
+  .book-detail-author-bio-text {
+    text-align: center;
+  }
+
   .book-detail-author-link-btn {
-    text-align: left;
+    text-align: center;
     line-height: 1.4;
   }
 
@@ -6325,8 +6352,29 @@ select.recommend-input:focus {
 
   .author-profile-top {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: 0.85rem;
+  }
+
+  .author-profile-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .author-profile-stats-row {
+    justify-content: center;
+  }
+
+  .author-profile-genres-wrap {
+    align-items: center;
+  }
+
+  .author-profile-genres-wrap .book-detail-genres-list {
+    justify-content: center;
   }
 
   /* Community Cards: place genre pill top-right and full-width author row below on mobile */
@@ -6366,7 +6414,8 @@ select.recommend-input:focus {
   .book-detail-left-col > .book-detail-cover-frame {
     grid-column: 1 / -1;
     order: 1;
-    margin: 0 auto 1.4rem auto;
+    max-width: 145px;
+    margin: 0 auto 1.25rem auto;
   }
 
   .book-detail-right-col > .book-detail-title {
@@ -6569,9 +6618,18 @@ select.recommend-input:focus {
   }
 
   /* Compact Home Section Headings on Mobile */
-  .section-title-serif {
-    font-size: 1.32rem;
-    line-height: 1.28;
+  .section-title-serif,
+  .curator-search-lead-serif,
+  .author-selected-header h2,
+  .essay-share-card-box h3,
+  .recommend-card-box h3,
+  .about-mobile-heading {
+    font-size: 1.32rem !important;
+    line-height: 1.28 !important;
+  }
+
+  .curator-count-row {
+    text-align: center;
   }
 
   .section-editorial-header p,
