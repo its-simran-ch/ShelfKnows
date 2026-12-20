@@ -2402,6 +2402,7 @@ function App() {
           >
             {book.title}
           </div>
+          <div className="community-cover-spine-crease" />
         </div>
 
         {/* Body Content */}
