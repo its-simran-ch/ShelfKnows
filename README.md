@@ -172,7 +172,6 @@ ShelfKnows/
 ├── vercel.json                     # Vercel SPA & /api/* reverse proxy config
 ├── data/
 │   ├── books_cleaned.csv           # 15,475 cleaned & enriched books
-│   ├── raw_books.csv               # Base raw dataset
 │   └── authors_meta.json           # 190 enriched author bios & photo URLs
 ├── src/
 │   ├── api/main.py                 # FastAPI routes & startup model loading
