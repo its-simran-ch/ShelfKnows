@@ -17,7 +17,7 @@
   </p>
 
   <p align="center">
-    <a href="https://shelf-knows.vercel.app"><b>Try ShelfKnows Live ➔</b></a>
+    <a href="https://shelf-knows.vercel.app"><b>Try ShelfKnows ➔</b></a>
   </p>
 
 </div>
