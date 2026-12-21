@@ -4,7 +4,7 @@ import homeMobileVideo from '../../video/home-mobile.mp4'
 import { articlesData } from './data/articles'
 import { supabase } from './lib/supabase'
 
-// In production on Vercel, use same-origin proxy rewrite via vercel.json to completely eliminate CORS preflight issues
+// Use same-origin /api proxy via vercel.json in production to avoid CORS issues
 const API_BASE_URL = import.meta.env.DEV ? (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '') : ''
 
 const COMMUNITY_GENRES = [
@@ -316,7 +316,7 @@ const CommunityBookCover = ({ cover, title, author, genre }) => {
   )
 }
 
-// Zero-cost client-side image compression: crops to a clean square and converts to lightweight JPEG data URL
+// Crop and compress uploaded avatar image to a square JPEG data URL
 function compressImageFile(file, maxDim = 256, quality = 0.82) {
   return new Promise((resolve, reject) => {
     if (!file || !file.type.startsWith('image/')) {
@@ -359,7 +359,7 @@ function compressImageFile(file, maxDim = 256, quality = 0.82) {
   })
 }
 
-// Sophisticated literary color palette for Initial Letter Avatar fallback
+// Color palette for initial-letter avatar fallback
 const AVATAR_PALETTE = [
   'linear-gradient(135deg, #1E2E24 0%, #2D4A3A 100%)', // Signature Deep Forest
   'linear-gradient(135deg, #2A3B4C 0%, #3C526A 100%)', // Deep Literary Navy
@@ -3447,7 +3447,7 @@ function App() {
                       margin: '0 auto 1.2rem auto'
                     }}></div>
                     <p style={{ fontFamily: 'var(--font-heading)', fontStyle: 'italic', fontSize: '1.1rem' }}>
-                      Understanding your prompt and matching themes across 50,000+ books...
+                      Understanding your prompt and matching themes across 15,000+ books...
                     </p>
                   </div>
                 )}
@@ -4064,7 +4064,7 @@ function App() {
                     Backend Server is Offline
                   </p>
                   <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', maxWidth: '500px', margin: '0 auto 1.4rem auto', lineHeight: 1.6 }}>
-                    The 4,600+ authors catalog and 50,000 book dataset are loaded by the FastAPI backend. Please start the backend server in your terminal.
+                    The 7,500+ authors catalog and 15,000+ book dataset are loaded by the FastAPI backend. Please start the backend server in your terminal.
                   </p>
                   <button
                     className="btn-search-atelier"
@@ -5025,7 +5025,7 @@ function App() {
               <footer className="article-reader-footer">
                 <div className="article-footer-card">
                   <p style={{ fontStyle: 'italic', color: 'var(--text-muted)', fontSize: '0.96rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
-                    I hope you enjoyed your visit to <strong>The Reading Room</strong>. Deepen your reading journey by discovering celebrated books from our 50,000-book Goodreads library.
+                    I hope you enjoyed your visit to <strong>The Reading Room</strong>. Deepen your reading journey by discovering celebrated books from our 15,000+ curated book library.
                   </p>
                   <div style={{ display: 'flex', gap: '0.9rem', flexWrap: 'wrap' }}>
                     <button

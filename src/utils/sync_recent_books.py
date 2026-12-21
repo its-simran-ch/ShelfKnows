@@ -171,7 +171,7 @@ def fetch_open_library_books_for_year(
 
 
 def build_combined_text(row: Dict) -> str:
-    """Create the unified combined_text representation matching Phase 2."""
+    """Build the unified combined_text string for indexing."""
     return (
         f"Title: {row['title']} | "
         f"Author: {row['authors']} | "
