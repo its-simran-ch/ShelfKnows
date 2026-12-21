@@ -235,7 +235,7 @@ Open `http://localhost:5173` in your browser.
 
 **Simran Chaudhary**
 - Creator & Developer of ShelfKnows
-- GitHub: [@its-simran-ch](https://github.com/its-simran-ch)
+- LinkedIn: https://www.linkedin.com/in/simranchaudhary07/
 - Live App: [shelf-knows.vercel.app](https://shelf-knows.vercel.app)
 
 ---
