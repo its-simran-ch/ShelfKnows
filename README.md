@@ -231,13 +231,12 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## Author
-
+## Creator & Developer
 **Simran Chaudhary**
-Creator & Developer of ShelfKnows
-
+---
+**Connect:**
 - LinkedIn: https://www.linkedin.com/in/simranchaudhary07/
-- Try ShelfKnows: [shelf-knows.vercel.app](https://shelf-knows.vercel.app)
+- Substack: https://substack.com/@simranch07
 
 ---
 
