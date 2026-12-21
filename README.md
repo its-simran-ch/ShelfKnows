@@ -231,9 +231,9 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## Built By
+## Designer & developer of ShelfKnows
 
-**Simran Chaudhary** — designer & developer of ShelfKnows.
+**Simran Chaudhary** 
 
 - **LinkedIn:** [linkedin.com/in/simranchaudhary07](https://www.linkedin.com/in/simranchaudhary07/)
 - **Substack:** [substack.com/@simranch07](https://substack.com/@simranch07)
