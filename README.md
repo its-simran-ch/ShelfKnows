@@ -4,7 +4,7 @@
 
   ### *Tell it what's on your mind, and it'll help you find your next book.*
 
-  [![Live Website](https://img.shields.io/badge/Live%20App-shelf--knows.vercel.app-164E63?style=for-the-badge&logo=vercel&logoColor=white)](https://shelf-knows.vercel.app)
+  [![Live Website](https://img.shields.io/badge/Live%20Website-shelf--knows.vercel.app-164E63?style=for-the-badge&logo=vercel&logoColor=white)](https://shelf-knows.vercel.app)
   [![Hugging Face Spaces](https://img.shields.io/badge/Backend%20API-Hugging%20Face%20Spaces-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/spaces/Simran09/shelfknows-api)
   [![React 18](https://img.shields.io/badge/Frontend-React%2018%20%7C%20Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
   [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
@@ -236,7 +236,7 @@ Open `http://localhost:5173` in your browser.
 **Simran Chaudhary**
 - Creator & Developer of ShelfKnows
 - LinkedIn: https://www.linkedin.com/in/simranchaudhary07/
-- Live App: [shelf-knows.vercel.app](https://shelf-knows.vercel.app)
+- Live Website: [shelf-knows.vercel.app](https://shelf-knows.vercel.app)
 
 ---
 
