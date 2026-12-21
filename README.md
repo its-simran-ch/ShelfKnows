@@ -232,9 +232,8 @@ Open `http://localhost:5173` in your browser.
 ---
 
 ## Creator & Developer
-
-**Simran Chaudhary**
 ---
+**Simran Chaudhary**
 **Connect:**
 - LinkedIn: https://www.linkedin.com/in/simranchaudhary07/
 - Substack: https://substack.com/@simranch07
