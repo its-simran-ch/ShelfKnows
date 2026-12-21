@@ -231,7 +231,8 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## Author
+## Built with curiosity, multiple cups of chai with coconut biscuit, and a love for reading.
+## BY
 
 **Simran Chaudhary**
 - Creator & Developer of ShelfKnows
@@ -239,7 +240,3 @@ Open `http://localhost:5173` in your browser.
 - Live App: [shelf-knows.vercel.app](https://shelf-knows.vercel.app)
 
 ---
-
-<div align="center">
-  <sub>Built with curiosity, a cup of chai, and a love for thoughtful stories.</sub>
-</div>
