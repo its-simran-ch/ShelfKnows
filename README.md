@@ -234,7 +234,8 @@ Open `http://localhost:5173` in your browser.
 ## Author
 
 **Simran Chaudhary**
-- Creator & Developer of ShelfKnows
+Creator & Developer of ShelfKnows
+
 - LinkedIn: https://www.linkedin.com/in/simranchaudhary07/
 - Try ShelfKnows: [shelf-knows.vercel.app](https://shelf-knows.vercel.app)
 
