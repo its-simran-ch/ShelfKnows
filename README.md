@@ -231,12 +231,11 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## Built with curiosity, multiple cups of chai with coconut biscuit, and a love for reading.
-## BY
-
-**Simran Chaudhary**
+## Built with curiosity, multiple cups of chai with coconut biscuit, and a love for reading by
+## Simran Chaudhary
 - Creator & Developer of ShelfKnows
 - GitHub: [@its-simran-ch](https://github.com/its-simran-ch)
 - Live App: [shelf-knows.vercel.app](https://shelf-knows.vercel.app)
 
 ---
+
