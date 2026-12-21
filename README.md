@@ -104,11 +104,12 @@ Under the hood, ShelfKnows uses a **two-stage hybrid retrieval and neural cross-
 ```
 
 1. **Smart Title & Author Fast-Path (`_smart_title_or_author_search`):** Detects exact book titles, author searches, or *"books like ..."* queries and returns direct catalog matches immediately.
-2. **Stage 1 — Dense Vector Search (`src/retrieval/vector_search.py`):** Embeds the user's query using `all-MiniLM-L6-v2` (384-dimensional vectors) and searches **ChromaDB** to capture mood, emotion, and conceptual similarity even when exact keywords don't match.
-3. **Stage 1 — Sparse BM25 Search (`src/retrieval/bm25_search.py`):** Matches exact book titles, author names, and specific keywords with fast lexical scoring.
-4. **Reciprocal Rank Fusion (`src/retrieval/hybrid_engine.py`):** Merges Dense Vector + BM25 rankings using weighted RRF (`k = 60`). *(Note: Simulated collaborative filtering is intentionally disabled with `include_cf=False` in production mood search so recommendations stay strictly grounded in thematic and emotional relevance.)*
-5. **Stage 2 — Neural Cross-Encoder Reranking (`src/reranker/reranker.py`):** Evaluates `(query, book_description)` pairs jointly using `cross-encoder/ms-marco-MiniLM-L-6-v2` across the top candidate pool before returning the final Top-K books.
-6. **Live Synopsis Enrichment (`src/utils/synopsis_enricher.py`):** Automatically enriches short or missing descriptions from Open Library and Wikipedia so readers always get meaningful book context.
+2. **Stage 1 — Hybrid Retrieval (`src/retrieval/hybrid_engine.py`):**
+   - **Dense Vector Search (`src/retrieval/vector_search.py`):** Embeds the user's query using `all-MiniLM-L6-v2` (384-dimensional vectors) and searches **ChromaDB** to capture mood, emotion, and conceptual similarity even when exact keywords don't match.
+   - **Sparse BM25 Search (`src/retrieval/bm25_search.py`):** Matches exact book titles, author names, and specific keywords with fast lexical scoring.
+   - **Reciprocal Rank Fusion (`RRF`, `k = 60`):** Merges Dense Vector + BM25 rankings using weighted RRF. *(Note: Simulated collaborative filtering is intentionally disabled with `include_cf=False` in production mood search so recommendations stay strictly grounded in thematic and emotional relevance.)*
+3. **Stage 2 — Neural Cross-Encoder Reranking (`src/reranker/reranker.py`):** Evaluates `(query, book_description)` pairs jointly using `cross-encoder/ms-marco-MiniLM-L-6-v2` across the top candidate pool before returning the final Top-K books.
+4. **Live Synopsis Enrichment (`src/utils/synopsis_enricher.py`):** Automatically enriches short or missing descriptions from Open Library and Wikipedia so readers always get meaningful book context.
 
 ---
 
