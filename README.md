@@ -117,7 +117,7 @@ Under the hood, ShelfKnows uses a **two-stage hybrid retrieval and neural cross-
 
 The final production catalog in `data/books_cleaned.csv` contains **15,475 curated books** across **7,513 unique authors**, built step by step through the following pipeline:
 
-1. **Combining Two Goodreads Datasets (`notebook/08_rich_dataset_eda_and_upgrade.ipynb`):**
+1. **Combining Two Goodreads Datasets (`notebook/01_rich_dataset_eda_and_upgrade.ipynb`):**
    - Merged **Goodreads Best Books Ever** and **Goodbooks-10k Extended** into one unified catalog so ShelfKnows covers both popular classics/bestsellers and deeper thematic reads across genres.
 2. **Schema Alignment, Cleaning & Deduplication:**
    - Standardized differing column names across both datasets into a single clean schema (`title`, `authors`, `published_year`, `pages`, `genres`, `average_rating`, `ratings_count`, `image_url`, `description`).
@@ -184,7 +184,7 @@ ShelfKnows/
 │   │   ├── reranker.py             # Cross-encoder ms-marco-MiniLM-L-6-v2
 │   │   └── explainer.py            # Grounded recommendation insights
 │   └── utils/                      # Data cleaning, Open Library/Wiki sync, enrichment
-├── notebook/                       # 01–08 EDA, retrieval, reranking & evaluation notebooks
+├── notebook/                       # 01–07 EDA, retrieval, reranking & evaluation notebooks
 └── frontend/
     ├── src/
     │   ├── App.jsx                 # Main React app, pages, auth & cloud sync
