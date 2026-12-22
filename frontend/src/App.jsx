@@ -576,6 +576,7 @@ function App() {
   }
   const [showProfileModal, setShowProfileModal] = useState(false)
   const [showEditProfileModal, setShowEditProfileModal] = useState(false)
+  const [showEditPicMenu, setShowEditPicMenu] = useState(false)
   const [editName, setEditName] = useState('')
   const [editEmail, setEditEmail] = useState('')
   const [editPhoto, setEditPhoto] = useState(null)
@@ -7218,90 +7219,135 @@ function App() {
                   Profile Picture
                 </label>
                 <div style={{
+                  position: 'relative',
                   display: 'flex',
+                  flexDirection: 'column',
                   alignItems: 'center',
-                  gap: '1.2rem',
+                  gap: '0.65rem',
                   background: 'var(--bg-surface-soft)',
-                  padding: '1rem 1.2rem',
+                  padding: '1.15rem 1.2rem',
                   borderRadius: '14px',
-                  border: '1px solid var(--border-warm)'
+                  border: '1px solid var(--border-warm)',
+                  textAlign: 'center'
                 }}>
+                  <input
+                    type="file"
+                    id="reader-photo-upload"
+                    accept="image/*"
+                    style={{ display: 'none' }}
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0]
+                      if (!file) return
+                      if (file.size > 10 * 1024 * 1024) {
+                        alert('Please select an image smaller than 10MB.')
+                        return
+                      }
+                      try {
+                        const compressed = await compressImageFile(file, 256, 0.82)
+                        setEditPhoto(compressed)
+                        setShowEditPicMenu(false)
+                      } catch (err) {
+                        alert('Could not process this image: ' + err.message)
+                      }
+                    }}
+                  />
+
                   <UserAvatar
                     src={editPhoto}
                     name={editName || profile?.full_name || user?.user_metadata?.full_name || 'Reader'}
-                    size={72}
+                    size={76}
                     style={{ border: '2px solid #FFFFFF', boxShadow: 'var(--shadow-sm)' }}
                   />
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', flex: 1 }}>
-                    <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                      <input
-                        type="file"
-                        id="reader-photo-upload"
-                        accept="image/*"
-                        style={{ display: 'none' }}
-                        onChange={async (e) => {
-                          const file = e.target.files?.[0]
-                          if (!file) return
-                          if (file.size > 10 * 1024 * 1024) {
-                            alert('Please select an image smaller than 10MB.')
-                            return
-                          }
-                          try {
-                            const compressed = await compressImageFile(file, 256, 0.82)
-                            setEditPhoto(compressed)
-                          } catch (err) {
-                            alert('Could not process this image: ' + err.message)
-                          }
-                        }}
-                      />
+
+                  <button
+                    type="button"
+                    onClick={() => setShowEditPicMenu((prev) => !prev)}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      padding: '0.2rem 0.5rem',
+                      color: 'var(--forest-deep)',
+                      fontSize: '0.88rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      textDecoration: 'underline',
+                      textUnderlineOffset: '3px'
+                    }}
+                  >
+                    Edit picture
+                  </button>
+
+                  {showEditPicMenu && (
+                    <div style={{
+                      width: '100%',
+                      maxWidth: '260px',
+                      background: '#FFFFFF',
+                      border: '1px solid var(--border-warm)',
+                      borderRadius: '12px',
+                      boxShadow: '0 10px 26px rgba(18, 18, 18, 0.12)',
+                      overflow: 'hidden',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      textAlign: 'left'
+                    }}>
                       <label
                         htmlFor="reader-photo-upload"
+                        onClick={() => setTimeout(() => setShowEditPicMenu(false), 150)}
                         style={{
-                          display: 'inline-flex',
+                          display: 'flex',
                           alignItems: 'center',
-                          gap: '0.55rem',
-                          padding: '0.62rem 1.15rem',
-                          background: 'var(--forest-deep)',
-                          color: '#FFFFFF',
-                          borderRadius: '9999px',
+                          gap: '0.65rem',
+                          padding: '0.78rem 1rem',
                           fontSize: '0.86rem',
                           fontWeight: 600,
+                          color: 'var(--text-dark)',
                           cursor: 'pointer',
-                          boxShadow: 'var(--shadow-sm)',
-                          transition: 'opacity 0.2s',
-                          userSelect: 'none'
+                          borderBottom: editPhoto ? '1px solid var(--border-warm)' : 'none'
                         }}
                       >
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                          <circle cx="12" cy="13" r="4" />
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                          <circle cx="8.5" cy="8.5" r="1.5" />
+                          <polyline points="21 15 16 10 5 21" />
                         </svg>
-                        <span>{editPhoto ? 'Change Photo' : 'Upload Photo'}</span>
+                        <span>Choose from library</span>
                       </label>
+
                       {editPhoto && (
                         <button
                           type="button"
-                          onClick={() => setEditPhoto(null)}
+                          onClick={() => {
+                            setEditPhoto(null)
+                            setShowEditPicMenu(false)
+                          }}
                           style={{
-                            padding: '0.62rem 1.05rem',
-                            background: '#FEE2E2',
-                            color: '#991B1B',
-                            border: '1px solid #FCA5A5',
-                            borderRadius: '9999px',
-                            fontSize: '0.84rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.65rem',
+                            padding: '0.78rem 1rem',
+                            background: 'transparent',
+                            border: 'none',
+                            fontSize: '0.86rem',
                             fontWeight: 600,
+                            color: '#DC2626',
                             cursor: 'pointer',
-                            transition: 'background 0.2s'
+                            textAlign: 'left',
+                            width: '100%'
                           }}
                         >
-                          Remove
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                            <polyline points="3 6 5 6 21 6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                          </svg>
+                          <span>Remove current picture</span>
                         </button>
                       )}
                     </div>
-                    <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
-                      Upload a photo from your phone or computer.
-                    </span>
-                  </div>
+                  )}
+
+                  <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+                    Your profile picture is visible to everyone on ShelfKnows.
+                  </span>
                 </div>
               </div>
 
