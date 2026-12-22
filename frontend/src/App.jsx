@@ -667,40 +667,66 @@ function App() {
     }
   }, [readingRoomArticles])
 
+  const [publicAvatarsByName, setPublicAvatarsByName] = useState({})
+
   // Load shared Reading Room articles from Supabase when available
   useEffect(() => {
     if (!supabase) return
     let cancelled = false
     const loadRemoteArticles = async () => {
+      const avatarMap = {}
+      const addAvatar = (rawName, rawAv) => {
+        const key = String(rawName || '').trim().toLowerCase()
+        if (!key || !rawAv || typeof rawAv !== 'string') return
+        if (rawAv.includes('/Avatar/')) return
+        if (rawAv.startsWith('data:image') || rawAv.startsWith('http') || rawAv.startsWith('/')) {
+          if (!avatarMap[key]) avatarMap[key] = rawAv
+        }
+      }
+
+      try {
+        const { data: profData, error: profErr } = await supabase
+          .from('profiles')
+          .select('full_name, avatar_url')
+          .not('avatar_url', 'is', null)
+        if (!profErr && Array.isArray(profData)) {
+          profData.forEach((p) => addAvatar(p.full_name, p.avatar_url))
+        }
+      } catch { }
+
       try {
         const { data, error } = await supabase
           .from('reading_room_articles')
           .select('*')
           .order('created_at', { ascending: false })
-        if (error || !Array.isArray(data) || cancelled) return
-        const mapped = data.map((row) => ({
-          id: row.id,
-          title: row.title,
-          url: row.url,
-          platform: row.platform || 'Substack',
-          category: row.category,
-          coverImage: row.cover_image || '/articles/article1.jpeg',
-          teaser: row.teaser || '',
-          author: row.author,
-          avatar: row.avatar || null,
-          date: row.date || '',
-          author_id: row.author_id || null
-        }))
-        const seen = new Set(mapped.map((a) => a.url || a.id))
-        const merged = [
-          ...mapped,
-          ...articlesData.filter((a) => !seen.has(a.url || a.id))
-        ]
-        if (!cancelled) {
+        if (!error && Array.isArray(data) && !cancelled) {
+          data.forEach((row) => addAvatar(row.author, row.avatar))
+          const mapped = data.map((row) => ({
+            id: row.id,
+            title: row.title,
+            url: row.url,
+            platform: row.platform || 'Substack',
+            category: row.category,
+            coverImage: row.cover_image || '/articles/article1.jpeg',
+            teaser: row.teaser || '',
+            author: row.author,
+            avatar: row.avatar || null,
+            date: row.date || '',
+            author_id: row.author_id || null
+          }))
+          const seen = new Set(mapped.map((a) => a.url || a.id))
+          const merged = [
+            ...mapped,
+            ...articlesData.filter((a) => !seen.has(a.url || a.id))
+          ]
           setReadingRoomArticles(merged)
         }
       } catch {
         // Table may not exist yet; keep localStorage + articlesData fallback
+      }
+
+      if (!cancelled && Object.keys(avatarMap).length > 0) {
+        setPublicAvatarsByName((prev) => ({ ...avatarMap, ...prev }))
       }
     }
     loadRemoteArticles()
@@ -1281,15 +1307,19 @@ function App() {
 
   const getAuthorAvatar = (name, explicitAvatar) => {
     const aName = (name || '').trim().toLowerCase()
-    const activeName = (profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : 'Simran Chaudhary')).trim().toLowerCase()
-    if (aName === activeName || aName === 'you' || aName === 'reader' || (aName.includes('simran') && activeName.includes('simran'))) {
-      return userPhoto || null
+    const activeName = (profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : '')).trim().toLowerCase()
+    if (user && (aName === activeName || aName === 'you' || aName === 'reader' || (aName.includes('simran') && activeName.includes('simran')))) {
+      return userPhoto || publicAvatarsByName[aName] || null
     }
 
     if (explicitAvatar && typeof explicitAvatar === 'string') {
       if (explicitAvatar.startsWith('data:image') || (explicitAvatar.startsWith('http') && !explicitAvatar.includes('/Avatar/'))) {
         return explicitAvatar
       }
+    }
+
+    if (aName && publicAvatarsByName[aName]) {
+      return publicAvatarsByName[aName]
     }
     return null
   }
