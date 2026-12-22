@@ -5182,7 +5182,7 @@ function App() {
                 I wanted a place where I don't have to worry about search keywords or book titles — where I can just type whatever is on my mind in my own everyday words, whether it's a feeling, a goal, a mood, or a phase of life, and find real, thoughtful books that actually fit that moment.
               </p>
               <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
-                That's why I built <strong>ShelfKnows</strong> — an AI-powered book recommendation platform. Just type something as simple as <strong>"feeling burnt out and need a warm, hopeful read"</strong> — and discover books that match the vibe.
+                That's why I built <strong>ShelfKnows</strong> — an AI-powered book recommendation platform where I can just type something as simple as <strong>"feeling burnt out and need a warm, hopeful read"</strong> — and it discovers books that match the vibe.
               </p>
               <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', margin: 0 }}>
                 And beyond finding books, it's also a quiet little corner to save my favorites to my personal shelf, recommend books and talk about stories with other readers in <strong>The Community</strong>, and share my reading experiences and how books have shaped my life in <strong>The Reading Room</strong>.
