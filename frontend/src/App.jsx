@@ -577,6 +577,57 @@ function App() {
   const [showProfileModal, setShowProfileModal] = useState(false)
   const [showEditProfileModal, setShowEditProfileModal] = useState(false)
   const [showEditPicMenu, setShowEditPicMenu] = useState(false)
+  const [cropRawSrc, setCropRawSrc] = useState(null)
+  const [cropImgSize, setCropImgSize] = useState({ w: 1, h: 1 })
+  const [cropZoom, setCropZoom] = useState(1)
+  const [cropOffset, setCropOffset] = useState({ x: 0, y: 0 })
+  const cropDragRef = useRef({ active: false, startX: 0, startY: 0, origX: 0, origY: 0 })
+
+  const CROP_VIEW_SIZE = 210
+
+  const getCropMetrics = (imgSize, zoom) => {
+    const w = imgSize?.w || 1
+    const h = imgSize?.h || 1
+    const baseScale = Math.max(CROP_VIEW_SIZE / w, CROP_VIEW_SIZE / h)
+    const scale = baseScale * zoom
+    const dispW = w * scale
+    const dispH = h * scale
+    const maxX = Math.max(0, (dispW - CROP_VIEW_SIZE) / 2)
+    const maxY = Math.max(0, (dispH - CROP_VIEW_SIZE) / 2)
+    return { dispW, dispH, maxX, maxY }
+  }
+
+  const clampCropOffset = (x, y, imgSize, zoom) => {
+    const { maxX, maxY } = getCropMetrics(imgSize, zoom)
+    return {
+      x: Math.max(-maxX, Math.min(maxX, x)),
+      y: Math.max(-maxY, Math.min(maxY, y))
+    }
+  }
+
+  const handleApplyCroppedPhoto = () => {
+    if (!cropRawSrc) return
+    const img = new Image()
+    img.onload = () => {
+      const outSize = 256
+      const canvas = document.createElement('canvas')
+      canvas.width = outSize
+      canvas.height = outSize
+      const ctx = canvas.getContext('2d')
+      const { dispW, dispH } = getCropMetrics(cropImgSize, cropZoom)
+      const ratio = outSize / CROP_VIEW_SIZE
+      const drawW = dispW * ratio
+      const drawH = dispH * ratio
+      const drawX = (outSize - drawW) / 2 + cropOffset.x * ratio
+      const drawY = (outSize - drawH) / 2 + cropOffset.y * ratio
+      ctx.drawImage(img, drawX, drawY, drawW, drawH)
+      setEditPhoto(canvas.toDataURL('image/jpeg', 0.85))
+      setCropRawSrc(null)
+      setCropZoom(1)
+      setCropOffset({ x: 0, y: 0 })
+    }
+    img.src = cropRawSrc
+  }
   const [editName, setEditName] = useState('')
   const [editEmail, setEditEmail] = useState('')
   const [editPhoto, setEditPhoto] = useState(null)
@@ -7235,119 +7286,253 @@ function App() {
                     id="reader-photo-upload"
                     accept="image/*"
                     style={{ display: 'none' }}
-                    onChange={async (e) => {
+                    onChange={(e) => {
                       const file = e.target.files?.[0]
+                      e.target.value = ''
                       if (!file) return
                       if (file.size > 10 * 1024 * 1024) {
                         alert('Please select an image smaller than 10MB.')
                         return
                       }
-                      try {
-                        const compressed = await compressImageFile(file, 256, 0.82)
-                        setEditPhoto(compressed)
-                        setShowEditPicMenu(false)
-                      } catch (err) {
-                        alert('Could not process this image: ' + err.message)
+                      const reader = new FileReader()
+                      reader.onload = () => {
+                        const dataUrl = reader.result
+                        const img = new Image()
+                        img.onload = () => {
+                          setCropImgSize({ w: img.width || 1, h: img.height || 1 })
+                          setCropZoom(1)
+                          setCropOffset({ x: 0, y: 0 })
+                          setCropRawSrc(dataUrl)
+                          setShowEditPicMenu(false)
+                        }
+                        img.src = dataUrl
                       }
+                      reader.readAsDataURL(file)
                     }}
                   />
 
-                  <UserAvatar
-                    src={editPhoto}
-                    name={editName || profile?.full_name || user?.user_metadata?.full_name || 'Reader'}
-                    size={76}
-                    style={{ border: '2px solid #FFFFFF', boxShadow: 'var(--shadow-sm)' }}
-                  />
-
-                  <button
-                    type="button"
-                    onClick={() => setShowEditPicMenu((prev) => !prev)}
-                    style={{
-                      background: 'transparent',
-                      border: 'none',
-                      padding: '0.2rem 0.5rem',
-                      color: 'var(--forest-deep)',
-                      fontSize: '0.88rem',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      textDecoration: 'underline',
-                      textUnderlineOffset: '3px'
-                    }}
-                  >
-                    Edit picture
-                  </button>
-
-                  {showEditPicMenu && (
-                    <div style={{
-                      width: '100%',
-                      maxWidth: '260px',
-                      background: '#FFFFFF',
-                      border: '1px solid var(--border-warm)',
-                      borderRadius: '12px',
-                      boxShadow: '0 10px 26px rgba(18, 18, 18, 0.12)',
-                      overflow: 'hidden',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      textAlign: 'left'
-                    }}>
-                      <label
-                        htmlFor="reader-photo-upload"
-                        onClick={() => setTimeout(() => setShowEditPicMenu(false), 150)}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.65rem',
-                          padding: '0.78rem 1rem',
-                          fontSize: '0.86rem',
-                          fontWeight: 600,
-                          color: 'var(--text-dark)',
-                          cursor: 'pointer',
-                          borderBottom: editPhoto ? '1px solid var(--border-warm)' : 'none'
-                        }}
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                          <circle cx="8.5" cy="8.5" r="1.5" />
-                          <polyline points="21 15 16 10 5 21" />
-                        </svg>
-                        <span>Choose from library</span>
-                      </label>
-
-                      {editPhoto && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setEditPhoto(null)
-                            setShowEditPicMenu(false)
+                  {cropRawSrc ? (() => {
+                    const { dispW, dispH } = getCropMetrics(cropImgSize, cropZoom)
+                    return (
+                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.85rem', width: '100%' }}>
+                        <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--forest-deep)' }}>
+                          Drag to position &amp; use slider to zoom
+                        </div>
+                        <div
+                          onPointerDown={(e) => {
+                            e.currentTarget.setPointerCapture(e.pointerId)
+                            cropDragRef.current = {
+                              active: true,
+                              startX: e.clientX,
+                              startY: e.clientY,
+                              origX: cropOffset.x,
+                              origY: cropOffset.y
+                            }
                           }}
+                          onPointerMove={(e) => {
+                            if (!cropDragRef.current.active) return
+                            const dx = e.clientX - cropDragRef.current.startX
+                            const dy = e.clientY - cropDragRef.current.startY
+                            setCropOffset(
+                              clampCropOffset(
+                                cropDragRef.current.origX + dx,
+                                cropDragRef.current.origY + dy,
+                                cropImgSize,
+                                cropZoom
+                              )
+                            )
+                          }}
+                          onPointerUp={() => { cropDragRef.current.active = false }}
+                          onPointerCancel={() => { cropDragRef.current.active = false }}
                           style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.65rem',
-                            padding: '0.78rem 1rem',
-                            background: 'transparent',
-                            border: 'none',
-                            fontSize: '0.86rem',
-                            fontWeight: 600,
-                            color: '#DC2626',
-                            cursor: 'pointer',
-                            textAlign: 'left',
-                            width: '100%'
+                            width: `${CROP_VIEW_SIZE}px`,
+                            height: `${CROP_VIEW_SIZE}px`,
+                            borderRadius: '50%',
+                            overflow: 'hidden',
+                            position: 'relative',
+                            border: '2.5px solid var(--forest-deep)',
+                            boxShadow: '0 8px 24px rgba(18, 18, 18, 0.16)',
+                            touchAction: 'none',
+                            cursor: 'grab',
+                            background: '#121212'
                           }}
                         >
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                            <polyline points="3 6 5 6 21 6" />
-                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                          </svg>
-                          <span>Remove current picture</span>
-                        </button>
-                      )}
-                    </div>
-                  )}
+                          <img
+                            src={cropRawSrc}
+                            alt="Adjust crop"
+                            draggable={false}
+                            style={{
+                              position: 'absolute',
+                              left: '50%',
+                              top: '50%',
+                              width: `${dispW}px`,
+                              height: `${dispH}px`,
+                              maxWidth: 'none',
+                              maxHeight: 'none',
+                              transform: `translate(-50%, -50%) translate(${cropOffset.x}px, ${cropOffset.y}px)`,
+                              pointerEvents: 'none',
+                              userSelect: 'none'
+                            }}
+                          />
+                        </div>
 
-                  <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
-                    Your profile picture is visible to everyone on ShelfKnows.
-                  </span>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', width: '100%', maxWidth: '240px' }}>
+                          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)' }}>Zoom</span>
+                          <input
+                            type="range"
+                            min="1"
+                            max="3"
+                            step="0.02"
+                            value={cropZoom}
+                            onChange={(e) => {
+                              const nextZoom = parseFloat(e.target.value)
+                              setCropZoom(nextZoom)
+                              setCropOffset((prev) => clampCropOffset(prev.x, prev.y, cropImgSize, nextZoom))
+                            }}
+                            style={{ flex: 1, accentColor: 'var(--forest-deep)', cursor: 'pointer' }}
+                          />
+                        </div>
+
+                        <div style={{ display: 'flex', gap: '0.65rem', justifyContent: 'center' }}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCropRawSrc(null)
+                              setCropZoom(1)
+                              setCropOffset({ x: 0, y: 0 })
+                            }}
+                            style={{
+                              padding: '0.45rem 1rem',
+                              borderRadius: '9999px',
+                              border: '1px solid var(--border-warm)',
+                              background: '#FFFFFF',
+                              color: 'var(--text-dark)',
+                              fontSize: '0.82rem',
+                              fontWeight: 600,
+                              cursor: 'pointer'
+                            }}
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleApplyCroppedPhoto}
+                            style={{
+                              padding: '0.45rem 1.2rem',
+                              borderRadius: '9999px',
+                              border: 'none',
+                              background: 'var(--forest-deep)',
+                              color: '#FFFFFF',
+                              fontSize: '0.82rem',
+                              fontWeight: 700,
+                              cursor: 'pointer'
+                            }}
+                          >
+                            Apply
+                          </button>
+                        </div>
+                      </div>
+                    )
+                  })() : (
+                    <>
+                      <UserAvatar
+                        src={editPhoto}
+                        name={editName || profile?.full_name || user?.user_metadata?.full_name || 'Reader'}
+                        size={76}
+                        style={{ border: '2px solid #FFFFFF', boxShadow: 'var(--shadow-sm)' }}
+                      />
+
+                      <button
+                        type="button"
+                        onClick={() => setShowEditPicMenu((prev) => !prev)}
+                        style={{
+                          background: 'transparent',
+                          border: 'none',
+                          padding: '0.2rem 0.5rem',
+                          color: 'var(--forest-deep)',
+                          fontSize: '0.88rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          textDecoration: 'underline',
+                          textUnderlineOffset: '3px'
+                        }}
+                      >
+                        Edit picture
+                      </button>
+
+                      {showEditPicMenu && (
+                        <div style={{
+                          width: '100%',
+                          maxWidth: '260px',
+                          background: '#FFFFFF',
+                          border: '1px solid var(--border-warm)',
+                          borderRadius: '12px',
+                          boxShadow: '0 10px 26px rgba(18, 18, 18, 0.12)',
+                          overflow: 'hidden',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          textAlign: 'left'
+                        }}>
+                          <label
+                            htmlFor="reader-photo-upload"
+                            onClick={() => setTimeout(() => setShowEditPicMenu(false), 150)}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '0.65rem',
+                              padding: '0.78rem 1rem',
+                              fontSize: '0.86rem',
+                              fontWeight: 600,
+                              color: 'var(--text-dark)',
+                              cursor: 'pointer',
+                              borderBottom: editPhoto ? '1px solid var(--border-warm)' : 'none'
+                            }}
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                              <circle cx="8.5" cy="8.5" r="1.5" />
+                              <polyline points="21 15 16 10 5 21" />
+                            </svg>
+                            <span>Choose from library</span>
+                          </label>
+
+                          {editPhoto && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditPhoto(null)
+                                setShowEditPicMenu(false)
+                              }}
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '0.65rem',
+                                padding: '0.78rem 1rem',
+                                background: 'transparent',
+                                border: 'none',
+                                fontSize: '0.86rem',
+                                fontWeight: 600,
+                                color: '#DC2626',
+                                cursor: 'pointer',
+                                textAlign: 'left',
+                                width: '100%'
+                              }}
+                            >
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                                <polyline points="3 6 5 6 21 6" />
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                              </svg>
+                              <span>Remove current picture</span>
+                            </button>
+                          )}
+                        </div>
+                      )}
+
+                      <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+                        Your profile picture is visible to everyone on ShelfKnows.
+                      </span>
+                    </>
+                  )}
                 </div>
               </div>
 
