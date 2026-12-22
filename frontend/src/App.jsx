@@ -1928,11 +1928,11 @@ function App() {
     if (supabase && meta.avatar_url) {
       supabase
         .from('profiles')
-        .upsert({
-          id: userId,
+        .update({
           full_name: meta.full_name || 'Reader',
           avatar_url: meta.avatar_url
-        }, { onConflict: 'id' })
+        })
+        .eq('id', userId)
         .then(() => { })
         .catch(() => { })
     }
@@ -2046,12 +2046,12 @@ function App() {
         try {
           await supabase
             .from('profiles')
-            .upsert({
-              id: user.id,
+            .update({
               full_name: cleanName,
               bio: cleanHeadline,
               avatar_url: editPhoto
-            }, { onConflict: 'id' })
+            })
+            .eq('id', user.id)
         } catch (dbErr) {
           console.warn('Profiles table sync:', dbErr)
         }
