@@ -7300,7 +7300,7 @@ function App() {
                         const img = new Image()
                         img.onload = () => {
                           setCropImgSize({ w: img.width || 1, h: img.height || 1 })
-                          setCropZoom(1)
+                          setCropZoom(1.15)
                           setCropOffset({ x: 0, y: 0 })
                           setCropRawSrc(dataUrl)
                           setShowEditPicMenu(false)
