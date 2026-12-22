@@ -5182,10 +5182,10 @@ function App() {
                 That's why I built <strong>ShelfKnows</strong>.
               </p>
               <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
-                I wanted a place where you don't have to worry about search keywords or book titles. You can just type whatever is on your mind in your own everyday words — a feeling, a goal, a mood, or a phase of life — and find real, thoughtful books that actually fit that moment.
+                I wanted a place where I don't have to worry about search keywords or book titles — where I can just type whatever is on my mind in my own everyday words, whether it's a feeling, a goal, a mood, or a phase of life, and find real, thoughtful books that actually fit that moment.
               </p>
               <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', margin: 0 }}>
-                And beyond finding books, it's also a quiet little corner to save your favorites to your personal shelf, recommend books and talk about stories with other readers in <strong>The Community</strong>, and share your reading experiences and how books have shaped your life in <strong>The Reading Room</strong>.
+                And beyond finding books, it's also a quiet little corner to save my favorites to my personal shelf, recommend books and talk about stories with other readers in <strong>The Community</strong>, and share my reading experiences and how books have shaped my life in <strong>The Reading Room</strong>.
               </p>
             </div>
           </div>
