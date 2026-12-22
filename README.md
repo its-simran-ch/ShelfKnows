@@ -28,7 +28,7 @@
 
 As readers, our desire to pick up a book usually comes from where we are in life — a mood, an unanswered question, or a specific phase we're going through.
 
-Whenever things feel a bit stuck or aren't working out, I find myself looking for books on habits, focus, and getting back on track. When I'm curious to learn something new — like tech or machine learning — I look for books that teach me something useful. And on days when I feel low, tired, or just want to relax with a cup of chai, I simply want a good story to get lost in — whether that's a warm, comforting read or a thrilling mystery.
+Whenever things feel a bit stuck or aren't working out, I find myself looking for books on habits, focus, and getting back on track. And on days when I feel low, tired, or just want to relax with a cup of chai, I simply want a good story to get lost in — whether that's a warm, comforting read or a thrilling mystery.
 
 The funny thing is, in all these moments, we rarely know an exact book title or author. We just know what we're going through, how we want to feel, or what we need help with.
 
