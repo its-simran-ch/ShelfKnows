@@ -5170,13 +5170,13 @@ function App() {
               textAlign: 'center'
             }}>
               <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem', marginTop: 0 }}>
-                As readers, our desire to pick up a book usually comes from where we are in life — a mood, an unanswered question, or a specific phase we are navigating.
+                As a reader, my desire to pick up a book usually comes from where I am in life — a mood, an unanswered question, or a specific phase I am navigating.
               </p>
               <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
                 Whenever things feel a bit stuck or aren't working out, I find myself looking for books on habits, focus, and ways to get back on track. When I'm curious to learn something new — like tech, machine learning, or a new skill — I look for books that teach me something useful. And on days when I feel low, tired, or simply want to relax with a cup of chai, I just want a good story to get lost in — whether that's a warm, comforting read or a thrilling mystery.
               </p>
               <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
-                The funny thing is, in all these moments, we rarely know an exact book title or author. We just know what we're going through, how we want to feel, or what we need help with.
+                The funny thing is, in all these moments, I rarely know an exact book title or author. I just know what I'm going through, how I want to feel, or what I need help with.
               </p>
               <p style={{ color: 'var(--text-dark)', lineHeight: 1.8, fontSize: '1.02rem', marginBottom: '1.2rem' }}>
                 That's why I built <strong>ShelfKnows</strong>.
