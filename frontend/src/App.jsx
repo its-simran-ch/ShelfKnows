@@ -1924,6 +1924,19 @@ function App() {
 
     cloudSyncedUserIdRef.current = userId
 
+    // Ensure public profiles table has this user's name & avatar_url for other visitors
+    if (supabase && meta.avatar_url) {
+      supabase
+        .from('profiles')
+        .upsert({
+          id: userId,
+          full_name: meta.full_name || 'Reader',
+          avatar_url: meta.avatar_url
+        }, { onConflict: 'id' })
+        .then(() => { })
+        .catch(() => { })
+    }
+
     if (shouldPushCloud && supabase) {
       try {
         await supabase.auth.updateUser({
@@ -2028,19 +2041,17 @@ function App() {
         console.warn('Could not update photo in localStorage:', storageErr)
       }
 
-      // 3. Update profiles table if available
+      // 3. Update profiles table if available (use only existing schema columns)
       if (user?.id) {
         try {
           await supabase
             .from('profiles')
-            .update({
+            .upsert({
+              id: user.id,
               full_name: cleanName,
-              headline: cleanHeadline,
               bio: cleanHeadline,
-              avatar_url: editPhoto,
-              email: cleanEmail || user.email
-            })
-            .eq('id', user.id)
+              avatar_url: editPhoto
+            }, { onConflict: 'id' })
         } catch (dbErr) {
           console.warn('Profiles table sync:', dbErr)
         }
