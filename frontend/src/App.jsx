@@ -1167,6 +1167,82 @@ function App() {
     }
   }, [communityPosts])
 
+  // Load shared Community posts, likes & thoughts from Supabase when available
+  useEffect(() => {
+    if (!supabase) return
+    let cancelled = false
+    const loadRemoteCommunityPosts = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('community_posts')
+          .select('*')
+          .order('created_at', { ascending: false })
+        if (error || !Array.isArray(data) || cancelled) return
+
+        const activeNameLower = (profile?.full_name || user?.user_metadata?.full_name || '').trim().toLowerCase()
+        const mapped = data.map((row) => {
+          const likedList = Array.isArray(row.liked_by) ? row.liked_by : []
+          const commentsList = Array.isArray(row.comments) ? row.comments : []
+          return {
+            id: row.id,
+            author_id: row.author_id || null,
+            book_title: row.book_title,
+            book_author: row.book_author || 'Unknown Author',
+            book_cover: row.book_cover || null,
+            genre: row.genre || 'Other',
+            why_loved: row.why_loved || '',
+            favorite_quote: row.favorite_quote || '',
+            author_name: row.author_name || 'Fellow Reader',
+            author_role: row.author_role || 'Your Fellow Reader',
+            avatar: row.avatar || null,
+            date: '',
+            likes: typeof row.likes === 'number' ? row.likes : likedList.length,
+            user_liked: activeNameLower ? likedList.some((u) => u?.name?.toLowerCase() === activeNameLower) : false,
+            liked_by: likedList,
+            comments: commentsList
+          }
+        })
+
+        const seenIds = new Set(mapped.map((p) => p.id))
+        const merged = [
+          ...mapped,
+          ...INITIAL_COMMUNITY_POSTS.filter((p) => !seenIds.has(p.id))
+        ]
+        if (!cancelled) {
+          setCommunityPosts(merged)
+        }
+      } catch {
+        // Table may not exist yet; keep localStorage fallback
+      }
+    }
+    loadRemoteCommunityPosts()
+    return () => { cancelled = true }
+  }, [])
+
+  const syncCommunityPostToCloud = (post) => {
+    if (!supabase || !post?.id) return
+    supabase
+      .from('community_posts')
+      .upsert({
+        id: post.id,
+        book_title: post.book_title,
+        book_author: post.book_author || 'Unknown Author',
+        book_cover: post.book_cover || null,
+        genre: post.genre || 'Other',
+        why_loved: post.why_loved || '',
+        favorite_quote: post.favorite_quote || '',
+        author_name: post.author_name || 'Fellow Reader',
+        author_role: post.author_role || 'Your Fellow Reader',
+        avatar: post.avatar || null,
+        author_id: post.author_id || null,
+        likes: post.likes || 0,
+        liked_by: Array.isArray(post.liked_by) ? post.liked_by : [],
+        comments: Array.isArray(post.comments) ? post.comments : []
+      }, { onConflict: 'id' })
+      .then(() => { })
+      .catch(() => { })
+  }
+
   const [showCommunityForm, setShowCommunityForm] = useState(false)
   const [commBookTitle, setCommBookTitle] = useState('')
   const [commBookAuthor, setCommBookAuthor] = useState('')
@@ -1259,6 +1335,7 @@ function App() {
     }
 
     setCommunityPosts((prev) => [newPost, ...prev])
+    syncCommunityPostToCloud(newPost)
     setMyCommunityPostIds((prev) => {
       const updated = [newPost.id, ...prev]
       try {
@@ -1294,6 +1371,14 @@ function App() {
 
   const handleDeleteCommunityPost = (postId) => {
     setCommunityPosts((prev) => prev.filter((p) => p.id !== postId))
+    if (supabase) {
+      supabase
+        .from('community_posts')
+        .delete()
+        .eq('id', postId)
+        .then(() => { })
+        .catch(() => { })
+    }
     setMyCommunityPostIds((prev) => {
       const updated = prev.filter((id) => id !== postId)
       try {
@@ -1342,6 +1427,7 @@ function App() {
           }
 
           setShowLikesModal((curr) => (curr && curr.id === postId ? updatedPost : curr))
+          syncCommunityPostToCloud(updatedPost)
 
           return updatedPost
         }
@@ -1398,7 +1484,9 @@ function App() {
     const text = (commentInputs[postId] || '').trim()
     if (!text) return
 
-    const commenterName = user ? (profile?.full_name || 'Simran Chaudhary') : 'Simran Chaudhary'
+    const commenterName = user
+      ? (profile?.full_name || user?.user_metadata?.full_name || 'Reader')
+      : 'Fellow Reader'
     const parentReply = replyingTo[postId]
     const activeCommenterAvatar = userPhoto || null
 
@@ -1416,10 +1504,12 @@ function App() {
     setCommunityPosts((prev) =>
       prev.map((p) => {
         if (p.id === postId) {
-          return {
+          const updated = {
             ...p,
             comments: [...(p.comments || []), newComment]
           }
+          syncCommunityPostToCloud(updated)
+          return updated
         }
         return p
       })
@@ -1467,10 +1557,12 @@ function App() {
     setCommunityPosts((prev) =>
       prev.map((p) => {
         if (p.id === postId) {
-          return {
+          const updated = {
             ...p,
             comments: (p.comments || []).filter((c) => c && c.id !== commentId && c.reply_to_id !== commentId)
           }
+          syncCommunityPostToCloud(updated)
+          return updated
         }
         return p
       })
