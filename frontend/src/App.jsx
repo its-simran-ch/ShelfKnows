@@ -525,6 +525,14 @@ function App() {
   }
   const cloudSyncedUserIdRef = useRef(null)
   const [user, setUser] = useState(null)
+
+  const requireAuthPrompt = (message) => {
+    if (user) return true
+    setAuthMode('signin')
+    setAuthError(message)
+    setShowAuthModal(true)
+    return false
+  }
   const [profile, setProfile] = useState(null)
 
   // ShelfKnows Creator / Admin privileges (Simran Chaudhary / Admin role)
@@ -898,6 +906,7 @@ function App() {
 
   const handlePublishReadingRoomEssay = (e) => {
     e.preventDefault()
+    if (!requireAuthPrompt('Please sign in or create an account to share an article.')) return
     if (!essayUrl.trim()) return
     if (!essayCategory) {
       alert('Please select a literary category / shelf for your essay.')
@@ -1274,6 +1283,7 @@ function App() {
 
   const handleCreateCommunityPost = async (e) => {
     e.preventDefault()
+    if (!requireAuthPrompt('Please sign in or create an account to recommend a book.')) return
     if (!commBookTitle.trim() || !commWhyLoved.trim()) return
 
     const authorDisplayName = commAuthorName.trim() || (user ? (profile?.full_name || user?.user_metadata?.full_name || 'Reader') : 'Fellow Reader')
@@ -1404,7 +1414,8 @@ function App() {
   }
 
   const handleToggleLike = (postId) => {
-    const activeName = (profile?.full_name || user?.user_metadata?.full_name || (user ? 'Reader' : 'Simran Chaudhary')).trim()
+    if (!requireAuthPrompt('Please sign in or create an account to like recommendations.')) return
+    const activeName = (profile?.full_name || user?.user_metadata?.full_name || 'Reader').trim()
     const activeAvatar = userPhoto || null
 
     setCommunityPosts((prev) =>
@@ -1481,6 +1492,7 @@ function App() {
 
   const handleAddComment = (postId, e) => {
     e.preventDefault()
+    if (!requireAuthPrompt('Please sign in or create an account to share your thoughts.')) return
     const text = (commentInputs[postId] || '').trim()
     if (!text) return
 
@@ -3022,6 +3034,7 @@ function App() {
   }
 
   const handleRateBook = (book, stars) => {
+    if (!requireAuthPrompt('Please sign in or create an account to rate books.')) return
     const key = getBookKey(book)
     if (!key) return
     setUserBookRatings((prev) => {
@@ -4649,9 +4662,10 @@ function App() {
                   <button
                     className="btn-search-atelier"
                     onClick={() => {
+                      if (!requireAuthPrompt('Please sign in or create an account to share an article.')) return
                       setShowShareEssayForm(!showShareEssayForm)
                       if (!essayAuthor) {
-                        setEssayAuthor(profile?.full_name || user?.user_metadata?.full_name || 'Simran Chaudhary')
+                        setEssayAuthor(profile?.full_name || user?.user_metadata?.full_name || 'Reader')
                       }
                     }}
                     style={{ padding: '0.8rem 2.4rem', fontSize: '0.94rem', fontWeight: 700 }}
@@ -5946,7 +5960,10 @@ function App() {
             <div>
               <button
                 className="btn-search-atelier"
-                onClick={() => setShowCommunityForm(!showCommunityForm)}
+                onClick={() => {
+                  if (!requireAuthPrompt('Please sign in or create an account to recommend a book.')) return
+                  setShowCommunityForm(!showCommunityForm)
+                }}
                 style={{ padding: '0.85rem 2.2rem', fontSize: '0.94rem', fontWeight: 700 }}
               >
                 {showCommunityForm ? '✕ Close Form' : 'Recommend a Book to Fellow Readers →'}
