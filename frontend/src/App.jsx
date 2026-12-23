@@ -6673,9 +6673,9 @@ function App() {
                 </h3>
                 <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.3rem 0 0 0' }}>
                   {authMode === 'signin'
-                    ? 'Sign in to access your synced reading shelf.'
+                    ? 'Sign in to save your shelf, rate books, share articles, and join community discussions.'
                     : authMode === 'signup'
-                      ? 'Create your personal corner for thoughtful reading.'
+                      ? 'Create a free account to save your shelf, rate books, share articles, and join community discussions.'
                       : 'Enter your registered email address to receive a password reset link.'}
                 </p>
               </div>
